@@ -9,16 +9,16 @@ importers:
   .:
     dependencies:
       '@bitwarden/cli':
-        specifier: 2026.11.0
-        version: 2026.11.0(supports-color@7.2.0)
+        specifier: 2026.11.1
+        version: 2026.11.1(supports-color@7.2.0)
 
 packages:
 
   '@asamuzakjp/css-color@3.2.0':
     resolution: {integrity: sha512-K1A6z8tS3XsmCMM86xoWdn7Fkdn9m6RSVtocUrJYIwZnFVkng/PvkEoWtOWmP+Scc6saYWHWZYbndEEXxl24jw==}
 
-  '@bitwarden/cli@2026.11.0':
-    resolution: {integrity: sha512-NXyhO6xahQQL4lfdqe/VGPdkhSRfwvvHVRh3LyJqumzdrMVxPEuwU2m7rBVHY8tVw5/bADuT7qUW43xi2yagbw==}
+  '@bitwarden/cli@2026.11.1':
+    resolution: {integrity: sha512-urXfe+WoQp6U350yQJyYzdxHSY46V/h3Kdo/0fMiW0l6bE5pvg0ufEaugTJD7sgHdtJBeEgGwP6xDHirYrme8w==}
     engines: {node: '>=22', npm: '>=10'}
     hasBin: true
 
@@ -714,8 +714,8 @@ packages:
   tldts-core@6.1.86:
     resolution: {integrity: sha512-Je6p7pkk+KMzMv2XXKmAE3McmolOQFdxkKw0R8EYNr7sELW46JqnNeTX8ybPiQgvg1ymCoF8LXs5fzFaZvJPTA==}
 
-  tldts-core@7.5.5:
-    resolution: {integrity: sha512-rEJz/8cJFY/bdF354gl14yxavbrIbvM+FcbkYVQ6CSCMQTJdUFUIm39TTWSiGPvcpQh7/F6qHrD3SkwwdgtDCw==}
+  tldts-core@7.6.6:
+    resolution: {integrity: sha512-WcgEuYSUY9eVtmGxUBFaKiTsjagUcZnyJJQMcP8db+s4jVItviIr6xScEoXHYrncORvePkWp+1r2jINTAJ/v4g==}
 
   tldts@6.1.86:
     resolution: {integrity: sha512-WMi/OQ2axVTf/ykqCQgXiIct+mSQDFdH2fkwhPwgEwvJ1kSzZRiinb0zF2Xb8u4+OqPChmyI6MEu4EezNJz+FQ==}
@@ -808,8 +808,8 @@ packages:
     resolution: {integrity: sha512-r6lPcBGxZXlIcymEu7InxDMhdW0KDxpLgoFLcguasxCaJ/SOIZwINatK9KY/tf+ZrlywOKU0UDj3ATXUBfxJXA==}
     engines: {node: '>=8'}
 
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -840,7 +840,7 @@ snapshots:
       '@csstools/css-tokenizer': 3.0.4
       lru-cache: 10.4.3
 
-  '@bitwarden/cli@2026.11.0(supports-color@7.2.0)':
+  '@bitwarden/cli@2026.11.1(supports-color@7.2.0)':
     dependencies:
       '@koa/multer': 4.0.0(koa@3.1.2)(multer@2.4.0)
       '@koa/router': 15.7.0(koa@3.1.2)(supports-color@7.2.0)
@@ -1269,7 +1269,7 @@ snapshots:
       whatwg-encoding: 3.1.1
       whatwg-mimetype: 4.0.0
       whatwg-url: 14.2.0
-      ws: 8.23.0
+      ws: 8.23.1
       xml-name-validator: 5.0.0
     transitivePeerDependencies:
       - bufferutil
@@ -1570,7 +1570,7 @@ snapshots:
 
   tldts-core@6.1.86: {}
 
-  tldts-core@7.5.5: {}
+  tldts-core@7.6.6: {}
 
   tldts@6.1.86:
     dependencies:
@@ -1578,7 +1578,7 @@ snapshots:
 
   tldts@7.4.2:
     dependencies:
-      tldts-core: 7.5.5
+      tldts-core: 7.6.6
 
   tmp@0.0.33:
     dependencies:
@@ -1653,7 +1653,7 @@ snapshots:
       string-width: 4.2.3
       strip-ansi: 6.0.1
 
-  ws@8.23.0: {}
+  ws@8.23.1: {}
 
   xml-name-validator@5.0.0: {}
 

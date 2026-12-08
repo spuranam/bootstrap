@@ -6,27 +6,26 @@
 herdr = "latest"
 opencode = "latest"
 fnox = "latest"
+"npm:@openai/codex" = "latest"
+"npm:@anthropic-ai/claude-code" = { version = "latest", allow_builds = ["@anthropic-ai/claude-code"] }
+# Claude Code's npm package needs its postinstall step to link the native binary.
+
+[env]
+# Keep Claude Code updates under mise's reviewed lock workflow.
+DISABLE_UPDATES = "1"
 
 [dotfiles]
 "~/.config/opencode/opencode.json/mise-defaults" = { source = "dotfiles/opencode/opencode.json", merge = "missing", format = "json" }
 
 [tasks."ai:check"]
 description = "Check installed AI CLI tools; no API calls"
-run = ["herdr --version", "opencode --version", "fnox --version"]
+run = ["herdr --version", "opencode --version", "fnox --version", "codex --version", "claude --version"]
 
-[doctor.checks.herdr]
-description = "Herdr terminal UI is installed"
-run = "herdr --version"
-hint = "Select the ai module and run mise bootstrap"
-
+# One representative smoke test per capability; ai:check probes every AI CLI. See ADR-017.
 [doctor.checks.opencode]
 description = "OpenCode command is installed"
 run = "opencode --version"
 hint = "Select the ai module and run mise bootstrap"
-
-[tasks."ai:skills:list"]
-description = "List skills shipped with active mise tools (not this repo's .agents/skills)"
-run = "mise skills ls"
 
 [tasks."ai:opencode-with-secrets"]
 description = "Run OpenCode with secrets from this PROJECT's fnox.toml; explicitly opt in"

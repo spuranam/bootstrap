@@ -15,6 +15,20 @@ every machine; the validation guide separates static checks from real-device acc
 - [Maintenance and updates](docs/MAINTENANCE.md)
 - [Validation](docs/VALIDATION.md)
 - [Recovery](docs/RECOVERY.md)
+- [Uninstall](docs/UNINSTALL.md)
+
+## Quickstart (personal macOS, `dev`)
+
+The common path at a glance. Read every step, dry run and script before applying — the full rationale and safety notes
+are in [Start here](#start-here) below, and this list does not replace them.
+
+1. Install mise (review the script first): `curl -fsSL https://mise.run | sh`
+2. Clone the reviewed seed into `~/.config/mise` (Step 3).
+3. Preview: `MISE_LOCKED=1 mise -E dev bootstrap --dry-run` and `mise -E dev dot diff`.
+4. Apply after review: `MISE_LOCKED=1 mise -E dev bootstrap --save-env`.
+5. Authenticate per device (Step 8), then verify: `mise run verify:core` and `mise doctor`.
+
+On managed devices, follow employer policy and select only approved modules.
 
 ## Start here
 
@@ -35,7 +49,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 ## Requirements and capabilities
 
-- mise **2026.11.8 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
+- mise **2026.12.4 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
 - One active global mise configuration at `~/.config/mise`, populated from a reviewed Git seed by direct clone or the
   documented one-way rsync workflow.
 - No native Windows/WSL support in v5.
@@ -55,9 +69,9 @@ The available optional modules are:
 | Module | Provides |
 | --- | --- |
 | `desktop` | VS Code, Ghostty, iTerm2 and Go Mono Nerd Font on macOS; optional VS Code Git tools |
-| `ai` | Herdr terminal UI, OpenCode, fnox and conservative nonsecret OpenCode defaults |
-| `cloud` | Google Cloud CLI, authentication tasks and Python runtime checks |
-| `kubernetes` | kubectl, OpenShift `oc`, Helm, Tekton `tkn` and k9s |
+| `ai` | Herdr terminal UI, OpenCode, Codex CLI, Claude Code CLI, fnox and conservative nonsecret OpenCode defaults |
+| `cloud` | Google Cloud CLI, OpenTofu, authentication tasks and Python runtime checks |
+| `kubernetes` | kubectl, Kustomize, OpenShift `oc`, Helm, Tekton `tkn` and k9s |
 | `supply-chain` | cosign, syft, grype and trivy |
 | `bitwarden` | Optional Bitwarden CLI and Bitwarden Desktop on macOS |
 
@@ -121,20 +135,50 @@ workstation tools; install task-only maintenance tools explicitly as described u
 ### macOS Homebrew formula policy
 
 On Apple Silicon, the foundation declares `coreutils`, `gnu-tar`, `gnu-sed`, `gnu-getopt`, `gawk`, `findutils`, `grep`,
-`make`, `openssl@3`, `binutils`, `git` and `zsh-completions` through mise's `brew:` bootstrap manager. Mise can install
-these formulae into `/opt/homebrew` without requiring the interactive Homebrew CLI; an existing Homebrew installation
-recognizes the same packages.
+`make`, `openssl@3`, `binutils`, `git`, `zsh` and `zsh-completions` through mise's `brew:` bootstrap manager. Mise
+can install these formulae into `/opt/homebrew` without requiring the interactive Homebrew CLI; an existing
+Homebrew installation recognizes the same packages.
 
 The shared macOS PATH deliberately puts each formula's `gnubin` directory before the operating-system paths. Commands
 such as `awk`, `date`, `find`, `grep`, `ls`, `make`, `sed`, `tar` and `xargs` therefore use GNU implementations without
 a `g` prefix. The prefixed names such as `gawk`, `gdate`, `gfind`, `ggrep`, `gls`, `gmake`, `gsed` and `gtar` remain
 available when a script benefits from being explicit.
 
-The PATH also prefers Homebrew's `gnu-getopt`, keg-only GNU `binutils` commands and `openssl@3` CLI. This is an
-intentional workstation-wide policy managed by mise, not an incidental local-shell customization. It changes common
-macOS command semantics, so scripts intended for unmanaged Macs must not assume this environment. The repository still
-uses macOS `/bin/zsh` and does not set global compiler/linker flags; projects needing keg-only headers or libraries must
-set their own build environment.
+The PATH also prefers Homebrew's `gnu-getopt`, keg-only GNU `binutils` commands and `openssl@3` CLI. It changes common
+macOS command semantics, so scripts intended for unmanaged Macs must not assume this environment; see
+[ADR-014](DECISIONS.md#adr-014--gnu-first-macos-command-environment) for why this is a managed workstation policy.
+Projects needing keg-only headers or libraries must set their own build environment.
+
+The project installs Homebrew zsh and pins an Oh My Zsh Git checkout at `~/.oh-my-zsh` rather than running the upstream
+installer. Keep Oh My Zsh activation, themes and plugins in the device-local `~/.zshrc.local`; `~/.zshrc` holds only
+mise activation and the local-config bridge. See [ADR-016](DECISIONS.md#adr-016--homebrew-zsh-with-pinned-oh-my-zsh)
+for why the installer is not used.
+
+After Homebrew zsh is installed, make it the login shell as a separate, reviewed device step. Homebrew's zsh path must
+be listed in `/etc/shells` before `chsh` accepts it:
+
+```sh
+zsh_path="/opt/homebrew/bin/zsh"
+if ! grep -Fxq "$zsh_path" /etc/shells; then
+  printf '%s\n' "$zsh_path" | sudo tee -a /etc/shells
+fi
+chsh -s "$zsh_path"
+```
+
+Start a new terminal and verify `printf '%s\n' "$SHELL"` and `zsh --version`. This step is not run automatically by
+bootstrap. Homebrew provides the [`zsh` formula](https://formulae.brew.sh/formula/zsh).
+
+To enable Oh My Zsh, merge this into the existing `~/.zshrc.local` rather than replacing that file. Keep the update
+mode disabled there so the pinned Git checkout changes only through reviewed seed updates:
+
+```zsh
+export ZSH="$HOME/.oh-my-zsh"
+zstyle ':omz:update' mode disabled
+plugins=(git)
+source "$ZSH/oh-my-zsh.sh"
+```
+
+Preserve any existing theme, plugins and shell customizations; do not source Oh My Zsh more than once.
 
 ## Canonical workstation workflow
 
@@ -287,6 +331,15 @@ mise dot diff
 Review packages, tools, dotfile edits and tasks. Resolve missing lock coverage instead of removing locked mode. Do not
 continue until the plan is understood and approved.
 
+On macOS, also inspect the pinned Oh My Zsh checkout explicitly:
+
+```sh
+mise -E dev bootstrap repos apply --dry-run
+```
+
+The regular bootstrap apply includes this repository step. It will stop if `~/.oh-my-zsh` is not a Git checkout, has a
+different origin or contains uncommitted changes; inspect and reconcile those conditions before applying.
+
 On macOS, this repository manages only the mise activation block and a conditional source of untracked
 `~/.zshrc.local`; personal or organization-specific shell configuration belongs in that local file. If `~/.zshrc` is a
 symlink, the preview intentionally fails because mise will not edit through it. Use the reviewed one-time migration in
@@ -382,8 +435,19 @@ Authentication is interactive and per-device. Do not copy credentials from anoth
   separate purpose. Desktop does not authenticate `bw`; never persist `BW_SESSION`.
 - **Google Cloud:** Run `mise run cloud:auth` for gcloud and optional `mise run cloud:adc` for local client libraries;
   these are separate credential stores. Use least-privilege identities and do not store service-account JSON here.
-- **AI providers:** Sign in through approved provider mechanisms. Use fnox only for task-scoped project secrets; see
-  [`examples/fnox.toml`](examples/fnox.toml).
+- **AI CLIs:** These use mise's npm backend and the workstation's managed Node.js. If your employer permits them,
+  start `codex` or `claude` and complete the provider's interactive sign-in.
+  Credentials stay in each CLI's per-user state and are not copied by mise. Claude Code's self-updater is disabled;
+  maintainers update it through the reviewed mise lock workflow. After syncing a reviewed seed update, an existing
+  machine can preview and install only these CLIs:
+
+  ```sh
+  MISE_LOCKED=1 mise -E ai install --dry-run 'npm:@openai/codex' 'npm:@anthropic-ai/claude-code'
+  # After reviewing the plan and confirming workplace approval:
+  MISE_LOCKED=1 mise -E ai install 'npm:@openai/codex' 'npm:@anthropic-ai/claude-code'
+  ```
+
+  Use fnox only for task-scoped project secrets; see [`examples/fnox.toml`](examples/fnox.toml).
 
 Follow [the credential lifecycle guide](docs/CREDENTIALS.md) for transport selection, socket setup, fnox injection,
 status checks, revocation and lost-device response. Configure Git author name/email locally or with `includeIf`; do not
@@ -391,11 +455,12 @@ commit identity to this repository.
 
 ### Step 9 — Verify the selected workstation
 
-Run the common checks:
+Run the common checks after applying the reviewed setup and, on macOS, after making Homebrew zsh the login shell:
 
 ```sh
 mise run verify:core
 mise run macos:brew-check  # macOS only
+mise run macos:zsh-check  # macOS only
 mise doctor
 mise doctor project
 mise bootstrap status
@@ -410,6 +475,7 @@ mise run desktop:vscode-check  # desktop selection; app and code CLI
 mise run desktop:font-check  # desktop selection; macOS font check
 mise run desktop:iterm2-check  # desktop selection; macOS terminal check
 mise run ai:check
+mise run cloud:check
 mise run cloud:python-check
 mise run kubernetes:check
 mise run supply-chain:check
@@ -456,7 +522,8 @@ providers. Do not transfer personal or corporate private keys, PATs, refresh tok
 
 Bootstrap is not transactional. Stop after a failure, capture the failing phase, and inspect Git and dotfile state
 before retrying. Prefer Git revert for configuration and `mise dot undo` where history exists. Do not delete the global
-configuration, tool directories or credentials as a generic repair. Follow [docs/RECOVERY.md](docs/RECOVERY.md).
+configuration, tool directories or credentials as a generic repair. Follow [docs/RECOVERY.md](docs/RECOVERY.md). To
+remove a workstation intentionally, follow the staged [uninstall guide](docs/UNINSTALL.md).
 
 ## Repository maintenance and Agent Skills
 
@@ -480,11 +547,12 @@ config.ai.toml                optional AI tools and settings
 config.cloud.toml             optional Google Cloud tooling
 config.kubernetes.toml        optional Kubernetes/OpenShift/Tekton tooling
 config.supply-chain.toml      optional software supply-chain tooling
+config.maintenance.toml       pinned, locked task-only linters (markdownlint, shellcheck)
 examples/                     safe local-selection and fnox templates
 dotfiles/                     nonsecret Git, VS Code and OpenCode defaults
 .agents/skills/               project-local repository-maintenance skills
 .github/workflows/            Markdown, skill and configuration validation
-docs/                         credentials, security, validation and recovery guidance
+docs/                         credentials, security, validation, recovery and uninstall guidance
 ```
 
 ## Reference documentation

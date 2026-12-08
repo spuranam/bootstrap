@@ -25,10 +25,10 @@ complexity. **Deferred:** Windows PowerShell and WSL2, including their separate 
 
 **Decision:** Global foundation plus `desktop`, `ai`, `cloud`, `kubernetes`, `supply-chain` and an independently
 selected `bitwarden` integration. Credential-provider modules are excluded from the `dev`, `platform` and `full`
-convenience sets. Per-device `miserc.local.toml` is untracked. **Rationale:** Identical capabilities often span personal,
-corporate and home-lab machines, while credential providers are policy-sensitive. Device ownership belongs in identity/policy
-rather than software configuration. **Exception:** Add a policy module only if an employer mandates distinctly approved
-applications or security configuration.
+convenience sets. Per-device `miserc.local.toml` is untracked. **Rationale:** Identical capabilities often span
+personal, corporate and home-lab machines, while credential providers are policy-sensitive. Device ownership belongs in
+identity/policy rather than software configuration. **Exception:** Add a policy module only if an employer mandates
+distinctly approved applications or security configuration.
 
 ## ADR-004 — Credential-provider and native identity boundaries
 
@@ -43,7 +43,7 @@ approved OS, hardware or separately scoped agent.
 
 ## ADR-005 — mise Python, uv for packages and environments
 
-**Decision:** Mise installs Python 3.14.10, uv 0.13.9. `UV_PYTHON_PREFERENCE = only-system`;
+**Decision:** Mise installs Python 3.14.10, uv 0.13.13. `UV_PYTHON_PREFERENCE = only-system`;
 `UV_PYTHON_DOWNLOADS = manual`. Projects can override mise Python. **Rationale:** Avoid duplicate Python managers and
 make Python selection explicit. **Tradeoff:** uv will not auto-provision a missing Python. Install it through mise
 first.
@@ -107,10 +107,11 @@ device updates.
 
 ## ADR-012 — AI is optional, approvals don't equal sandboxing
 
-**Decision:** Herdr CLI, OpenCode/fnox and conservative nonsecret settings are in `ai`. Provider accounts and MCP
-integrations are selected and authenticated separately; no provider token in repo. **Rationale:** Align human approval
-with explicit capability selection. **Deferred:** Preconfigured remote MCP servers, autonomous AI agent privileges,
-native OS sandboxing and enterprise AI policy management.
+**Decision:** Herdr, OpenCode, Codex CLI, Claude Code CLI, fnox and conservative nonsecret settings are in `ai`.
+Claude Code's own update paths are disabled so its version follows the reviewed mise lock workflow. Provider accounts
+and MCP integrations are selected and authenticated separately; no provider token in repo. **Rationale:** Align human
+approval with explicit capability selection and keep CLI versions reproducible. **Deferred:** Preconfigured remote MCP
+servers, autonomous AI agent privileges, native OS sandboxing and enterprise AI policy management.
 
 ## ADR-013 — Project-local Agent Skills, not global workstation authority
 
@@ -130,7 +131,8 @@ explicitly later.
 
 **Decision:** On Apple Silicon, declare common build/userland formulae through mise's native `brew:` package manager and
 put their `gnubin` directories before macOS system paths. Also prefer Homebrew `gnu-getopt`, keg-only GNU `binutils` and
-the `openssl@3` CLI. Keep macOS `/bin/zsh`; do not add global compiler/linker flags for keg-only libraries.
+the `openssl@3` CLI. Do not add global compiler/linker flags for keg-only libraries. The shell choice was superseded
+by ADR-016.
 **Rationale:** GNU command semantics are an intentional part of this workstation's reproducible mise-managed contract,
 not a per-project exception or an accidental local-shell customization. **Tradeoff:** Unqualified commands such as
 `sed`, `find`, `awk`, `make`, `tar`, `ls`, `date`, `strip` and `openssl` can behave differently from a stock Mac.
@@ -145,3 +147,26 @@ install` operation after review; CI explicitly installs its pinned task-only lin
 must not acquire runtimes as a side effect, and the command that changes workstation state should be obvious in review
 and terminal history. **Tradeoff:** A task can fail until its declared tools are provisioned. This is intentional; the
 README and validation guide identify the required bootstrap or explicit maintenance install.
+
+## ADR-016 — Homebrew zsh with pinned Oh My Zsh
+
+**Decision:** Install Homebrew `zsh` on macOS and manage Oh My Zsh as a Git checkout pinned to a reviewed commit through
+`mise [bootstrap.repos]`. Configure Homebrew zsh as the intended login shell, but leave registration in `/etc/shells`
+and `chsh` to a reviewed, per-device step after provisioning. Keep the repository-owned `~/.zshrc` limited to mise
+activation and its bridge to untracked `~/.zshrc.local`; users enable Oh My Zsh and choose plugins/themes there.
+**Rationale:** Use a managed current shell and version-reviewed framework without allowing the upstream installer to
+replace user shell files or mutate account settings during bootstrap. **Tradeoff:** Login-shell registration and local
+Oh My Zsh activation require explicit device steps; framework updates require a reviewed commit-pin change.
+
+## ADR-017 — Doctor checks are per-capability smoke tests
+
+**Decision:** `mise doctor` is a fast health smoke test, not exhaustive verification. The foundation checks its core
+runtimes; each optional capability that provisions a cross-platform CLI foundation registers one representative install
+check, and may add a distinct auth-state check where login is required (for example gcloud). Capabilities whose primary
+artifacts are macOS-only GUI applications (`desktop`) or a credential provider (`bitwarden`) deliberately omit a doctor
+check and rely on their dedicated `:check`/`:status` tasks (`desktop:vscode-check`, `bitwarden:status`) instead.
+Exhaustive per-tool version probes and credential status live in the
+module `:check` and `*-status` tasks (`ai:check`, `kubernetes:check`, `supply-chain:check`, `cloud:auth-status`,
+`bitwarden:status`) and in `verify:core`. **Rationale:** Keep doctor fast and uniform across capabilities and avoid
+listing every installed tool in two places. **Tradeoff:** `mise doctor` alone does not flag every missing tool; run the
+capability's `:check` task (README Step 9) for full coverage.

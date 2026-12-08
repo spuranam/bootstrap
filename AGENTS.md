@@ -51,11 +51,14 @@ executable infrastructure: read and review changes before running them on a work
 
 - If the checkout is outside the active mise config directory, prefix mise commands below with `MISE_CONFIG_DIR="$PWD"`;
   omit it when this repository is `~/.config/mise`.
-- `mise install npm:markdownlint-cli@0.47.0` — explicit one-time install of the pinned task-only documentation linter;
+- `MISE_LOCKED=1 mise -E maintenance install --locked node@26 npm:markdownlint-cli@0.50.1 aqua:koalaman/shellcheck@0.12.0`
+  — explicit one-time install of the pinned, locked task-only linters (checksums committed in `mise.maintenance.lock`);
   project `auto_install = false`, so validation tasks never install missing tools implicitly.
 - `mise run verify:docs` — lint every Markdown file, including project-local Agent Skills.
 - `node tools/validate-skills.mjs` — offline Agent Skills metadata/catalog checks (requires Node.js).
 - `mise run verify:skills` — run the Markdown and Agent Skills checks together.
+- `mise run verify:shell` — shellcheck the shell embedded in mise task `run` blocks (offline; reads config, never
+  edits it).
 - `mise config ls` and `mise tasks validate` — parse effective mise configuration (requires mise).
 - `mise -E full bootstrap --dry-run --skip task` — preview, not apply, a representative capability selection.
 - `mise doctor project` — host diagnostics **only after** relevant tools have been provisioned.

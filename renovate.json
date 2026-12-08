@@ -1,0 +1,15 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "enabledManagers": ["mise"],
+  "mise": {
+    "managerFilePatterns": [
+      "/^config\\.toml$/",
+      "/^config\\.[a-z-]+\\.toml$/"
+    ]
+  },
+  "schedule": ["before 9am on monday"],
+  "prConcurrentLimit": 3,
+  "dependencyDashboard": true,
+  "commitMessagePrefix": "deps:"
+}

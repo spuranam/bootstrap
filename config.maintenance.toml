@@ -1,0 +1,11 @@
+#:schema https://mise.jdx.dev/schema/mise.json
+
+# Task-only maintenance linters, pinned and locked for reproducible validation.
+# This is NOT a workstation capability: it is excluded from every env_set in
+# miserc.toml and is selected explicitly (`mise -E maintenance ...`) only to run
+# this repository's own verify:* checks. Installing it does not provision
+# developer tools onto the workstation (see ADR-015).
+[tools]
+"npm:markdownlint-cli" = "0.50.1"
+"aqua:koalaman/shellcheck" = "0.12.0"
+"aqua:gitleaks/gitleaks" = "8.30.1"

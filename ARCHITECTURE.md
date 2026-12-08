@@ -62,14 +62,15 @@ saves a choice locally. Never commit the selection as a global policy or couple 
 | -------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------- |
 | `config.toml`              | Core versions, explicit-install policy, Git defaults and checks         | Secrets, corporate identity, GUI apps               |
 | `miserc.toml`              | Platform discovery and named module sets                                | Credentials, package installations                  |
-| `config.macos.toml`        | Formulae, GNU-first PATH and zsh activation                             | Local shell body, global compiler/linker flags      |
+| `config.macos.toml`        | Homebrew zsh/Oh My Zsh, packages and GNU-first PATH                     | Local shell body; shell change outside bootstrap    |
 | `config.linux.toml`        | bash shell activation, apt/dnf prerequisites                            | GUI package repos not uniformly present             |
 | `config.desktop.toml`      | VS Code, Ghostty, iTerm2, Go Mono Nerd Font, VS Code Git tools          | Credential-provider installation                    |
 | `config.bitwarden.toml`    | Optional Bitwarden CLI/desktop integration                              | Login, sessions or private-key export               |
-| `config.ai.toml`           | Herdr TUI, OpenCode/fnox tools and conservative local policies          | AI provider tokens, MCP auto-authorization          |
-| `config.cloud.toml`        | gcloud tool and auth/verification tasks                                 | Cloning ADC/OAuth credentials                       |
-| `config.kubernetes.toml`   | kubectl, `oc`, Helm, Tekton CLI, k9s                                    | Live cluster credentials                            |
+| `config.ai.toml`           | Herdr, OpenCode, Codex, Claude Code, fnox and local policies            | AI provider tokens, MCP auto-authorization          |
+| `config.cloud.toml`        | gcloud, OpenTofu and cloud auth/verification tasks                      | Cloning ADC/OAuth credentials                       |
+| `config.kubernetes.toml`   | kubectl, Kustomize, `oc`, Helm, Tekton CLI, k9s                         | Live cluster credentials                            |
 | `config.supply-chain.toml` | Cosign, SBOM and vulnerability tools                                    | Signing keys, public/private registry passwords     |
+| `config.maintenance.toml`  | Pinned/locked task-only linters (markdownlint, shellcheck)              | Workstation provisioning; membership in any env_set |
 | `dotfiles/`                | Non-secret defaults through mise edits / create-if-missing              | User-owned files unless explicitly selected         |
 | Approved secret provider   | Passwords and signing keys outside Git                                  | Runtime/tool installation by implicit selection     |
 | GitHub/gcloud native auth  | Per-device OAuth, credential-helper and ADC state                       | Cross-device credential synchronization             |
@@ -85,8 +86,8 @@ saves a choice locally. Never commit the selection as a global policy or couple 
   bootstrap, module authoring, credentials, cloud development, and diagnostics. They follow the Agent Skills format with
   `name` and `description` frontmatter.
 - The skills maintain **this repository**, and are **not deployed as global developer skills**. AI agent tools must not
-  load them as authority for unrelated projects. The optional `ai` module continues to install OpenCode/fnox, but does
-  not auto-enable MCP servers or sync third-party skills.
+  load them as authority for unrelated projects. The optional `ai` module installs Herdr, OpenCode, Codex CLI, Claude
+  Code CLI and fnox, but does not auto-enable MCP servers or sync third-party skills.
 - A pinned `markdownlint-cli` task checks every Markdown file, including hidden `.agents/` content. A minimal offline
   validator (`node tools/validate-skills.mjs`) checks conventions and catalog links. `mise run verify:skills` runs both
   in CI. The local metadata validator is not a replacement for an optional external spec validator such as
@@ -113,14 +114,12 @@ saves a choice locally. Never commit the selection as a global policy or couple 
 
 ## Python/Google Cloud nuance
 
-Mise selects and installs the workstation Python (`3.14.10`). uv uses that selected interpreter without downloading
-another one. A project-local `mise.toml` can select a different Python version, and uv can create its environment.
-
-The gcloud archive backend needs a matching Python runtime during macOS installation. The workstation's pinned mise
-Python `3.14.10` is also used by gcloud through an exact-version `CLOUDSDK_PYTHON` path in the macOS configuration.
-Linux does not set this override and keeps the runtime supplied by its gcloud backend. Verify `mise tool gcloud` and
-`gcloud info --format='value(basic.python_location)'`. See
-[ADR-006](DECISIONS.md#adr-006--google-cloud-cli-uses-its-supported-python-runtime).
+mise owns the workstation Python (`3.14.10`); uv reuses that interpreter instead of downloading its own, and a
+project-local `mise.toml` may select a different version
+([ADR-005](DECISIONS.md#adr-005--mise-python-uv-for-packages-and-environments)). On macOS, gcloud is pinned to that
+same interpreter through an exact-version `CLOUDSDK_PYTHON`; Linux keeps the runtime supplied by its gcloud backend
+([ADR-006](DECISIONS.md#adr-006--google-cloud-cli-uses-its-supported-python-runtime)). Verify with
+`mise run cloud:python-check`.
 
 ## Threat model / failure recovery
 

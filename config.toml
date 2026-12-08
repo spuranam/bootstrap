@@ -1,7 +1,7 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
 # v5 global mise foundation. Keep this file usable without credentials.
-min_version = "2026.11.8"
+min_version = "2026.12.4"
 
 # Installing software is an explicit reviewed action in this repository.
 # Tasks, mise exec, and command-not-found handling must not install tools.
@@ -13,9 +13,10 @@ auto_install = false
 
 [tools]
 go = "1.27.4"
+# Keep in sync with CLOUDSDK_PYTHON in config.macos.toml, which hardcodes this exact version.
 python = "3.14.10"
 node = "26"
-uv = "0.13.9"
+uv = "0.13.13"
 gh = "latest"
 jq = "latest"
 ripgrep = "latest"
@@ -40,18 +41,81 @@ run = ["mise --version", "git --version", "go version", "python --version", "nod
 [tasks."verify:docs"]
 description = "Lint every repository Markdown file, including project-local Agent Skills"
 run = '''
-if ! markdownlint_root="$(mise where 'npm:markdownlint-cli@0.47.0' 2>/dev/null)"; then
-  printf '%s\n' 'Missing pinned documentation linter version 0.47.0.' >&2
-  printf '%s\n' 'Install it explicitly: mise install npm:markdownlint-cli@0.47.0' >&2
+markdownlint_root="$(
+  mise -E maintenance ls --installed --json |
+    node -e '
+      let input = "";
+      process.stdin.setEncoding("utf8");
+      process.stdin.on("data", (chunk) => { input += chunk; });
+      process.stdin.on("end", () => {
+        const entry = JSON.parse(input)["npm:markdownlint-cli"]?.find(
+          (tool) => tool.version === "0.50.1" && tool.installed
+        );
+        if (!entry) {
+          process.exitCode = 1;
+          return;
+        }
+        process.stdout.write(entry.install_path);
+      });
+    '
+)" || {
+  printf '%s\n' 'Missing pinned documentation linter version 0.50.1.' >&2
+  printf '%s\n' 'Install it explicitly: mise install npm:markdownlint-cli@0.50.1' >&2
+  exit 1
+}
+markdownlint_bin="$markdownlint_root/node_modules/.bin/markdownlint"
+if [ ! -x "$markdownlint_bin" ]; then
+  printf 'Pinned markdownlint executable is missing: %s\n' "$markdownlint_bin" >&2
   exit 1
 fi
-"$markdownlint_root/bin/markdownlint" --dot "**/*.md"
+# Anchor to the config dir so the glob is relative to this repo regardless of task cwd.
+cd "{{ mise_config_dir }}" || exit 1
+# Resolve the binary from mise's install record; npm tools may use a sidecar-hashed directory.
+# --dot includes .agents/; --ignore keeps markdownlint's globber out of .git and node_modules
+# (walking .git under --dot is pathologically slow, and an unanchored glob can walk a parent tree).
+"$markdownlint_bin" --dot --ignore .git --ignore node_modules "**/*.md"
 '''
 
 [tasks."verify:skills"]
 description = "Validate Markdown, repository-local Agent Skills, and the catalog"
 depends = ["verify:docs"]
 run = "node \"{{ mise_config_dir }}/tools/validate-skills.mjs\""
+
+[tasks."verify:shell"]
+description = "Shellcheck the shell embedded in mise task run blocks"
+run = '''
+if ! mise -E maintenance where 'aqua:koalaman/shellcheck@0.12.0' >/dev/null 2>&1; then
+  printf '%s\n' 'Missing pinned shell linter shellcheck 0.12.0.' >&2
+  printf '%s\n' 'Install it explicitly: mise install aqua:koalaman/shellcheck@0.12.0' >&2
+  exit 1
+fi
+# Put the pinned shellcheck on PATH; lint-task-shell.mjs defaults SHELLCHECK to `shellcheck`.
+# Pass the config dir explicitly so the linter is independent of the task cwd.
+mise -E maintenance exec 'aqua:koalaman/shellcheck@0.12.0' -- node "{{ mise_config_dir }}/tools/lint-task-shell.mjs" "{{ mise_config_dir }}"
+'''
+
+[tasks."verify:secrets"]
+description = "Scan the working tree and git history for committed secrets with the pinned gitleaks"
+run = '''
+if ! mise where 'aqua:gitleaks/gitleaks@8.30.1' >/dev/null 2>&1; then
+  printf '%s\n' 'Missing pinned secret scanner gitleaks 8.30.1.' >&2
+  printf '%s\n' 'Install it explicitly: mise install aqua:gitleaks/gitleaks@8.30.1' >&2
+  exit 1
+fi
+# Anchor to the config dir so the scan target is this repo regardless of task cwd.
+cd "{{ mise_config_dir }}" || exit 1
+# Working-tree scan: covers uncommitted files and rsync-managed (non-git) copies.
+mise exec 'aqua:gitleaks/gitleaks@8.30.1' -- gitleaks dir --no-banner --redact .
+# History scan: catches secrets in past commits, but only when this config is a
+# git checkout. CI must fetch full history (fetch-depth: 0) for complete coverage.
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  mise exec 'aqua:gitleaks/gitleaks@8.30.1' -- gitleaks git --no-banner --redact .
+fi
+'''
+
+[tasks."verify:tools"]
+description = "Run the offline unit tests for the repository's Node validators"
+run = "node --test \"{{ mise_config_dir }}/tools/\""
 
 [tasks."auth:github"]
 description = "Sign in to GitHub CLI interactively; choose HTTPS or SSH task for initial transport setup"
@@ -88,10 +152,7 @@ case "$output" in
 esac
 '''
 
-[tasks."verify:config"]
-description = "Inspect the effective mise configuration"
-run = ["mise config ls", "mise bootstrap status"]
-
+# Foundation smoke test: core runtimes only. Capabilities add one representative check each. See ADR-017.
 [doctor.checks.git]
 description = "Git is available"
 run = "git --version"

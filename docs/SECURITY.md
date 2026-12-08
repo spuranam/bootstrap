@@ -19,8 +19,10 @@ injection, verification and provider-side revocation.
 
 ## AI risk
 
-`opencode` permission prompts are advisory application controls, not a secure OS sandbox. Review remote MCP servers,
-repo instructions, agent skills, and executable tasks before enabling them. Keep agent integrations off by default.
+Codex, Claude Code and `opencode` can read and modify source files and run commands with the user's authority; their
+approval prompts are not a secure OS sandbox. Review remote MCP servers, repo instructions, agent skills, and
+executable tasks before enabling them. Keep agent integrations off by default. Claude Code's self-updater is disabled
+in the `ai` capability ([ADR-012](../DECISIONS.md#adr-012--ai-is-optional-approvals-dont-equal-sandboxing)).
 
 ## Repository agent skills
 
@@ -39,5 +41,8 @@ repo instructions, agent skills, and executable tasks before enabling them. Keep
 
 - After lockfiles exist, review `MISE_LOCKED=1 mise bootstrap --dry-run` and `mise dot diff` before apply.
 - Pin tool versions and commit a generated platform-aware lockfile when online (`mise lock --global`).
+- `npm:@anthropic-ai/claude-code` is installed with `allow_builds`, so its npm postinstall script runs at install time —
+  an install-time code-execution surface. It is version-pinned in the committed lock and reviewed through the lock
+  workflow; keep `allow_builds` scoped to that single package and re-review the diff when the pin changes.
 - Restrict CI credentials: this repository's validation workflow uses no cloud or Bitwarden secrets.
 - Never run `mise bootstrap` as root; apt/dnf can request sudo only for packages.

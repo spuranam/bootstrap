@@ -13,10 +13,16 @@
 "brew:grep" = "latest"
 "brew:make" = "latest"
 "brew:openssl@3" = "latest"
+"brew:zsh" = "latest"
 "brew:zsh-completions" = "latest"
+
+[bootstrap.repos]
+# Pin the framework checkout; do not run its installer, which edits ~/.zshrc and may change the login shell.
+"~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git", ref = "1eebae3a3f2071b1502211547791e23495bbfb42" }
 
 # gcloud's archive backend needs a matching Python minor. The foundation installs
 # mise Python 3.14.10 before gcloud; this exact-version path avoids hidden sudo prompts.
+# The version below MUST match the python pin in config.toml; update both together.
 [env]
 CLOUDSDK_PYTHON = "{{ env.HOME }}/.local/share/mise/installs/python/3.14.10/bin/python"
 
@@ -49,5 +55,24 @@ for command in awk date find getopt grep ls make objdump openssl sed tar xargs; 
     *) printf 'Expected Homebrew GNU/developer command for %s; found %s\n' "$command" "$resolved" >&2; exit 1 ;;
   esac
 done
+'''
+
+[tasks."macos:zsh-check"]
+description = "Verify Homebrew zsh install and the pinned Oh My Zsh checkout (login-shell switch is optional)"
+run = '''
+zsh_path="/opt/homebrew/bin/zsh"
+
+# Required: Homebrew zsh is installed and the pinned Oh My Zsh checkout is present and intact.
+test -x "$zsh_path"
+"$zsh_path" --version
+test -f "$HOME/.oh-my-zsh/oh-my-zsh.sh"
+git -C "$HOME/.oh-my-zsh" rev-parse --verify HEAD
+
+# Optional per-device step (ADR-016): making Homebrew zsh the login shell. Warn, do not fail.
+if [ "${SHELL:-}" = "$zsh_path" ]; then
+  printf 'Login shell: %s\n' "$zsh_path"
+else
+  printf 'Note: Homebrew zsh is installed but not the login shell (SHELL=%s); switch with chsh (see README).\n' "${SHELL:-unset}"
+fi
 '''
 

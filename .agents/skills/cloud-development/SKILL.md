@@ -31,10 +31,11 @@ description: Use for mise-workstation cloud/Kubernetes setup, gcloud/Python/ADC 
 4. Confirm effective interpreter via `gcloud info --format='value(basic.python_location)'`. Workstation Python is
    pinned to mise 3.14.10; macOS `CLOUDSDK_PYTHON` points to that exact install before gcloud installation. On Linux,
    the override is unset; **do not** force it onto backend-provided Python.
-5. Run `mise run cloud:python-check` and other cloud diagnostics when those tasks exist and the cloud module is active.
-   Do not claim a mismatch is fixed merely by exporting `CLOUDSDK_PYTHON`.
-6. For OpenShift/Kubernetes, verify CLI versions first. Never switch live cluster contexts, change deployments, or apply
-   manifests without explicit approval.
+5. When the cloud module is active, run `mise run cloud:check` to verify gcloud and OpenTofu launch, and
+   `mise run cloud:python-check` to verify the interpreter. Do not claim a mismatch is fixed merely by exporting
+   `CLOUDSDK_PYTHON`.
+6. For OpenShift/Kubernetes, run `mise run kubernetes:check` to verify kubectl, Helm, Kustomize, `oc` and Tekton CLI.
+   Never switch live cluster contexts, change deployments, or apply manifests without explicit approval.
 7. For offboarding or compromise, distinguish `cloud:auth-revoke` from `cloud:adc-revoke`; require approval and never
    treat local file deletion alone as provider-side revocation.
 8. Summarize tool status, auth/ADC distinction, interpreter observed, and any unsupported backend/platform limitations.

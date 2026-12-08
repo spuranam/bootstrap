@@ -38,7 +38,8 @@ rsync-managed copy, inspect the source checkout and the files listed by the rsyn
   its contents and later edits have been reviewed.
 - **Credential issue or device loss:** Follow the provider-side revocation steps in
   [Credential and secret lifecycle](CREDENTIALS.md). Deleting local files alone does not revoke remote access.
-- **Capability removal:** Edit the ignored `miserc.local.toml`, inspect `mise bootstrap unapply` help and preview before
-  removing anything. Removing a capability does not necessarily uninstall its packages.
+- **Capability removal or workstation teardown:** Follow the staged [uninstall guide](UNINSTALL.md). It covers
+  `miserc.local.toml` selection, `mise bootstrap unapply`, separate package cleanup, credential revocation and optional
+  mise removal.
 
 Never run mise as root or use broad cleanup commands to recover from a failed bootstrap.

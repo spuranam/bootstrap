@@ -8,14 +8,20 @@ tkn = "github:tektoncd/cli"
 kubectl = "latest"
 helm = "latest"
 k9s = "latest"
+kustomize = "latest"
 oc = "latest"
 tkn = "latest"
 
 [tasks."kubernetes:check"]
 description = "Check Kubernetes and OpenShift CLI versions (offline)"
-run = ["kubectl version --client", "helm version --short", "oc version --client", "tkn version"]
+run = ["kubectl version --client", "helm version --short", "kustomize version", "oc version --client", "tkn version"]
 
 [doctor.checks.kubectl]
 description = "kubectl client exists"
 run = "kubectl version --client"
+hint = "Select kubernetes and run mise bootstrap"
+
+[doctor.checks.kustomize]
+description = "Kustomize CLI is installed and launchable"
+run = "kustomize version"
 hint = "Select kubernetes and run mise bootstrap"

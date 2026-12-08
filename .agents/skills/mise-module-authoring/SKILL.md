@@ -21,9 +21,13 @@ description: Use when adding or changing mise-workstation tools, packages, tasks
 - Never add secrets, work/personal identity details, or cloud tokens to TOML or dotfiles.
 - On macOS, keep the repository-owned `~/.zshrc` surface limited to the mise activation block and the bridge declared
   in `config.macos.toml`. Preserve untracked `~/.zshrc.local`; never absorb its device-specific contents into Git.
+- Manage macOS zsh with the Homebrew `zsh` package and pin Oh My Zsh through `[bootstrap.repos]`; never run the upstream
+  installer, keep framework activation and plugins/themes in `~/.zshrc.local`, and leave `/etc/shells`/`chsh` as an
+  explicit per-device step. See [ADR-016](../../../DECISIONS.md#adr-016--homebrew-zsh-with-pinned-oh-my-zsh).
 - Declare shared Apple Silicon formulae with native `brew:` packages in `config.macos.toml`. Preserve the reviewed
   GNU-first macOS PATH, including formula `gnubin`, `gnu-getopt`, GNU binutils and OpenSSL CLI paths. Do not add global
-  compiler/linker flags for keg-only libraries without a separate reviewed requirement.
+  compiler/linker flags for keg-only libraries without a separate reviewed requirement. See
+  [ADR-014](../../../DECISIONS.md#adr-014--gnu-first-macos-command-environment).
 
 ## Workflow
 

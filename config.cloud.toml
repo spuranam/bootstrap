@@ -5,6 +5,11 @@
 # The workstation Python is pinned to gcloud's required 3.14 minor. Install it
 # before gcloud so the macOS archive backend never tries an invisible sudo prompt.
 gcloud = { version = "latest", depends = ["python"] }
+opentofu = "latest"
+
+[tasks."cloud:check"]
+description = "Check Google Cloud CLI and OpenTofu versions (offline)"
+run = ["gcloud --version", "mise exec -- tofu version"]
 
 [tasks."cloud:auth"]
 description = "Interactive login for gcloud user CLI"
@@ -44,3 +49,8 @@ description = "A gcloud user account is selected"
 depends = ["gcloud"]
 run = 'test -n "$(gcloud auth list --filter=status:ACTIVE --format="value(account)" 2>/dev/null)"'
 hint = "Run mise run cloud:auth, then choose a project/account"
+
+[doctor.checks.opentofu]
+description = "OpenTofu CLI is installed and launchable"
+run = "tofu version"
+hint = "Select cloud and run mise bootstrap"

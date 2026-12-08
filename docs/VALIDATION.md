@@ -7,11 +7,13 @@ prefix when the checkout is `~/.config/mise`.
 
 ## Markdown and Agent Skills
 
-The Markdown linter is pinned as a task-only dependency. Install it explicitly once after mise and Node.js are
-available; it is not part of workstation bootstrap:
+The Markdown and shell linters are pinned, locked, task-only dependencies declared in the `maintenance` capability
+(committed to `mise.maintenance.lock`). They are not part of workstation bootstrap; install them explicitly once from
+their locks after mise and Node.js are available:
 
 ```sh
-MISE_CONFIG_DIR="$PWD" mise install npm:markdownlint-cli@0.47.0
+MISE_CONFIG_DIR="$PWD" MISE_LOCKED=1 mise -E maintenance install --locked \
+  node@26 npm:markdownlint-cli@0.50.1 aqua:koalaman/shellcheck@0.12.0
 ```
 
 After Markdown changes, lint every Markdown file, including hidden project skills:
@@ -50,10 +52,17 @@ run it after the selected tools have been installed.
 
 ## CI coverage
 
-CI runs the Markdown and skill checks, then parses mise configuration and previews selected capability combinations on
-macOS, Ubuntu and Fedora. It installs the pinned documentation tools and minimum Fedora container prerequisites, but
-does not run a non-dry-run workstation bootstrap, sign in to credential providers, install GUI apps or exercise live
-cloud access.
+CI runs several offline gates — Markdown lint, Agent Skills plus link/anchor checks and the config pin invariant
+(`verify:skills`), unit tests for the Node validators (`verify:tools`), task-shell shellcheck (`verify:shell`) and a
+gitleaks secret scan (`verify:secrets`) — then parses mise configuration and previews selected capability combinations
+on macOS, Ubuntu and Fedora. It installs the pinned, locked task-only linters and minimum Fedora container
+prerequisites.
+
+A dedicated `e2e` job additionally performs a **real locked bootstrap** on a clean, non-root Ubuntu runner
+(`desktop,supply-chain`): it installs foundation and supply-chain tools, applies the desktop dotfiles, runs
+`verify:core` and `supply-chain:check`, then unapplies the member modules — with a step timeout that guards against the
+`unapply` hang. CI still does not sign in to credential providers, install GUI apps, exercise live cloud access, or run
+a non-dry-run bootstrap on macOS.
 
 ## Real-device acceptance
 
@@ -71,8 +80,13 @@ record identity values, tokens, private keys or credential paths.
    second Python.
 5. **gcloud:** On macOS, `mise run cloud:python-check` shows workstation Python 3.14.10 for both Python and gcloud. On
    Linux, confirm `CLOUDSDK_PYTHON` is unset and gcloud uses its backend-provided runtime.
-6. **Locks:** Before the first consumer bootstrap, a seed maintainer has generated and reviewed locks for supported
+6. **Cloud and Kubernetes CLIs:** With those capabilities selected, `mise run cloud:check` reports gcloud and
+   OpenTofu versions, and `mise run kubernetes:check` reports the configured Kubernetes/OpenShift CLI versions,
+   including Kustomize.
+7. **Locks:** Before the first consumer bootstrap, a seed maintainer has generated and reviewed locks for supported
    platforms, tested a locked installation and committed the lockfiles and dependency sidecars.
 
-This repository has no recorded clean-device installation result. CI parsing and dry runs on an already configured
-machine do not satisfy the real-device acceptance criteria.
+CI now exercises the Linux CLI apply→verify→unapply lifecycle on an ephemeral Ubuntu runner (the `e2e` job), which is
+the first automated non-dry-run evidence. It is **not** a substitute for real-device acceptance: macOS (Homebrew/GNU
+PATH, Oh My Zsh, casks), GUI apps, SSO/OAuth and persistent multi-run behaviour on a durable device remain unproven.
+Config parsing and dry runs on an already configured machine do not satisfy these criteria.

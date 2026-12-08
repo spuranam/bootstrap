@@ -59,11 +59,31 @@ not exist, for example with `mkdir -p "$HOME/.config/mise"`. For an existing des
 before syncing. Preview the file copy:
 
 ```sh
+export SEED_CHECKOUT="/Volumes/spuranam/Projects/workspace/bootstrap"
+
 /usr/bin/rsync -aniv --checksum \
   --exclude='.git/' \
   --exclude='miserc.local.toml' \
   "$SEED_CHECKOUT/" \
   "$HOME/.config/mise/"
+
+/usr/bin/rsync -aniv --checksum \
+  "$SEED_CHECKOUT/" \
+  "$HOME/.config/mise/"
+
+# preview, change nothing
+MISE_LOCKED=1 mise bootstrap --update --dry-run
+# review dotfile changes (see below)
+mise dot diff
+# only after reviewing/approving:
+MISE_LOCKED=1 mise bootstrap --update
+mise doctor project
+
+####
+mise run verify:core
+mise doctor && mise doctor project
+# plus the module checks for whatever you selected, e.g.:
+mise run supply-chain:check   # kubernetes:check / ai:check / etc.
 ```
 
 The trailing slash copies the checkout's contents. `--checksum` compares file contents even when size and timestamp
@@ -121,6 +141,51 @@ Omit the tool name only when intentionally reviewing updates for all floating re
 `mise bootstrap --upgrade` as ways to bypass the lock review.
 
 Consumers keep using committed locks; they do not run this resolution workflow on their workstation.
+
+### Update Codex and Claude Code
+
+The optional `ai` capability installs both CLIs through mise's npm backend, using the foundation's managed Node.js.
+Claude Code's self-updater is disabled so its selected version follows the reviewed lock
+([ADR-012](../DECISIONS.md#adr-012--ai-is-optional-approvals-dont-equal-sandboxing)). Resolve each tool separately:
+
+```sh
+mise -E ai lock --global --bump 'npm:@openai/codex' --dry-run
+# Review the version and platform plan, then write the lock:
+mise -E ai lock --global --bump 'npm:@openai/codex'
+mise -E ai lock --global --bump 'npm:@anthropic-ai/claude-code' --dry-run
+# Review the version and platform plan, then write the lock:
+mise -E ai lock --global --bump 'npm:@anthropic-ai/claude-code'
+git status --short
+git diff -- config.ai.toml '*.lock' 'locks/**'
+MISE_LOCKED=1 mise -E ai bootstrap --dry-run --skip task
+```
+
+Review and commit the generated npm dependency sidecars under `locks/mise.ai/` along with `mise.ai.lock`. Test the
+locked install on a representative device before publishing the seed. Consumers install the versions in the committed
+lock and do not run `--bump`.
+
+### Update Oh My Zsh
+
+The macOS configuration pins the Oh My Zsh Git checkout to a full commit SHA in `config.macos.toml` under
+`[bootstrap.repos]` (rationale: [ADR-016](../DECISIONS.md#adr-016--homebrew-zsh-with-pinned-oh-my-zsh)). Update it only
+after reviewing the upstream changes. Find the current upstream commit:
+
+```sh
+git ls-remote https://github.com/ohmyzsh/ohmyzsh.git HEAD
+```
+
+Review the commit and its changes, then replace the `ref` with the reviewed full SHA. Preview the checkout plan before
+applying it:
+
+```sh
+mise bootstrap repos apply --dry-run
+# After reviewing the plan:
+mise bootstrap repos apply
+```
+
+The repository checkout is not covered by mise tool lockfiles. Keep Oh My Zsh automatic updates disabled in
+`~/.zshrc.local` so framework changes follow this reviewed pin. If the checkout at `~/.oh-my-zsh` has local edits or
+an unexpected remote, stop and reconcile it manually rather than forcing an update.
 
 ### Exact TOML pin
 
