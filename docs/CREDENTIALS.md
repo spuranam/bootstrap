@@ -134,7 +134,8 @@ mise run cloud:adc-status
 
 On macOS and Linux, user ADC is normally stored at
 `~/.config/gcloud/application_default_credentials.json`. `cloud:adc-status` verifies that ADC can mint a token but
-discards the token instead of printing it. When local development no longer needs ADC, explicitly approve and run:
+discards the token instead of printing it. Running ADC login again replaces credentials previously created by that
+login command. When local development no longer needs ADC, explicitly approve and run:
 
 ```sh
 mise run cloud:adc-revoke
@@ -150,6 +151,60 @@ ADC JSON into Bitwarden merely to replicate them between machines.
 Official references: [gcloud authentication](https://docs.cloud.google.com/sdk/docs/authenticate),
 [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials),
 and [ADC revocation](https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/revoke).
+
+### Use Vertex AI with OpenCode or Claude Code
+
+Both OpenCode and Claude Code can use Google Cloud's Agent Platform (formerly Vertex AI) with ADC. This uses the
+Google identity from `mise run cloud:adc`; it does not require a Gemini API key or an AI-provider key in fnox. The
+Google Cloud project, model access, API enablement, IAM permissions and region/quota must be approved and configured
+for the user. Keep work-specific project IDs and locations in local user configuration, not this repository.
+
+#### OpenCode
+
+OpenCode's `google-vertex` provider uses ADC and needs a project and location. After ADC is set up, add the following
+provider settings to the local OpenCode configuration (commonly `~/.config/opencode/opencode.json`). Merge the
+`providers` entry into the existing file; do not replace the managed permission defaults:
+
+```json
+{
+  "providers": {
+    "google-vertex": {
+      "settings": {
+        "project": "YOUR_APPROVED_PROJECT_ID",
+        "location": "YOUR_APPROVED_LOCATION"
+      }
+    }
+  }
+}
+```
+
+Alternatively, OpenCode accepts local environment variables such as `GOOGLE_CLOUD_PROJECT` and
+`GOOGLE_VERTEX_LOCATION` (also `VERTEX_LOCATION`). Put these in the device-local `~/.zshrc.local` only if you want
+every OpenCode session launched from zsh to use that project and location. Select an available Vertex model in
+OpenCode after configuration. The service account JSON method shown in some provider docs is not needed when using
+user ADC; do not create or distribute a service-account key for this setup.
+
+#### Claude Code
+
+Run `claude` and use `/setup-vertex` to configure Google Cloud's Agent Platform. Choose ADC as the credential source;
+the wizard writes the provider environment settings to Claude Code's user settings (`~/.claude/settings.json`),
+keeping them scoped to Claude Code. If following a manually approved setup, the relevant settings are
+`CLAUDE_CODE_USE_VERTEX=1`,
+`CLOUD_ML_REGION`, and `ANTHROPIC_VERTEX_PROJECT_ID`; use the project and region values approved for this device.
+
+Claude Code also supports an optional `gcpAuthRefresh` setting with
+`gcloud auth application-default login`. It can run that command when credentials need refreshing. Add it only if
+you want that behavior; authentication remains interactive and may require completing a browser flow.
+
+Google's ADC login may derive and store a quota project from the active gcloud configuration. If an organization
+requires a specific quota project, follow its approved instructions. Setting one with
+`gcloud auth application-default set-quota-project PROJECT_ID` updates local ADC and requires
+`serviceusage.services.use` on that project.
+
+OpenCode references: [Google Vertex provider](https://opencode.ai/docs/providers). Claude Code references:
+[Google Cloud's Agent Platform](https://code.claude.com/docs/en/google-vertex-ai) and
+[settings reference](https://code.claude.com/docs/en/settings-reference#gcpAuthRefresh). For quota-project behavior,
+see Google's [`set-quota-project` reference](https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/set-quota-project).
 
 ## fnox project secrets without Bitwarden
 

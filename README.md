@@ -433,8 +433,10 @@ Authentication is interactive and per-device. Do not copy credentials from anoth
   `fnox set NAME --provider keychain`, then expose it only to an explicit `fnox exec -- command` child process.
 - **Optional Bitwarden:** Only after selecting `bitwarden`, sign in to Desktop or authenticate the `bw` CLI for its
   separate purpose. Desktop does not authenticate `bw`; never persist `BW_SESSION`.
-- **Google Cloud:** Run `mise run cloud:auth` for gcloud and optional `mise run cloud:adc` for local client libraries;
-  these are separate credential stores. Use least-privilege identities and do not store service-account JSON here.
+- **Google Cloud:** Run `mise run cloud:auth` for gcloud and optional `mise run cloud:adc` for local client libraries
+  or AI tools using Vertex; these are separate credential stores. Use least-privilege identities and do not store
+  service-account JSON here. For OpenCode or Claude Code on Vertex, see
+  [the local provider setup](docs/CREDENTIALS.md#use-vertex-ai-with-opencode-or-claude-code).
 - **AI CLIs:** These use mise's npm backend and the workstation's managed Node.js. If your employer permits them,
   start `codex` or `claude` and complete the provider's interactive sign-in.
   Credentials stay in each CLI's per-user state and are not copied by mise. Claude Code's self-updater is disabled;
