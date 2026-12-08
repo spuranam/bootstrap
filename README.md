@@ -16,6 +16,7 @@ every machine; the validation guide separates static checks from real-device acc
 - [Validation](docs/VALIDATION.md)
 - [Recovery](docs/RECOVERY.md)
 - [Uninstall](docs/UNINSTALL.md)
+- [Container tools and `act` with Podman](docs/CONTAINERS.md)
 
 ## Quickstart (personal macOS, `dev`)
 
@@ -30,6 +31,9 @@ are in [Start here](#start-here) below, and this list does not replace them.
 
 On managed devices, follow employer policy and select only approved modules.
 
+Foundation-only Linux setup now includes Podman Desktop through Flatpak, so this project does not target headless
+servers as a foundation-only install.
+
 ## Start here
 
 Follow the numbered workflow once from top to bottom. Every machine starts from the same reviewed seed repository.
@@ -41,7 +45,6 @@ Steps 4, 6 and 7 show capability examples; use the same selection throughout.
 | Additional personal macOS workstation | Reviewed GitHub seed repository | `dev` or `full` |
 | Approved managed macOS workstation | Approved seed mirror/source distribution | Only employer-approved modules |
 | Linux development workstation | Reviewed GitHub seed repository | `platform`, `dev` or a custom subset |
-| Headless Linux server | Reviewed GitHub seed repository | Foundation only |
 
 Do not run mise itself as root. Ubuntu/Fedora prerequisites and Linux package installation may require `sudo`; on
 macOS, creating the Homebrew prefix may also require it. Review and approve each expected prompt. Software installation,
@@ -58,7 +61,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 | Selection | Modules | Intended use |
 | --- | --- | --- |
-| Foundation | None | Common runtimes/CLIs; GNU-first Homebrew command environment on macOS |
+| Foundation | None | Common runtimes/CLIs, Hugo, yq, act, Podman and Podman Desktop; GNU-first Homebrew command environment on macOS |
 | `dev` | `desktop`, `ai`, `cloud` | Personal GUI development workstation |
 | `platform` | `cloud`, `kubernetes`, `supply-chain` | Cloud/platform engineering without desktop or AI modules |
 | `full` | All general workstation modules | Workstation needing every non-credential capability |
@@ -74,6 +77,13 @@ The available optional modules are:
 | `kubernetes` | kubectl, Kustomize, OpenShift `oc`, Helm, Tekton `tkn` and k9s |
 | `supply-chain` | cosign, syft, grype and trivy |
 | `bitwarden` | Optional Bitwarden CLI and Bitwarden Desktop on macOS |
+
+The base includes Hugo, `yq`, `act`, Podman and Podman Desktop. Hugo, `yq` and `act` are mise/Aqua tools with committed
+lock entries. `act` is configured to use Podman's Docker-compatible API
+socket; upstream `act` does not guarantee Podman compatibility, so treat this integration as best-effort and validate
+the workflows you depend on. See [Container tools and `act` with Podman](docs/CONTAINERS.md) for first-run setup,
+Linux's Flathub prerequisite and the `mise run act-podman` wrapper. Buildah is not installed because it is unsupported
+on macOS.
 
 On macOS, the `desktop` capability installs Visual Studio Code through its Homebrew cask. The same declaration manages
 the `/opt/homebrew/bin/code` and `/opt/homebrew/bin/code-tunnel` links; no separate “Shell Command: Install 'code'
@@ -274,7 +284,7 @@ mise -E desktop,ai,cloud,bitwarden config ls
 # Example managed-device subset
 mise -E cloud,kubernetes,supply-chain config ls
 
-# Foundation-only server
+# Base-only workstation (includes Hugo, yq, act, Podman and Podman Desktop)
 mise config ls
 ```
 
@@ -301,13 +311,16 @@ the following preview and apply steps. A missing tool, checksum or platform entr
 reviewed repository update.
 
 Lockfiles make mise-managed tool resolution reproducible where the selected backend records the required metadata.
-They do not freeze apt/dnf repositories, Homebrew casks, vendor services, credentials or GUI authorization, and they do
-not make downloads offline.
+They do not freeze apt/dnf repositories, Homebrew casks, Flatpak remotes, vendor services, credentials or GUI
+authorization, and they do not make downloads offline.
 
 Seed maintainers generating initial platform coverage or updating tool versions should follow
 [Maintenance and updates](docs/MAINTENANCE.md). Consumers stop after this step and use only the committed locks.
 
 ### Step 6 — Preview without changing the workstation
+
+On Linux, before the first bootstrap, follow the [container-tools preflight](docs/CONTAINERS.md#linux-preflight)
+to install Flatpak and add the user-scoped Flathub remote required for Podman Desktop.
 
 Run the command matching Step 4. Examples:
 
@@ -315,7 +328,7 @@ Run the command matching Step 4. Examples:
 # dev, platform or full workstation
 MISE_LOCKED=1 mise -E dev bootstrap --dry-run
 
-# Foundation-only server
+# Base-only workstation (includes Hugo, yq, act, Podman and Podman Desktop)
 MISE_LOCKED=1 mise bootstrap --dry-run
 
 # Example managed-device subset
@@ -418,8 +431,9 @@ exec zsh -l
 # exec bash -l
 ```
 
-Linux GUI applications are not installed automatically because vendor repositories and Flatpak availability vary.
-Install approved Bitwarden Desktop or VS Code separately when required.
+Podman Desktop is the base workstation's Linux GUI exception and requires the documented Flatpak/Flathub preflight.
+Other Linux GUI applications are not installed automatically because vendor repositories and Flatpak availability
+vary; install approved Bitwarden Desktop or VS Code separately when required.
 
 ### Step 8 — Establish identity on this device
 
@@ -461,6 +475,7 @@ Run the common checks after applying the reviewed setup and, on macOS, after mak
 
 ```sh
 mise run verify:core
+mise run podman:desktop-check
 mise run macos:brew-check  # macOS only
 mise run macos:zsh-check  # macOS only
 mise doctor
@@ -486,6 +501,9 @@ mise run bitwarden:status  # only when the bitwarden capability is selected
 
 Run only applicable tasks. Authentication checks can fail until the corresponding login is complete. A CI dry run does
 not prove that GUI, MDM, SSO, SSH agent or cloud access works on a real device.
+
+To use `act` with the local Podman machine/socket, run it through `mise run act-podman -- <act arguments>` as described
+in the [container-tools guide](docs/CONTAINERS.md#run-act-through-podman).
 
 ## Updates and maintenance
 
@@ -539,10 +557,10 @@ Repository-maintenance checks are separate from workstation onboarding. See
 ## Repository layout
 
 ```text
-config.toml                    shared foundation, tasks and diagnostics
+config.toml                    shared foundation, Hugo/yq/act tools, tasks and diagnostics
 miserc.toml                    platform discovery and named capability sets
-config.macos.toml             macOS shell setup, Homebrew packages and GNU-first PATH
-config.linux.toml             Linux shell setup and apt/dnf prerequisites
+config.macos.toml             macOS shell setup, Podman/Desktop, Homebrew packages and GNU-first PATH
+config.linux.toml             Linux shell setup, Podman/Desktop, apt/dnf and Flatpak prerequisites
 config.desktop.toml           optional desktop tools and settings
 config.bitwarden.toml         optional Bitwarden CLI/Desktop integration
 config.ai.toml                optional AI tools and settings
@@ -554,7 +572,8 @@ examples/                     safe local-selection and fnox templates
 dotfiles/                     nonsecret Git, VS Code and OpenCode defaults
 .agents/skills/               project-local repository-maintenance skills
 .github/workflows/            Markdown, skill and configuration validation
-docs/                         credentials, security, validation, recovery and uninstall guidance
+docs/                         credentials, containers, security, validation, recovery and uninstall guidance
+mise-tasks/                   small platform-aware task wrappers such as act through Podman
 ```
 
 ## Reference documentation

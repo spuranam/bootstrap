@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+#MISE description="Run act against the local Podman Docker-compatible API socket"
+set -euo pipefail
+
+case "$(uname -s)" in
+  Darwin)
+    podman_socket="$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}')" || {
+      printf '%s\n' 'Could not inspect the Podman machine. Complete Podman Desktop onboarding first.' >&2
+      exit 1
+    }
+    ;;
+  Linux)
+    runtime_dir="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+    podman_socket="$runtime_dir/podman/podman.sock"
+    if [[ ! -S "$podman_socket" ]]; then
+      printf 'Podman user socket is not active: %s\n' "$podman_socket" >&2
+      printf '%s\n' 'Start it with: systemctl --user start podman.socket' >&2
+      exit 1
+    fi
+    ;;
+  *)
+    printf 'Unsupported operating system: %s\n' "$(uname -s)" >&2
+    exit 1
+    ;;
+esac
+
+if [[ ! -S "$podman_socket" ]]; then
+  printf 'Podman socket is not active: %s\n' "$podman_socket" >&2
+  printf '%s\n' 'Start the Podman machine in Podman Desktop and retry.' >&2
+  exit 1
+fi
+
+socket_uri="unix://$podman_socket"
+exec env DOCKER_HOST="$socket_uri" act --container-daemon-socket "$socket_uri" "$@"

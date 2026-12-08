@@ -8,9 +8,14 @@ bash = true
 "apt:git" = "latest"
 "apt:curl" = "latest"
 "apt:ca-certificates" = "latest"
+"apt:flatpak" = "latest"
+"apt:podman" = "latest"
 "dnf:git" = "latest"
 "dnf:curl" = "latest"
 "dnf:ca-certificates" = "latest"
+"dnf:flatpak" = "latest"
+"dnf:podman" = "latest"
+"flatpak-user:io.podman_desktop.PodmanDesktop" = { os = "linux" }
 
 [dotfiles]
 "~/.bash_profile/mise-path" = { line = 'export PATH="$HOME/.local/bin:$PATH"', position = "prepend" }

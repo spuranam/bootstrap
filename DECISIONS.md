@@ -170,3 +170,23 @@ module `:check` and `*-status` tasks (`ai:check`, `kubernetes:check`, `supply-ch
 `bitwarden:status`) and in `verify:core`. **Rationale:** Keep doctor fast and uniform across capabilities and avoid
 listing every installed tool in two places. **Tradeoff:** `mise doctor` alone does not flag every missing tool; run the
 capability's `:check` task (README Step 9) for full coverage.
+
+## ADR-018 — General YAML and container tools are part of the base
+
+**Decision:** Install `yq`, `act`, Podman and Podman Desktop as part of the default workstation configuration. Use
+mise/Aqua locks for `yq` and `act`; use the host package manager for Podman and Podman Desktop. On Linux, install
+Podman from apt/dnf and Podman Desktop as a user Flatpak after the user has configured Flathub. On macOS, use
+Homebrew for both Podman and Podman Desktop to avoid mixing Podman's Homebrew installation with its separate DMG
+installer. Do not install Buildah because the project targets macOS as well as Linux and Buildah is not supported on
+macOS. **Rationale:** These are part of the standard toolset on every managed workstation. **Tradeoffs:** Native
+package-manager and Flatpak versions are not pinned by mise lockfiles; Linux setup requires a one-time Flathub remote
+configuration, and Podman Desktop first-run machine setup is interactive. `act` uses Podman's Docker-compatible API
+socket through a helper, but upstream `act` does not guarantee Podman compatibility; validate workflows on both
+supported operating systems before relying on them.
+
+## ADR-019 — Hugo is part of the base toolchain
+
+**Decision:** Manage Hugo as a mise/Aqua tool in the shared foundation and record its resolved artifacts in
+`mise.lock`. **Rationale:** Hugo is a general-purpose site generator useful across workstation profiles, and the
+existing Aqua lock workflow provides consistent, reviewed versions for macOS and Linux. **Tradeoff:** A rolling
+`latest` request advances only when seed maintainers deliberately resolve and review a new lock.

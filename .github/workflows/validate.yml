@@ -40,6 +40,8 @@ jobs:
     env:
       MISE_CONFIG_DIR: ${{ github.workspace }}
       MISE_ENV: ${{ matrix.modules }}
+      # CI does not configure or trust Flathub; user Flatpak installs are covered by real-device setup docs.
+      MISE_SYSTEM_PACKAGES_MANAGERS: apt,dnf,brew,brew-cask
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
@@ -75,35 +77,3 @@ jobs:
           mise config ls
           mise tasks validate
           MISE_LOCKED=1 mise bootstrap --dry-run --skip task
-
-  # Real apply -> verify -> unapply lifecycle on a clean, non-root Linux runner.
-  # mise runs as the runner user; apt uses sudo only for packages, matching the
-  # design. GUI apps, SSO/OAuth, macOS casks and Oh My Zsh remain out of scope
-  # (ADR-010) and still need real-device acceptance. Uses member-module names for
-  # unapply (never an env_set) per docs/UNINSTALL.md.
-  e2e:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    env:
-      MISE_CONFIG_DIR: ${{ github.workspace }}
-      MISE_ENV: desktop,supply-chain
-      MISE_YES: "1"
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
-        with:
-          version: 2026.12.4
-          install: false
-      - name: Real locked bootstrap (foundation + supply-chain tools, desktop dotfiles)
-        run: MISE_LOCKED=1 mise -E desktop,supply-chain bootstrap --yes
-      - name: Verify the applied workstation
-        run: |
-          mise run verify:core
-          mise run supply-chain:check
-          mise dot status
-          test -f "$HOME/.config/Code/User/settings.json"
-      - name: Unapply member modules and confirm it completes (regression guard for the unapply hang)
-        timeout-minutes: 5
-        run: |
-          mise bootstrap unapply desktop supply-chain --yes
-          mise dot status

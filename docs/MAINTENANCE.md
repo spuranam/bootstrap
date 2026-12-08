@@ -233,18 +233,36 @@ mise -E bitwarden lock --global 'npm:@bitwarden/cli' \
 Never hand-write or guess lock metadata. Before designating a seed ready for consumers, follow the locked-install and
 clean-device evidence requirements in [validation](VALIDATION.md).
 
-## Upgrade Homebrew formulae on macOS
+## Upgrade package-manager tools and applications
 
-Homebrew formula declarations use `"latest"` as a presence policy: ordinary apply accepts the installed version and
-does not upgrade it. Formula upgrades are separate from mise tool lock updates and are not recorded in mise lockfiles.
-Review them independently:
+OS package manager declarations use `"latest"` as a presence policy: ordinary apply accepts an installed version and
+does not upgrade it. Package upgrades are separate from mise tool lock updates and are not recorded in mise lockfiles.
+Review the exact manager plan first:
 
 ```sh
 mise bootstrap packages upgrade --manager brew --dry-run
-# After reviewing and explicitly approving package-manager changes:
+# Review the proposed formula upgrades; then apply with explicit approval:
 mise bootstrap packages upgrade --manager brew
 mise run macos:brew-check
+
+# macOS GUI applications, including Podman Desktop:
+mise bootstrap packages upgrade --manager brew-cask --dry-run
+# After reviewing the plan:
+mise bootstrap packages upgrade --manager brew-cask
+
+# Linux user-scoped Flatpak applications, including Podman Desktop:
+mise bootstrap packages upgrade --manager flatpak-user --dry-run
+# After reviewing the plan:
+mise bootstrap packages upgrade --manager flatpak-user
 ```
+
+These operations use each manager's configured repositories/remotes and current package metadata. They do not change
+`mise.lock` or pin Podman/Podman Desktop versions. Hugo, `yq` and `act` are different: they are Aqua tools, so update
+their resolved versions with the reviewed lock workflow above. On Linux, confirm the user's Flathub remote is configured
+before upgrading Podman Desktop; see [container setup](CONTAINERS.md#linux-preflight). Homebrew cask auto-update
+behavior is defined by each cask; mise's cask upgrade operation updates configured casks when its package metadata
+shows a newer version. See mise's [package manager guide](https://mise.jdx.dev/bootstrap/packages/) for current
+manager behavior.
 
 ## Review and publish the seed
 

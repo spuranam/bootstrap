@@ -56,13 +56,8 @@ CI runs several offline gates — Markdown lint, Agent Skills plus link/anchor c
 (`verify:skills`), unit tests for the Node validators (`verify:tools`), task-shell shellcheck (`verify:shell`) and a
 gitleaks secret scan (`verify:secrets`) — then parses mise configuration and previews selected capability combinations
 on macOS, Ubuntu and Fedora. It installs the pinned, locked task-only linters and minimum Fedora container
-prerequisites.
-
-A dedicated `e2e` job additionally performs a **real locked bootstrap** on a clean, non-root Ubuntu runner
-(`desktop,supply-chain`): it installs foundation and supply-chain tools, applies the desktop dotfiles, runs
-`verify:core` and `supply-chain:check`, then unapplies the member modules — with a step timeout that guards against the
-`unapply` hang. CI still does not sign in to credential providers, install GUI apps, exercise live cloud access, or run
-a non-dry-run bootstrap on macOS.
+prerequisites. The config matrix excludes the Flatpak package manager because CI does not configure or trust Flathub.
+CI does not run non-dry-run workstation bootstrap, install GUI apps, or perform privileged package setup.
 
 ## Real-device acceptance
 
@@ -71,22 +66,25 @@ mise version, selected capabilities, lockfile revision, bootstrap result and app
 record identity values, tokens, private keys or credential paths.
 
 1. **macOS Apple Silicon:** Apply the reviewed locked bootstrap, open a fresh login shell, and run
-   `mise run macos:brew-check`. Confirm unprefixed GNU commands and Homebrew developer CLIs resolve under
-   `/opt/homebrew`.
-2. **Ubuntu and Fedora:** Apply the same reviewed configuration with the expected package manager. Validate the CLI-only
-   foundation without requiring a GUI.
-3. **Rerun:** Confirm user files are preserved and `mise dot diff` is understandable.
-4. **Python and uv:** `uv python list --only-installed` shows the mise-installed interpreter; uv does not download a
+   `mise run macos:brew-check` and `mise run podman:desktop-check`. Confirm unprefixed GNU commands and Homebrew
+   developer CLIs resolve under `/opt/homebrew`; complete Podman Desktop onboarding and initialize its machine.
+2. **Ubuntu and Fedora:** Complete the documented Flatpak/Flathub preflight, apply the reviewed configuration with the
+   expected package manager, and run `mise run podman:desktop-check`. Confirm the CLI foundation and user Flatpak app.
+3. **Podman-backed `act`:** Start the Podman machine or rootless socket, run a representative workflow with
+   `mise run act-podman -- <event>`, and record which workflow features work. Upstream `act` does not guarantee Podman
+   compatibility; CI remains the source of truth for workflows not validated locally.
+4. **Rerun:** Confirm user files are preserved and `mise dot diff` is understandable.
+5. **Python and uv:** `uv python list --only-installed` shows the mise-installed interpreter; uv does not download a
    second Python.
-5. **gcloud:** On macOS, `mise run cloud:python-check` shows workstation Python 3.14.10 for both Python and gcloud. On
+6. **gcloud:** On macOS, `mise run cloud:python-check` shows workstation Python 3.14.10 for both Python and gcloud. On
    Linux, confirm `CLOUDSDK_PYTHON` is unset and gcloud uses its backend-provided runtime.
-6. **Cloud and Kubernetes CLIs:** With those capabilities selected, `mise run cloud:check` reports gcloud and
+7. **Cloud and Kubernetes CLIs:** With those capabilities selected, `mise run cloud:check` reports gcloud and
    OpenTofu versions, and `mise run kubernetes:check` reports the configured Kubernetes/OpenShift CLI versions,
    including Kustomize.
-7. **Locks:** Before the first consumer bootstrap, a seed maintainer has generated and reviewed locks for supported
+8. **Locks:** Before the first consumer bootstrap, a seed maintainer has generated and reviewed locks for supported
    platforms, tested a locked installation and committed the lockfiles and dependency sidecars.
 
-CI now exercises the Linux CLI apply→verify→unapply lifecycle on an ephemeral Ubuntu runner (the `e2e` job), which is
-the first automated non-dry-run evidence. It is **not** a substitute for real-device acceptance: macOS (Homebrew/GNU
-PATH, Oh My Zsh, casks), GUI apps, SSO/OAuth and persistent multi-run behaviour on a durable device remain unproven.
-Config parsing and dry runs on an already configured machine do not satisfy these criteria.
+CI checks configuration and dry-run plans only. It is **not** a substitute for real-device acceptance: package-manager
+installs, macOS (Homebrew/GNU PATH, Oh My Zsh, casks), Podman machine creation, Flatpak desktop integration, SSO/OAuth
+and persistent multi-run behavior on a durable device remain unproven. Config parsing and dry runs on an already
+configured machine do not satisfy these criteria.

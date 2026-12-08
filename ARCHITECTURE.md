@@ -3,9 +3,9 @@
 ## Mission
 
 Create a portable, version-controlled developer workstation on macOS and Linux that is **declarative by default**,
-applies safely to multiple devices, and is approachable to maintain. The platform enables Go, Python/uv, Node.js, VS
-Code, OpenCode, cloud tooling, Kubernetes/OpenShift/Tekton and secure software supply-chain utilities without cloning
-device credentials.
+applies safely to multiple devices, and is approachable to maintain. The base includes common development and
+container CLIs; the platform also enables Go, Python/uv, Node.js, VS Code, OpenCode, cloud tooling,
+Kubernetes/OpenShift/Tekton and secure software supply-chain utilities without cloning device credentials.
 
 ## Principles
 
@@ -60,10 +60,10 @@ saves a choice locally. Never commit the selection as a global policy or couple 
 
 | Component                  | Owned concerns                                                          | Explicit exclusions                                 |
 | -------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------- |
-| `config.toml`              | Core versions, explicit-install policy, Git defaults and checks         | Secrets, corporate identity, GUI apps               |
+| `config.toml`              | Core runtimes/CLIs, Hugo, yq, act, explicit-install policy and checks   | Secrets, corporate identity, GUI apps               |
 | `miserc.toml`              | Platform discovery and named module sets                                | Credentials, package installations                  |
-| `config.macos.toml`        | Homebrew zsh/Oh My Zsh, packages and GNU-first PATH                     | Local shell body; shell change outside bootstrap    |
-| `config.linux.toml`        | bash shell activation, apt/dnf prerequisites                            | GUI package repos not uniformly present             |
+| `config.macos.toml`        | Homebrew zsh/Oh My Zsh, Podman, Podman Desktop and GNU-first PATH       | Local shell body; shell change outside bootstrap    |
+| `config.linux.toml`        | bash activation, apt/dnf Podman/Flatpak packages, Podman Desktop        | Flathub remote setup; local GUI session             |
 | `config.desktop.toml`      | VS Code, Ghostty, iTerm2, Go Mono Nerd Font, VS Code Git tools          | Credential-provider installation                    |
 | `config.bitwarden.toml`    | Optional Bitwarden CLI/desktop integration                              | Login, sessions or private-key export               |
 | `config.ai.toml`           | Herdr, OpenCode, Codex, Claude Code, fnox and local policies            | AI provider tokens, MCP auto-authorization          |

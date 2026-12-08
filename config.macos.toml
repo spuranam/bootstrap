@@ -13,8 +13,10 @@
 "brew:grep" = "latest"
 "brew:make" = "latest"
 "brew:openssl@3" = "latest"
+"brew:podman" = "latest"
 "brew:zsh" = "latest"
 "brew:zsh-completions" = "latest"
+"brew-cask:podman-desktop" = { adopt = true, os = "macos" }
 
 [bootstrap.repos]
 # Pin the framework checkout; do not run its installer, which edits ~/.zshrc and may change the login shell.

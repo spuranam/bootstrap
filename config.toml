@@ -20,6 +20,9 @@ uv = "0.13.13"
 gh = "latest"
 jq = "latest"
 ripgrep = "latest"
+"aqua:mikefarah/yq" = "latest"
+"aqua:nektos/act" = "latest"
+"aqua:gohugoio/hugo" = "latest"
 
 [env]
 # uv sees mise Python as a system interpreter. No redundant uv Python install.
@@ -35,8 +38,8 @@ description = "Post-bootstrap informational check (no login or secret access)"
 run = ["mise --version", "git --version"]
 
 [tasks."verify:core"]
-description = "Verify the cross-platform CLI foundation"
-run = ["mise --version", "git --version", "go version", "python --version", "node --version", "uv --version", "gh --version", "jq --version", "rg --version"]
+description = "Verify the cross-platform runtime, CLI and container foundation"
+run = ["mise --version", "git --version", "go version", "python --version", "node --version", "uv --version", "gh --version", "jq --version", "rg --version", "hugo version", "yq --version", "act --version", "podman --version"]
 
 [tasks."verify:docs"]
 description = "Lint every repository Markdown file, including project-local Agent Skills"
@@ -117,6 +120,32 @@ fi
 description = "Run the offline unit tests for the repository's Node validators"
 run = "node --test \"{{ mise_config_dir }}/tools/\""
 
+[tasks."podman:desktop-check"]
+description = "Verify Podman Desktop is installed by the platform package manager"
+run = '''
+case "$(uname -s)" in
+  Darwin)
+    app="/Applications/Podman Desktop.app"
+    test -d "$app" || {
+      printf 'Missing expected application: %s\\n' "$app" >&2
+      exit 1
+    }
+    printf 'Podman Desktop: %s\\n' "$app"
+    ;;
+  Linux)
+    flatpak info --user io.podman_desktop.PodmanDesktop >/dev/null || {
+      printf '%s\\n' 'Podman Desktop is not installed for this user from Flatpak.' >&2
+      exit 1
+    }
+    flatpak info --user --show-ref io.podman_desktop.PodmanDesktop
+    ;;
+  *)
+    printf 'Unsupported operating system: %s\\n' "$(uname -s)" >&2
+    exit 1
+    ;;
+esac
+'''
+
 [tasks."auth:github"]
 description = "Sign in to GitHub CLI interactively; choose HTTPS or SSH task for initial transport setup"
 run = "gh auth login --hostname github.com --web"
@@ -167,6 +196,26 @@ hint = "Run mise bootstrap --only tools"
 description = "mise selected Go is available"
 run = "go version"
 hint = "Run mise bootstrap --only tools"
+
+[doctor.checks.yq]
+description = "yq YAML/JSON/TOML processor is available"
+run = "yq --version"
+hint = "Run mise install --locked aqua:mikefarah/yq"
+
+[doctor.checks.hugo]
+description = "Hugo static site generator is available"
+run = "hugo version"
+hint = "Run mise install --locked aqua:gohugoio/hugo"
+
+[doctor.checks.act]
+description = "act CLI is available"
+run = "act --version"
+hint = "Run mise install --locked aqua:nektos/act"
+
+[doctor.checks.podman]
+description = "Podman CLI is available"
+run = "podman --version"
+hint = "Apply the platform package declarations in the reviewed bootstrap plan"
 
 [doctor.checks.node]
 description = "mise selected Node.js is available"

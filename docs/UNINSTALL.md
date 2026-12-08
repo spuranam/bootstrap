@@ -70,7 +70,10 @@ changes with `mise dot status` before deleting the active config.
 This repository declares these macOS formulae and a pinned Oh My Zsh Git checkout:
 
 - `binutils`, `coreutils`, `findutils`, `gawk`, `git`, `gnu-getopt`, `gnu-sed`, `gnu-tar`, `grep`, `make`,
-  `openssl@3`, `zsh`, `zsh-completions`
+  `openssl@3`, `podman`, `zsh`, `zsh-completions`
+
+The base configuration also installs the `podman-desktop` cask. Remove it separately with
+`brew uninstall --cask podman-desktop` only after reviewing the containers and machine data described below.
 
 `mise bootstrap unapply` does not remove the checkout at `~/.oh-my-zsh`. If you want to remove it, inspect that path
 and preserve any custom themes or plugins before deleting it manually. If you changed the login shell to Homebrew zsh,
@@ -95,9 +98,11 @@ Uninstall only packages you have confirmed should be removed, using `brew uninst
 capability and can remove packages that another setup expects. Do not assume a declared package was introduced by this
 project, especially when the initial bootstrap reported it was already installed.
 
-On Linux, the `config.linux.toml` foundation declares `git`, `curl` and `ca-certificates` for apt or dnf. Review them
-with the system package manager and remove only packages you confirmed this setup added and that no other software
-needs. `mise bootstrap unapply` does not remove apt/dnf packages.
+On Linux, the `config.linux.toml` foundation declares `git`, `curl`, `ca-certificates`, `flatpak` and `podman` for apt
+or dnf, plus the user Flatpak app `io.podman_desktop.PodmanDesktop`. Review system packages with apt/dnf and remove only
+packages you confirmed this setup added and that no other software needs. Remove the user app, if wanted, with
+`flatpak uninstall --user io.podman_desktop.PodmanDesktop`. `mise bootstrap unapply` does not remove OS packages or
+Flatpak apps.
 
 The optional `desktop:vscode-extensions` task installs extensions separately from bootstrap. If you ran it, check
 `code --list-extensions` and remove only extensions you intend to remove, for example with
@@ -109,6 +114,10 @@ Removing a CLI does not revoke provider access. Revoke or sign out through each 
 removing its local state. Use [Credential and secret lifecycle](CREDENTIALS.md) for GitHub, gcloud/ADC, Bitwarden and
 fnox cleanup. Do not copy credentials to a backup or delete cloud credential files as a substitute for provider-side
 revocation.
+
+Podman containers, images, volumes and the macOS Podman machine live outside mise's tool-install directories. Review
+and back up any data you need before removing Podman. Do not run `podman machine reset` or delete Podman's data
+directories as a generic cleanup step; those actions can destroy containers and volumes.
 
 Codex and Claude Code keep per-user state outside mise's tool-install directories. Decide separately whether to retain
 their settings, MCP choices, session history and other local data. Deleting that data is not required to remove their
