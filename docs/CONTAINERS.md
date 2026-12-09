@@ -14,6 +14,8 @@ On macOS, this project deliberately keeps both Podman components under Homebrew.
 bundles Podman Desktop and Podman, but should not be mixed with a separate Homebrew Podman installation. On Linux,
 Flatpak is installed through apt/dnf; the user-scoped Flathub remote is configured as a one-time prerequisite before
 the first full bootstrap. Podman Desktop's first-run setup and creation of a macOS Podman machine remain interactive.
+On macOS, mise skips Podman Desktop if its cask is already recorded as Homebrew-managed; use Homebrew or the app's
+updater for that existing installation. The `adopt = true` declaration applies only when mise first installs a cask.
 
 ## Linux preflight
 

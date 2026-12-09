@@ -12,7 +12,7 @@ auto_install = false
 # Commit only mise-generated lockfiles and their reviewed dependency sidecars.
 
 [tools]
-go = "1.27.4"
+go = "1.27.5"
 # Keep in sync with CLOUDSDK_PYTHON in config.macos.toml, which hardcodes this exact version.
 python = "3.14.10"
 node = "26"

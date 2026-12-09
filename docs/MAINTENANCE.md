@@ -111,6 +111,11 @@ or rolling channel such as `gh = "latest"`. Committed lockfiles record a selecte
 Change the request only when deliberately changing that policy; ordinary upgrades of a rolling or release-line request
 usually change only its lock entry.
 
+Version indexes can lag a newly published upstream release. When the upstream project has announced a newer version
+than `mise latest` or a lock preview reports, verify the release on the publisher's official page and resolve that
+specific version with `mise lock TOOL@VERSION`. Review the generated checksums and URLs for every supported platform
+before accepting the lock update.
+
 For mise-managed `gcloud`, do not use `gcloud components update` as the workstation upgrade path. It changes the local
 CLI and may move it beyond the version recorded in mise's lockfile; it does not update cloud resources. Use the reviewed
 lock workflow below. See Google's [component management guide](https://docs.cloud.google.com/sdk/docs/components).
@@ -261,8 +266,10 @@ These operations use each manager's configured repositories/remotes and current 
 their resolved versions with the reviewed lock workflow above. On Linux, confirm the user's Flathub remote is configured
 before upgrading Podman Desktop; see [container setup](CONTAINERS.md#linux-preflight). Homebrew cask auto-update
 behavior is defined by each cask; mise's cask upgrade operation updates configured casks when its package metadata
-shows a newer version. See mise's [package manager guide](https://mise.jdx.dev/bootstrap/packages/) for current
-manager behavior.
+shows a newer version. Mise skips casks it identifies as installed by Homebrew; `adopt = true` does not transfer
+ownership of an already Homebrew-managed cask. Upgrade those casks with Homebrew, or use the application's updater
+when available. See mise's [package manager guide](https://mise.jdx.dev/bootstrap/packages/) for current manager
+behavior.
 
 ## Review and publish the seed
 
