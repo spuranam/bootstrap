@@ -297,7 +297,7 @@ Mise separates the requested update policy from the reproducible installation:
 
 | Mechanism | Meaning |
 | --- | --- |
-| `config*.toml` | Allowed request: exact (`python = "3.14.10"`), release line (`node = "26"`) or rolling (`gh = "latest"`) |
+| `config*.toml` | Allowed request: exact (`python = "3.14.11"`), release line (`node = "26"`) or rolling (`gh = "latest"`) |
 | `mise*.lock` and `locks/` | Exact resolved tool versions, artifact metadata and dependency graphs to commit |
 | `--locked` or `MISE_LOCKED=1` | Fail instead of resolving a tool or platform that committed locks do not cover |
 
@@ -522,7 +522,7 @@ procedures.
 
 ### Google Cloud CLI Python
 
-The workstation Python is mise-managed Python 3.14.10. On macOS, `CLOUDSDK_PYTHON` points to that exact mise install
+The workstation Python is mise-managed Python 3.14.11. On macOS, `CLOUDSDK_PYTHON` points to that exact mise install
 before gcloud installs, avoiding an invisible `sudo` prompt during bootstrap. Linux does not set this override and uses
 the runtime provided by its gcloud backend. Verify the selected runtime with `mise run cloud:python-check`. See
 [ADR-006](DECISIONS.md#adr-006--google-cloud-cli-uses-its-supported-python-runtime).

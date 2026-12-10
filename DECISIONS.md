@@ -43,14 +43,14 @@ approved OS, hardware or separately scoped agent.
 
 ## ADR-005 — mise Python, uv for packages and environments
 
-**Decision:** Mise installs Python 3.14.10, uv 0.13.13. `UV_PYTHON_PREFERENCE = only-system`;
+**Decision:** Mise installs Python 3.14.11, uv 0.13.13. `UV_PYTHON_PREFERENCE = only-system`;
 `UV_PYTHON_DOWNLOADS = manual`. Projects can override mise Python. **Rationale:** Avoid duplicate Python managers and
 make Python selection explicit. **Tradeoff:** uv will not auto-provision a missing Python. Install it through mise
 first.
 
 ## ADR-006 — Google Cloud CLI uses its supported Python runtime
 
-**Decision:** Install `gcloud` via mise and pin workstation Python to `3.14.10`. On macOS, set `CLOUDSDK_PYTHON` to
+**Decision:** Install `gcloud` via mise and pin workstation Python to `3.14.11`. On macOS, set `CLOUDSDK_PYTHON` to
 that exact mise-managed interpreter before installing gcloud. Do not set this override on Linux; retain the runtime
 supplied by its gcloud backend. **Rationale:** The mise vfox backend suppresses gcloud's interactive/sudo Python
 provisioning during tool installation. The workstation's pinned interpreter matches gcloud's required minor, avoiding

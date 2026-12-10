@@ -76,7 +76,7 @@ record identity values, tokens, private keys or credential paths.
 4. **Rerun:** Confirm user files are preserved and `mise dot diff` is understandable.
 5. **Python and uv:** `uv python list --only-installed` shows the mise-installed interpreter; uv does not download a
    second Python.
-6. **gcloud:** On macOS, `mise run cloud:python-check` shows workstation Python 3.14.10 for both Python and gcloud. On
+6. **gcloud:** On macOS, `mise run cloud:python-check` shows workstation Python 3.14.11 for both Python and gcloud. On
    Linux, confirm `CLOUDSDK_PYTHON` is unset and gcloud uses its backend-provided runtime.
 7. **Cloud and Kubernetes CLIs:** With those capabilities selected, `mise run cloud:check` reports gcloud and
    OpenTofu versions, and `mise run kubernetes:check` reports the configured Kubernetes/OpenShift CLI versions,

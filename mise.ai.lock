@@ -58,13 +58,13 @@ specifiers = ["latest"]
 allow_builds = '["@anthropic-ai/claude-code"]'
 
 [[tools."npm:@openai/codex"]]
-version = "0.174.0"
-aube = { path = "locks/mise.ai/npm-openai-codex/0.174.0", digest = "sha256:279190b1d7b8aee0f2e73d360826ccd377340775fcf426aecbbfbf443c48353c" }
+version = "0.175.0"
+aube = { path = "locks/mise.ai/npm-openai-codex/0.175.0", digest = "sha256:3df929babb06e361e19385fabf4f01adb24ce3b085e75b3594680a1ad120a7d5" }
 backend = "npm:@openai/codex"
 specifiers = ["latest"]
 
 [[tools.opencode]]
-version = "2.4.5"
+version = "2.5.0"
 backend = "github:anomalyco/opencode"
 specifiers = ["latest"]
 
@@ -72,19 +72,19 @@ specifiers = ["latest"]
 version_prefix = "v"
 
 [tools.opencode."platforms.linux-arm64"]
-checksum = "sha256:d9728b00903624972871c9c19d5c66a1851f8499d532c93666acf5a465454a5e"
-url = "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/834490201"
+checksum = "sha256:23ca0076a63c187405eb16a659cb4de319200b16d022915baa84fda5f759836c"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/853852762"
 provenance = "github-attestations"
 
 [tools.opencode."platforms.linux-x64"]
-checksum = "sha256:51a439e5522d4dd05c2ac8e97cf3cfddeffdc3d4116f644acb901741d940fdff"
-url = "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/834490463"
+checksum = "sha256:2f98ccdfaeb230b02cefc2088cf550bd35bc4e25118d1e4def4da953acd3e128"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/853853786"
 provenance = "github-attestations"
 
 [tools.opencode."platforms.macos-arm64"]
-checksum = "sha256:97077ee772f5ec5f6a5ab9c8365b1022c3fe83368f4aec83d38eb544dfb3400e"
-url = "https://github.com/anomalyco/opencode/releases/download/v2.4.5/opencode-darwin-arm64.zip"
-url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/834488957"
+checksum = "sha256:992307bd3be830513e7b4825865e2b73b26f246231aec5fe13f21f09297744e8"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.5.0/opencode-darwin-arm64.zip"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/853849683"
 provenance = "github-attestations"

@@ -29,7 +29,7 @@ description: Use for mise-workstation cloud/Kubernetes setup, gcloud/Python/ADC 
 3. Prefer interactive identity login. For workloads, prefer least privilege and approved service-account impersonation
    rather than locally distributing long-lived JSON keys.
 4. Confirm effective interpreter via `gcloud info --format='value(basic.python_location)'`. Workstation Python is
-   pinned to mise 3.14.10; macOS `CLOUDSDK_PYTHON` points to that exact install before gcloud installation. On Linux,
+   pinned to mise 3.14.11; macOS `CLOUDSDK_PYTHON` points to that exact install before gcloud installation. On Linux,
    the override is unset; **do not** force it onto backend-provided Python.
 5. When the cloud module is active, run `mise run cloud:check` to verify gcloud and OpenTofu launch, and
    `mise run cloud:python-check` to verify the interpreter. Do not claim a mismatch is fixed merely by exporting

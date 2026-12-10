@@ -114,7 +114,7 @@ saves a choice locally. Never commit the selection as a global policy or couple 
 
 ## Python/Google Cloud nuance
 
-mise owns the workstation Python (`3.14.10`); uv reuses that interpreter instead of downloading its own, and a
+mise owns the workstation Python (`3.14.11`); uv reuses that interpreter instead of downloading its own, and a
 project-local `mise.toml` may select a different version
 ([ADR-005](DECISIONS.md#adr-005--mise-python-uv-for-packages-and-environments)). On macOS, gcloud is pinned to that
 same interpreter through an exact-version `CLOUDSDK_PYTHON`; Linux keeps the runtime supplied by its gcloud backend

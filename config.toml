@@ -14,7 +14,7 @@ auto_install = false
 [tools]
 go = "1.27.5"
 # Keep in sync with CLOUDSDK_PYTHON in config.macos.toml, which hardcodes this exact version.
-python = "3.14.10"
+python = "3.14.11"
 node = "26"
 uv = "0.13.13"
 gh = "latest"

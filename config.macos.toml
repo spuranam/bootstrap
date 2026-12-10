@@ -23,10 +23,10 @@
 "~/.oh-my-zsh" = { url = "https://github.com/ohmyzsh/ohmyzsh.git", ref = "1eebae3a3f2071b1502211547791e23495bbfb42" }
 
 # gcloud's archive backend needs a matching Python minor. The foundation installs
-# mise Python 3.14.10 before gcloud; this exact-version path avoids hidden sudo prompts.
+# mise Python 3.14.11 before gcloud; this exact-version path avoids hidden sudo prompts.
 # The version below MUST match the python pin in config.toml; update both together.
 [env]
-CLOUDSDK_PYTHON = "{{ env.HOME }}/.local/share/mise/installs/python/3.14.10/bin/python"
+CLOUDSDK_PYTHON = "{{ env.HOME }}/.local/share/mise/installs/python/3.14.11/bin/python"
 
 [bootstrap.mise_shell_activate]
 zsh = true
