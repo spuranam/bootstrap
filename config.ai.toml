@@ -4,7 +4,8 @@
 # Repository-maintenance Agent Skills stay in .agents/skills and are not installed globally.
 [tools]
 herdr = "latest"
-opencode = "latest"
+# The mise version index lagged the verified upstream release; keep the reviewed version explicit.
+opencode = "2.5.1"
 fnox = "latest"
 "npm:@openai/codex" = "latest"
 "npm:@anthropic-ai/claude-code" = { version = "latest", allow_builds = ["@anthropic-ai/claude-code"] }

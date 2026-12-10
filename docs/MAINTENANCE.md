@@ -169,6 +169,17 @@ Review and commit the generated npm dependency sidecars under `locks/mise.ai/` a
 locked install on a representative device before publishing the seed. Consumers install the versions in the committed
 lock and do not run `--bump`.
 
+OpenCode is currently pinned to an exact version in `config.ai.toml` because the mise version index lagged the
+verified upstream release. For an update, verify the release on the upstream project, change the TOML pin, and resolve
+that exact version across supported platforms:
+
+```sh
+mise -E ai lock --global opencode@VERSION --dry-run
+# After reviewing release artifacts and checksums:
+mise -E ai lock --global opencode@VERSION
+MISE_LOCKED=1 mise -E ai bootstrap --dry-run --skip task
+```
+
 ### Update Oh My Zsh
 
 The macOS configuration pins the Oh My Zsh Git checkout to a full commit SHA in `config.macos.toml` under

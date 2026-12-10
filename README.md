@@ -142,6 +142,10 @@ This repository sets `auto_install = false`. Running a task, `mise exec`, or a c
 configured tool will not install software implicitly. Use the reviewed dry-run and bootstrap steps below for
 workstation tools; install task-only maintenance tools explicitly as described under repository maintenance.
 
+Mise activation keeps selected tool directories ahead of later PATH additions. Avoid prepending standalone copies of
+tools managed here in `~/.zshrc.local`; use mise's selected version or call a specific binary by its full path when an
+exception is intentional. Compare `mise which <tool>` with `command -v <tool>` when a shell runs an unexpected version.
+
 ### macOS Homebrew formula policy
 
 On Apple Silicon, the foundation declares `coreutils`, `gnu-tar`, `gnu-sed`, `gnu-getopt`, `gawk`, `findutils`, `grep`,

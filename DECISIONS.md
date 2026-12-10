@@ -190,3 +190,11 @@ supported operating systems before relying on them.
 `mise.lock`. **Rationale:** Hugo is a general-purpose site generator useful across workstation profiles, and the
 existing Aqua lock workflow provides consistent, reviewed versions for macOS and Linux. **Tradeoff:** A rolling
 `latest` request advances only when seed maintainers deliberately resolve and review a new lock.
+
+## ADR-020 — mise-selected tools take PATH precedence
+
+**Decision:** Enable `activate_aggressive` so selected mise tool directories stay ahead of later PATH additions from
+device-local shell customization. Do not remove or rewrite user-owned binaries as part of bootstrap. **Rationale:** A
+managed version should be the one an ordinary command invokes, even when local shell setup adds other tools to PATH.
+**Tradeoff:** A user who intentionally needs another version must invoke it by explicit path or in a separately scoped
+environment.

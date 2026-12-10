@@ -7,6 +7,8 @@ min_version = "2026.12.4"
 # Tasks, mise exec, and command-not-found handling must not install tools.
 [settings]
 auto_install = false
+# Keep mise-selected tool directories ahead of PATH entries added by shell customizations.
+activate_aggressive = true
 
 # Lockfile generation is an explicit reviewed operation (mise lock --global).
 # Commit only mise-generated lockfiles and their reviewed dependency sidecars.
