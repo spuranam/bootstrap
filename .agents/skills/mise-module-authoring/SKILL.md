@@ -16,6 +16,9 @@ description: Use when changing repository mise declarations, tool versions or lo
 - Support macOS/Linux explicitly; OS-specific system packages belong in appropriate platform/module declarations. Don't
   assume GUI packages are available on headless Linux.
 - Pin important runtimes, document justified `latest` usage, and avoid committing guessed `mise.lock` entries.
+- For standalone Go CLIs, prefer mise's `go:` backend with an exact module release version; check the module's Go
+  requirement against the managed runtime. Keep Go libraries in the consuming project's `go.mod`. The Go backend lock
+  records the top-level module version only, so review the upstream module's dependency metadata and checksum behavior.
 - Preserve project `auto_install = false`. Tasks and diagnostics must fail clearly when their prerequisites are absent;
   document an explicit bootstrap or `mise install` command instead of relying on task-time installation.
 - Never add secrets, work/personal identity details, or cloud tokens to TOML or dotfiles.

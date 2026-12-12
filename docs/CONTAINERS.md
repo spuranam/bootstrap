@@ -1,8 +1,14 @@
 # Container tools and local GitHub Actions
 
-The base workstation installs `yq`, `act`, Podman and Podman Desktop. It does not install Docker or Buildah. `yq` and
-`act` are mise-managed Aqua tools and are covered by `mise.lock`. Podman and Podman Desktop use platform package
+The base workstation installs `golinux`, `yq`, `act`, Podman and Podman Desktop. It does not install Docker or Buildah.
+`yq` and `act` are mise-managed Aqua tools covered by `mise.lock`. Podman and Podman Desktop use platform package
 managers, so their versions are not pinned by mise lockfiles.
+
+`golinux` is managed as a Go CLI from `github.com/goccy/go-linux/cmd/golinux`. It runs Linux/ARM64 OCI images in a
+Go-based emulated guest and can be useful for isolated local workloads. It is experimental alongside Podman: it does
+not build images, requires guest images to provide ARM64, and guest CPU work is slower due to emulation. Keep Podman as
+the workstation's general container engine. Review the project's GPL-2.0 distribution note before redistributing
+applications built with the go-linux library.
 
 | Platform | Podman CLI | Podman Desktop |
 | --- | --- | --- |

@@ -111,6 +111,13 @@ or rolling channel such as `gh = "latest"`. Committed lockfiles record a selecte
 Change the request only when deliberately changing that policy; ordinary upgrades of a rolling or release-line request
 usually change only its lock entry.
 
+Go command-line tools use mise's `go:` backend and are pinned to Go module release versions in `config.toml`. They are
+built with the repository's selected Go runtime, installed into mise's managed tool directories and captured in
+`mise.lock`. To update one, review its upstream release and module requirements, change the exact version, regenerate
+the lock, inspect the diff, and test the locked install as described below. Go libraries are application dependencies
+and belong in the application's `go.mod`, not this workstation tool list. The mise lock records the CLI's top-level
+module version only; Go's module metadata and checksum database govern its build dependencies.
+
 Version indexes can lag a newly published upstream release. When the upstream project has announced a newer version
 than `mise latest` or a lock preview reports, verify the release on the publisher's official page and resolve that
 specific version with `mise lock TOOL@VERSION`. Review the generated checksums and URLs for every supported platform

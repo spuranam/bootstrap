@@ -15,6 +15,9 @@ activate_aggressive = true
 
 [tools]
 go = "1.27.5"
+# Go CLI tools are built from their versioned modules with the mise Go backend.
+"go:github.com/goccy/go-linux/cmd/golinux" = "0.1.1"
+"go:github.com/a8m/envsubst/cmd/envsubst" = "1.4.3"
 # Keep in sync with CLOUDSDK_PYTHON in config.macos.toml, which hardcodes this exact version.
 python = "3.14.11"
 node = "26"
@@ -41,7 +44,7 @@ run = ["mise --version", "git --version"]
 
 [tasks."verify:core"]
 description = "Verify the cross-platform runtime, CLI and container foundation"
-run = ["mise --version", "git --version", "go version", "python --version", "node --version", "uv --version", "gh --version", "jq --version", "rg --version", "hugo version", "yq --version", "act --version", "podman --version"]
+run = ["mise --version", "git --version", "go version", "golinux version", "envsubst -help", "python --version", "node --version", "uv --version", "gh --version", "jq --version", "rg --version", "hugo version", "yq --version", "act --version", "podman --version"]
 
 [tasks."verify:docs"]
 description = "Lint every repository Markdown file, including project-local Agent Skills"
@@ -197,6 +200,16 @@ hint = "Run mise bootstrap --only tools"
 [doctor.checks.go]
 description = "mise selected Go is available"
 run = "go version"
+hint = "Run mise bootstrap --only tools"
+
+[doctor.checks.golinux]
+description = "go-linux CLI is installed and launchable"
+run = "golinux version"
+hint = "Run mise bootstrap --only tools"
+
+[doctor.checks.envsubst]
+description = "a8m envsubst CLI is installed and launchable"
+run = "envsubst -help"
 hint = "Run mise bootstrap --only tools"
 
 [doctor.checks.yq]

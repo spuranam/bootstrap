@@ -111,6 +111,16 @@ url = "https://dl.google.com/go/go1.27.5.linux-amd64.tar.gz"
 checksum = "sha256:fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0"
 url = "https://dl.google.com/go/go1.27.5.darwin-arm64.tar.gz"
 
+[[tools."go:github.com/a8m/envsubst/cmd/envsubst"]]
+version = "1.4.3"
+backend = "go:github.com/a8m/envsubst/cmd/envsubst"
+specifiers = ["1.4.3"]
+
+[[tools."go:github.com/goccy/go-linux/cmd/golinux"]]
+version = "0.1.1"
+backend = "go:github.com/goccy/go-linux/cmd/golinux"
+specifiers = ["0.1.1"]
+
 [[tools.jq]]
 version = "1.8.2"
 backend = "aqua:jqlang/jq"

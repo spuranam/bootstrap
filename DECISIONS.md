@@ -86,6 +86,9 @@ the exact resolution and backend/platform-specific artifact metadata. **Limitati
 casks, GUI authorization and backends without complete artifact metadata are not byte-for-byte reproducible. CI
 validates config/dry runs but does not replace representative real-device locked-install testing.
 
+Go CLI tools use mise's `go:` backend with exact Go module versions. They are built with the selected workstation Go
+runtime; application libraries remain in their consuming project's `go.mod`.
+
 The optional Bitwarden CLI uses the npm backend as a pinned `@bitwarden/cli` package. Commit its generated dependency
 sidecar with the lockfiles so strict locked installation can reproduce its dependency graph.
 
