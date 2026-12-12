@@ -52,7 +52,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 ## Requirements and capabilities
 
-- mise **2026.12.4 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
+- mise **2026.12.6 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
 - One active global mise configuration at `~/.config/mise`, populated from a reviewed Git seed by direct clone or the
   documented one-way rsync workflow.
 - No native Windows/WSL support in v5.

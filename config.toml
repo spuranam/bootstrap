@@ -1,7 +1,7 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
 # v5 global mise foundation. Keep this file usable without credentials.
-min_version = "2026.12.4"
+min_version = "2026.12.6"
 
 # Installing software is an explicit reviewed action in this repository.
 # Tasks, mise exec, and command-not-found handling must not install tools.

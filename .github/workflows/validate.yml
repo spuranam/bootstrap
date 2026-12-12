@@ -15,7 +15,7 @@ jobs:
           fetch-depth: 0 # full history so the gitleaks history scan is complete
       - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
         with:
-          version: 2026.12.4
+          version: 2026.12.6
           install: false
       - name: Install pinned documentation validation tools (locked)
         run: MISE_LOCKED=1 mise -E maintenance install --locked node@26 npm:markdownlint-cli@0.50.1 aqua:koalaman/shellcheck@0.12.0 aqua:gitleaks/gitleaks@8.30.1
@@ -46,7 +46,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
         with:
-          version: 2026.12.4
+          version: 2026.12.6
           install: false
       - name: Parse effective configuration
         run: |
@@ -68,7 +68,7 @@ jobs:
         run: dnf install -y curl git tar gzip ca-certificates
       - name: Install mise CLI (CI only)
         env:
-          MISE_VERSION: 2026.12.4
+          MISE_VERSION: 2026.12.6
         run: |
           curl -fsSL https://mise.run | sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
