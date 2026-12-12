@@ -85,6 +85,10 @@ saves a choice locally. Never commit the selection as a global policy or couple 
 - [`.agents/skills/`](.agents/skills/) contains five project-local, on-demand `SKILL.md` workflows: workstation
   bootstrap, module authoring, credentials, cloud development, and diagnostics. They follow the Agent Skills format with
   `name` and `description` frontmatter.
+- [`.claude/skills/`](.claude/skills/) contains relative symlinks to those canonical files because Claude Code uses a
+  different project-local discovery path. OpenCode scans both `.claude/skills/` and `.agents/skills/`, with the latter
+  taking precedence, so the symlinks resolve to the canonical definitions. `CLAUDE.md` imports `AGENTS.md` to share
+  repository-wide instructions with Claude Code. `tools/validate-skills.mjs` checks the adapters and import.
 - The skills maintain **this repository**, and are **not deployed as global developer skills**. AI agent tools must not
   load them as authority for unrelated projects. The optional `ai` module installs Herdr, OpenCode, Codex CLI, Claude
   Code CLI and fnox, but does not auto-enable MCP servers or sync third-party skills.
@@ -92,6 +96,8 @@ saves a choice locally. Never commit the selection as a global policy or couple 
   validator (`node tools/validate-skills.mjs`) checks conventions and catalog links. `mise run verify:skills` runs both
   in CI. The local metadata validator is not a replacement for an optional external spec validator such as
   `skills-ref`.
+- An opt-in manual evaluation guide covers skill routing and safety behavior in supported assistants. CI uses no
+  hosted-model calls and therefore validates files, not model selection or adherence.
 - Future user-wide development skills (Go, OpenShift, Tekton, supply chain) require independent review and explicit
   opt-in; they are separate from these maintenance skills.
 

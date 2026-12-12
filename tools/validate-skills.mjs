@@ -3,12 +3,14 @@
 // Agent Skills frontmatter, documentation links, and config invariants. Not a
 // general YAML parser. Pure helpers are exported for unit testing
 // (tools/validate-skills.test.mjs); all IO runs only in main().
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readlinkSync, readdirSync, statSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const skillsDir = join(repo, '.agents', 'skills');
+const claudeSkillsDir = join(repo, '.claude', 'skills');
+const claudeInstructionsFile = join(repo, 'CLAUDE.md');
 const catalogFile = join(repo, 'SKILLS.md');
 const errors = [];
 const required = [
@@ -53,6 +55,33 @@ export function checkPinInvariant(coreToml, macosToml) {
     );
   }
   return errs;
+}
+
+// Claude Code discovers project-local skills under .claude/skills. Keep those
+// entries as relative symlinks to the canonical .agents/skills directories.
+export function checkClaudeSkillAdapters(skillNames, entries) {
+  const errs = [];
+  const byName = new Map(entries.map((entry) => [entry.name, entry]));
+  for (const name of skillNames) {
+    const entry = byName.get(name);
+    if (!entry) {
+      errs.push(`.claude/skills: missing adapter for ${name}`);
+    } else if (!entry.isSymlink) {
+      errs.push(`.claude/skills/${name}: expected a symlink to the canonical skill`);
+    } else if (entry.target !== `../../.agents/skills/${name}`) {
+      errs.push(`.claude/skills/${name}: expected relative target ../../.agents/skills/${name}`);
+    }
+  }
+  for (const entry of entries) {
+    if (!skillNames.includes(entry.name)) errs.push(`.claude/skills: unexpected adapter ${entry.name}`);
+  }
+  return errs;
+}
+
+export function checkClaudeInstructionBridge(content) {
+  return /^@AGENTS\.md\s*$/m.test(content)
+    ? []
+    : ['CLAUDE.md: expected an @AGENTS.md import so Claude Code receives the shared repository instructions'];
 }
 
 // Heading slugs for a Markdown file, with numeric suffixes for repeats.
@@ -113,6 +142,8 @@ function main() {
   }).sort() : [];
   const catalog = requireFile(catalogFile);
   requireFile(join(repo, 'AGENTS.md'));
+  const claudeInstructions = requireFile(claudeInstructionsFile);
+  if (claudeInstructions !== null) errors.push(...checkClaudeInstructionBridge(claudeInstructions));
   for (const name of required) {
     if (!names.includes(name)) errors.push(`Required skill directory missing: ${name}`);
   }
@@ -146,6 +177,20 @@ function main() {
     if (catalog && !catalog.includes(`.agents/skills/${name}/SKILL.md`)) {
       errors.push(`${catalogFile}: skill ${name} not listed with its SKILL.md link`);
     }
+  }
+
+  if (!existsSync(claudeSkillsDir) || !statSync(claudeSkillsDir).isDirectory()) {
+    errors.push(`Missing Claude skill adapter directory: ${claudeSkillsDir}`);
+  } else {
+    const adapters = readdirSync(claudeSkillsDir, { withFileTypes: true }).map((entry) => {
+      const path = join(claudeSkillsDir, entry.name);
+      return {
+        name: entry.name,
+        isSymlink: entry.isSymbolicLink(),
+        target: entry.isSymbolicLink() ? readlinkSync(path) : '',
+      };
+    });
+    errors.push(...checkClaudeSkillAdapters(names, adapters));
   }
 
   // Repo-wide Markdown link and anchor validation (file existence + heading anchors).

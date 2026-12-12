@@ -551,9 +551,12 @@ remove a workstation intentionally, follow the staged [uninstall guide](docs/UNI
 
 ## Repository maintenance and Agent Skills
 
-This repository contains [AGENTS.md](AGENTS.md) and five project-local maintenance skills cataloged in
-[SKILLS.md](SKILLS.md). Compatible coding agents can discover them from `.agents/skills/`; they are not installed as
-global user skills and do not grant additional permissions.
+This repository contains shared project instructions and five project-local maintenance skills cataloged in
+[SKILLS.md](SKILLS.md). Codex and OpenCode discover the canonical `.agents/skills/` files; `.claude/skills/` contains
+relative symlinks for Claude Code. [CLAUDE.md](CLAUDE.md) imports [AGENTS.md](AGENTS.md), so all three clients receive
+the same repository guidance. The skills are not installed globally and do not grant additional permissions. Static CI
+checks validate metadata and adapters, but do not prove runtime selection. See the
+[manual skill evaluation guide](docs/SKILL-EVALUATION.md) to check each client.
 
 Repository-maintenance checks are separate from workstation onboarding. See
 [Validation and quality gates](docs/VALIDATION.md) for the pinned Markdown linter and skill checks.
@@ -575,6 +578,8 @@ config.maintenance.toml       pinned, locked task-only linters (markdownlint, sh
 examples/                     safe local-selection and fnox templates
 dotfiles/                     nonsecret Git, VS Code and OpenCode defaults
 .agents/skills/               project-local repository-maintenance skills
+.claude/skills/               relative symlinks to canonical skills for Claude Code
+CLAUDE.md                     imports shared AGENTS.md instructions for Claude Code
 .github/workflows/            Markdown, skill and configuration validation
 docs/                         credentials, containers, security, validation, recovery and uninstall guidance
 mise-tasks/                   small platform-aware task wrappers such as act through Podman

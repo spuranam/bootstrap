@@ -1,6 +1,6 @@
 ---
 name: credential-setup
-description: Use for per-device SSH/GitHub auth, Bitwarden, fnox provider setup or AI tool secrets.
+description: Use for per-device SSH/GitHub authentication, Bitwarden or fnox setup, and AI provider secrets; use cloud-development for gcloud, ADC, or Python troubleshooting.
 ---
 
 # Credential setup

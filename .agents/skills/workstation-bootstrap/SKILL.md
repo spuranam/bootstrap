@@ -1,6 +1,6 @@
 ---
 name: workstation-bootstrap
-description: Use for first-device setup, adoption, updates or reprovisioning of macOS/Linux workstations.
+description: Use for first-time setup, adopting a reviewed seed, or safely reprovisioning a macOS/Linux workstation; use mise-module-authoring for edits to the seed itself.
 ---
 
 # Workstation bootstrap

@@ -1,6 +1,6 @@
 ---
 name: workstation-diagnostics
-description: Use for mise-workstation config, package, dotfile, auth or runtime failures on macOS/Linux.
+description: Use when an existing macOS/Linux workstation has a mise, package, dotfile, auth, or runtime failure that needs diagnosis before repair.
 ---
 
 # Workstation diagnostics

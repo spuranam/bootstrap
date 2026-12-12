@@ -198,3 +198,14 @@ device-local shell customization. Do not remove or rewrite user-owned binaries a
 managed version should be the one an ordinary command invokes, even when local shell setup adds other tools to PATH.
 **Tradeoff:** A user who intentionally needs another version must invoke it by explicit path or in a separately scoped
 environment.
+
+## ADR-021 — One canonical Agent Skills tree with client adapters
+
+**Decision:** Keep project-maintenance skills canonical under `.agents/skills/` and expose Claude Code's project skill
+path through relative symlinks in `.claude/skills/`. Keep `CLAUDE.md` as an import of shared `AGENTS.md` instructions.
+Validate the adapter set, targets and import with the offline skill validator. Maintain manual routing and behavior cases
+for assistant clients; do not add hosted-model calls to CI. **Rationale:** Codex and OpenCode discover `.agents/skills/`,
+while Claude Code uses `.claude/skills/`. OpenCode discovers both paths and gives `.agents/skills/` precedence, so its
+loaded definition remains canonical. Symlinks avoid diverging copies. **Tradeoff:** Skill selection still depends on the
+assistant and version. The manual cases must be run in each client when changing descriptions or instructions; CI
+verifies structure, not activation or compliance.

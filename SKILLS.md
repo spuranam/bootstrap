@@ -7,19 +7,25 @@ format. See [Agent Skills specification](https://agentskills.io/specification).
 Repository-wide agent rules: [AGENTS.md](AGENTS.md). Operator documentation: [README.md](README.md). Security policy:
 [docs/SECURITY.md](docs/SECURITY.md).
 
-| Skill                                                                      | Use when                                                                           | Scope           |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------- |
-| [workstation-bootstrap](.agents/skills/workstation-bootstrap/SKILL.md)     | Preparing, adopting, updating, or safely re-provisioning a macOS/Linux machine     | This repository |
-| [mise-module-authoring](.agents/skills/mise-module-authoring/SKILL.md)     | Adding/removing tools, packages, dotfiles or optional capabilities                 | This repository |
-| [credential-setup](.agents/skills/credential-setup/SKILL.md)               | Configuring SSH, GitHub, fnox providers or task-scoped secrets                     | This repository |
-| [cloud-development](.agents/skills/cloud-development/SKILL.md)             | Configuring or checking gcloud, ADC, mise Python and cloud/Kubernetes capabilities | This repository |
-| [workstation-diagnostics](.agents/skills/workstation-diagnostics/SKILL.md) | Debugging mise configuration, package provisioning, permissions or recovery        | This repository |
+| Skill | Use when | Scope |
+| --- | --- | --- |
+| [workstation-bootstrap](.agents/skills/workstation-bootstrap/SKILL.md) | First-time setup, adoption, or safe re-provisioning of a reviewed macOS/Linux seed | This repository |
+| [mise-module-authoring](.agents/skills/mise-module-authoring/SKILL.md) | Changing mise declarations, tool versions/locks, tasks, dotfiles, or checks | This repository |
+| [credential-setup](.agents/skills/credential-setup/SKILL.md) | Per-device SSH/GitHub auth, Bitwarden/fnox, or AI provider secrets | This repository |
+| [cloud-development](.agents/skills/cloud-development/SKILL.md) | Cloud/Kubernetes capability setup, gcloud/ADC/Python issues, or OpenShift/Tekton | This repository |
+| [workstation-diagnostics](.agents/skills/workstation-diagnostics/SKILL.md) | Diagnosing mise, package, dotfile, authentication, or runtime failures | This repository |
 
 ## Discovery and usage
 
-Compatible tools (including OpenCode, Codex and GitHub Copilot) can discover project skills from
-`.agents/skills/<name>/SKILL.md`, with version/tool-specific conditions. Open **this Git repository** as the working
-project; merely installing its global mise configuration does not make its maintenance skills global.
+All three clients use the same project skill content. Codex and OpenCode discover
+`.agents/skills/<name>/SKILL.md`; Claude Code discovers `.claude/skills/<name>/SKILL.md`. The latter paths are relative
+symlinks to the canonical `.agents/skills/` directories. OpenCode scans both locations and gives `.agents/skills/`
+higher precedence, so it loads the canonical copy. [`CLAUDE.md`](CLAUDE.md) imports [`AGENTS.md`](AGENTS.md), giving
+Claude Code the same repository instructions as Codex and OpenCode, including on versions or sessions that do not
+load `AGENTS.md` directly. See the [Codex](https://developers.openai.com/codex/skills/),
+[Claude Code](https://code.claude.com/docs/en/skills), and [OpenCode](https://opencode.ai/docs/skills/) discovery
+documentation. Open **this Git repository** as the working project; merely installing its global mise configuration
+does not make its maintenance skills global.
 
 Ask your assistant to perform a specific task such as _"Use the mise-module-authoring skill to add a pinned tool to the
 Kubernetes module."_ Some assistants offer an explicit skill picker; automatic selection is not guaranteed.
@@ -40,14 +46,20 @@ skills. Do not enable automatic synchronization or link unreviewed skills global
 
 ## Maintaining and validating skills
 
-- Edit the canonical `.agents/skills/<name>/SKILL.md`. Do not duplicate the files into `.claude/skills` or
-  `.github/skills` without a demonstrated compatibility need.
+- Edit the canonical `.agents/skills/<name>/SKILL.md`; keep `.claude/skills/<name>` as a relative symlink to it. Do not
+  maintain duplicate skill bodies. Keep `CLAUDE.md` as an import of shared `AGENTS.md` instructions, not a second set of
+  project rules.
 - Run `mise run verify:skills` after changes. It runs pinned markdownlint across every Markdown file before validating
-  skill metadata and catalog links. Use `node tools/validate-skills.mjs` only when an offline metadata-only check is
-  necessary.
+  skill metadata, catalog links, Claude skill adapters and the shared-instructions import. Use
+  `node tools/validate-skills.mjs` only when an offline metadata-only check is necessary.
 - New skill directories are discovered automatically. Each must contain a conforming `SKILL.md` and be linked from this
   catalog; the five baseline skills remain required.
 - CI applies the same combined gate. The local metadata validator is **not** a complete YAML/specification parser; use
-  `skills-ref validate` if its reference CLI is installed for an additional check.
+  `skills-ref validate` if its reference CLI is installed for an additional check. Claude Code users can run
+  `claude plugin validate .agents/skills` to validate the canonical skill directories; validating `.claude/skills`
+  alone skips its symlinked entries.
 - Keep skills declarative and advisory. Never embed credentials, autonomous login, destructive commands, or unreviewed
   third-party scripts.
+- For real trigger and behavior checks in Codex, Claude Code, or OpenCode, use the opt-in cases in
+  [docs/SKILL-EVALUATION.md](docs/SKILL-EVALUATION.md). CI does not call hosted models and cannot prove that an agent
+  selected or followed a skill.

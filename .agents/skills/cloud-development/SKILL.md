@@ -1,6 +1,6 @@
 ---
 name: cloud-development
-description: Use for mise-workstation cloud/Kubernetes setup, gcloud/Python/ADC failures, and OpenShift or Tekton tools.
+description: Use for cloud or Kubernetes capability setup and checks, gcloud/ADC/Python issues, or OpenShift/Tekton workflows; use credential-setup for SSH, GitHub, vault, or provider-secret setup.
 ---
 
 # Cloud development

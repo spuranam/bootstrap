@@ -22,8 +22,9 @@ After Markdown changes, lint every Markdown file, including hidden project skill
 MISE_CONFIG_DIR="$PWD" mise run verify:docs
 ```
 
-After changing `AGENTS.md`, `SKILLS.md` or `.agents/skills/`, run the combined check. It lints Markdown first, then
-checks the skill directories, required frontmatter, catalog entries and documentation links:
+After changing `AGENTS.md`, `CLAUDE.md`, `SKILLS.md`, `.agents/skills/` or `.claude/skills/`, run the combined check. It
+lints Markdown first, then checks skill directories, required frontmatter, catalog entries, documentation links, the
+Claude symlink adapters, and the shared-instructions import:
 
 ```sh
 MISE_CONFIG_DIR="$PWD" mise run verify:skills
@@ -32,6 +33,16 @@ MISE_CONFIG_DIR="$PWD" mise run verify:skills
 When the linter cannot be installed, `node tools/validate-skills.mjs` provides an offline metadata and link check only;
 it does not replace Markdown lint. For a full Agent Skills format check, run an independently installed
 `skills-ref validate .agents/skills/<name>` for each skill.
+
+Claude Code also provides a skill validator. Run it against the canonical directories because its validator skips the
+symlink adapters, even though Claude sessions follow those links when loading skills:
+
+```sh
+claude plugin validate .agents/skills
+```
+
+Static checks do not establish that an assistant actually selects a skill for a request. Use the opt-in
+[manual skill evaluation guide](SKILL-EVALUATION.md) for runtime discovery and behavior checks.
 
 ## Mise configuration checks
 

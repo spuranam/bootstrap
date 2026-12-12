@@ -1,6 +1,6 @@
 ---
 name: mise-module-authoring
-description: Use when adding or changing mise-workstation tools, packages, tasks, dotfiles or diagnostics.
+description: Use when changing repository mise declarations, tool versions or locks, tasks, dotfiles, or diagnostic checks.
 ---
 
 # Authoring mise modules
