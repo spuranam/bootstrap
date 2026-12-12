@@ -68,7 +68,7 @@ saves a choice locally. Never commit the selection as a global policy or couple 
 | `config.bitwarden.toml`    | Optional Bitwarden CLI/desktop integration                              | Login, sessions or private-key export               |
 | `config.ai.toml`           | Herdr, OpenCode, Codex, Claude Code, fnox and local policies            | AI provider tokens, MCP auto-authorization          |
 | `config.cloud.toml`        | gcloud, OpenTofu and cloud auth/verification tasks                      | Cloning ADC/OAuth credentials                       |
-| `config.kubernetes.toml`   | kubectl, Kustomize, `oc`, Helm, Tekton CLI, k9s                         | Live cluster credentials                            |
+| `config.kubernetes.toml`   | Kubernetes/OpenShift CLIs, Helm, Tekton CLI, k9s                        | Live cluster credentials                            |
 | `config.supply-chain.toml` | Cosign, SBOM and vulnerability tools                                    | Signing keys, public/private registry passwords     |
 | `config.maintenance.toml`  | Pinned/locked task-only linters (markdownlint, shellcheck)              | Workstation provisioning; membership in any env_set |
 | `dotfiles/`                | Non-secret defaults through mise edits / create-if-missing              | User-owned files unless explicitly selected         |

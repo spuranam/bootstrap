@@ -74,7 +74,7 @@ The available optional modules are:
 | `desktop` | VS Code, Ghostty, iTerm2 and Go Mono Nerd Font on macOS; optional VS Code Git tools |
 | `ai` | Herdr terminal UI, OpenCode, Codex CLI, Claude Code CLI, fnox and conservative nonsecret OpenCode defaults |
 | `cloud` | Google Cloud CLI, OpenTofu, authentication tasks and Python runtime checks |
-| `kubernetes` | kubectl, Kustomize, OpenShift `oc`, Helm, Tekton `tkn` and k9s |
+| `kubernetes` | kubectl, Kustomize, OpenShift `oc` and `openshift-install`, Helm, Tekton `tkn` and k9s |
 | `supply-chain` | cosign, syft, grype and trivy |
 | `bitwarden` | Optional Bitwarden CLI and Bitwarden Desktop on macOS |
 
@@ -502,6 +502,11 @@ mise run kubernetes:check
 mise run supply-chain:check
 mise run bitwarden:status  # only when the bitwarden capability is selected
 ```
+
+`openshift-install` is pinned to 5.0.4 for the intended cluster release; `oc` retains its rolling `latest` request.
+`kubernetes:check` reports both versions. Use an installer that matches the OpenShift release you intend to deploy.
+Bootstrap installs the CLI but does not run it or create a cluster. Keep pull secrets and generated install configuration
+outside this repository.
 
 Run only applicable tasks. Authentication checks can fail until the corresponding login is complete. A CI dry run does
 not prove that GUI, MDM, SSO, SSH agent or cloud access works on a real device.
