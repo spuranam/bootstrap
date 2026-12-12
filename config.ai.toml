@@ -7,7 +7,8 @@ herdr = "latest"
 # The mise version index lagged the verified upstream release; keep the reviewed version explicit.
 opencode = "2.5.1"
 fnox = "latest"
-"npm:@openai/codex" = "latest"
+# The npm release is newer than mise's index; keep this verified version explicit until the index catches up.
+"npm:@openai/codex" = "0.177.3"
 "npm:@anthropic-ai/claude-code" = { version = "latest", allow_builds = ["@anthropic-ai/claude-code"] }
 # Claude Code's npm package needs its postinstall step to link the native binary.
 

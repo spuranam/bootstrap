@@ -58,10 +58,10 @@ specifiers = ["latest"]
 allow_builds = '["@anthropic-ai/claude-code"]'
 
 [[tools."npm:@openai/codex"]]
-version = "0.175.0"
-aube = { path = "locks/mise.ai/npm-openai-codex/0.175.0", digest = "sha256:3df929babb06e361e19385fabf4f01adb24ce3b085e75b3594680a1ad120a7d5" }
+version = "0.177.3"
+aube = { path = "locks/mise.ai/npm-openai-codex/0.177.3", digest = "sha256:c231462f644192fb1bbbcecda3774b1b6379367a6d2ee8ad4b6a3a2ca81f3f41" }
 backend = "npm:@openai/codex"
-specifiers = ["latest"]
+specifiers = ["0.177.3"]
 
 [[tools.opencode]]
 version = "2.5.1"

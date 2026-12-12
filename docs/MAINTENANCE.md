@@ -151,12 +151,14 @@ Consumers keep using committed locks; they do not run this resolution workflow o
 
 The optional `ai` capability installs both CLIs through mise's npm backend, using the foundation's managed Node.js.
 Claude Code's self-updater is disabled so its selected version follows the reviewed lock
-([ADR-012](../DECISIONS.md#adr-012--ai-is-optional-approvals-dont-equal-sandboxing)). Resolve each tool separately:
+([ADR-012](../DECISIONS.md#adr-012--ai-is-optional-approvals-dont-equal-sandboxing)). Codex is pinned to an exact
+version while mise's version index catches up with the published npm release. Verify the current npm `latest` tag and
+publisher release notes, update the Codex version in `config.ai.toml`, then resolve that exact version:
 
 ```sh
-mise -E ai lock --global --bump 'npm:@openai/codex' --dry-run
-# Review the version and platform plan, then write the lock:
-mise -E ai lock --global --bump 'npm:@openai/codex'
+mise -E ai lock --global 'npm:@openai/codex@VERSION' --dry-run
+# After reviewing the generated package dependency sidecar and plan:
+mise -E ai lock --global 'npm:@openai/codex@VERSION'
 mise -E ai lock --global --bump 'npm:@anthropic-ai/claude-code' --dry-run
 # Review the version and platform plan, then write the lock:
 mise -E ai lock --global --bump 'npm:@anthropic-ai/claude-code'
