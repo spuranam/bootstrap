@@ -212,3 +212,12 @@ while Claude Code uses `.claude/skills/`. OpenCode discovers both paths and give
 loaded definition remains canonical. Symlinks avoid diverging copies. **Tradeoff:** Skill selection still depends on the
 assistant and version. The manual cases must be run in each client when changing descriptions or instructions; CI
 verifies structure, not activation or compliance.
+
+## ADR-022 — yaml-lint-rs is a locked base CLI
+
+**Decision:** Manage `yaml-lint-rs` in the shared foundation through mise's GitHub backend. Keep the request on the
+rolling `latest` channel and record the selected release binaries, URLs and checksums in `mise.lock`. Keep the linter
+available as a CLI but do not make it an authoritative repository YAML check while its documented rule set is
+incomplete. **Rationale:** The upstream publishes release binaries for the project's supported platforms, so mise can
+install it without adding Rust or compiling source on each workstation. **Tradeoff:** Seed maintainers must deliberately
+review and advance the lock when accepting a newer release.

@@ -60,7 +60,7 @@ saves a choice locally. Never commit the selection as a global policy or couple 
 
 | Component                  | Owned concerns                                                          | Explicit exclusions                                 |
 | -------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------- |
-| `config.toml`              | Core runtimes/CLIs, Go CLI tools, Hugo, yq, act, policy and checks      | Secrets, corporate identity, GUI apps               |
+| `config.toml`              | Core CLIs/runtimes, Go tools, yaml-lint, direnv, Hugo, yq, act, checks  | Secrets, identity, GUI apps, local shell hooks      |
 | `miserc.toml`              | Platform discovery and named module sets                                | Credentials, package installations                  |
 | `config.macos.toml`        | Homebrew zsh/Oh My Zsh, Podman, Podman Desktop and GNU-first PATH       | Local shell body; shell change outside bootstrap    |
 | `config.linux.toml`        | bash activation, apt/dnf Podman/Flatpak packages, Podman Desktop        | Flathub remote setup; local GUI session             |

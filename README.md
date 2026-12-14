@@ -61,7 +61,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 | Selection | Modules | Intended use |
 | --- | --- | --- |
-| Foundation | None | Common runtimes/CLIs, `golinux`, `envsubst`, Hugo, yq, act, Podman and Podman Desktop; GNU-first Homebrew command environment on macOS |
+| Foundation | None | Common runtimes/CLIs, `golinux`, `envsubst`, `yaml-lint`, direnv, Hugo, yq, act, Podman and Podman Desktop; GNU-first Homebrew command environment on macOS |
 | `dev` | `desktop`, `ai`, `cloud` | Personal GUI development workstation |
 | `platform` | `cloud`, `kubernetes`, `supply-chain` | Cloud/platform engineering without desktop or AI modules |
 | `full` | All general workstation modules | Workstation needing every non-credential capability |
@@ -78,11 +78,15 @@ The available optional modules are:
 | `supply-chain` | cosign, syft, grype and trivy |
 | `bitwarden` | Optional Bitwarden CLI and Bitwarden Desktop on macOS |
 
-The base includes `golinux`, `envsubst`, Hugo, `yq`, `act`, Podman and Podman Desktop. Go CLIs are built from their
-versioned Go modules by mise and have committed lock entries; Hugo, `yq` and `act` are mise/Aqua tools with committed
-lock entries. The managed `envsubst` is the Go CLI from `a8m/envsubst`, which takes precedence over any other
-`envsubst` earlier in the shell's PATH. `golinux` is an additional Linux-in-Go container tool, not a replacement for
-Podman. `act` is configured to use Podman's Docker-compatible API
+The base includes `golinux`, `envsubst`, `yaml-lint` (from yaml-lint-rs), direnv, Hugo, `yq`, `act`, Podman and Podman
+Desktop. Mise builds the Go CLIs from versioned modules; its GitHub backend installs the yaml-lint-rs release binary.
+Aqua installs direnv, Hugo, `yq` and `act`. Their mise-managed versions are recorded in committed lockfiles.
+`yaml-lint-rs` is an early-stage linter with partial yamllint rule coverage; it is available for interactive use and is
+not the repository's authoritative YAML validation. The managed
+`envsubst` is the Go CLI from `a8m/envsubst`; mise places it ahead of other `envsubst` commands on PATH. `golinux` is an
+additional Linux-in-Go container tool, not a replacement for
+Podman. Direnv is installed by mise, while its shell hook remains an explicit local shell setting. See the
+[direnv guide](docs/DIRENV.md). `act` is configured to use Podman's Docker-compatible API
 socket; upstream `act` does not guarantee Podman compatibility, so treat this integration as best-effort and validate
 the workflows you depend on. See [Container tools and `act` with Podman](docs/CONTAINERS.md) for first-run setup,
 Linux's Flathub prerequisite and the `mise run act-podman` wrapper. Buildah is not installed because it is unsupported
@@ -572,7 +576,7 @@ Repository-maintenance checks are separate from workstation onboarding. See
 ## Repository layout
 
 ```text
-config.toml                    shared foundation, Go CLIs, Hugo/yq/act tools, tasks and diagnostics
+config.toml                    shared foundation, Go CLIs, yaml-lint, direnv, Hugo/yq/act tools, tasks and diagnostics
 miserc.toml                    platform discovery and named capability sets
 config.macos.toml             macOS shell setup, Podman/Desktop, Homebrew packages and GNU-first PATH
 config.linux.toml             Linux shell setup, Podman/Desktop, apt/dnf and Flatpak prerequisites

@@ -15,6 +15,8 @@ activate_aggressive = true
 
 [tools]
 go = "1.27.5"
+# Install yaml-lint-rs release binaries; rename its executable to the documented CLI command.
+"github:hiromaily/yaml-lint-rs" = { version = "latest", rename_exe = "yaml-lint" }
 # Go CLI tools are built from their versioned modules with the mise Go backend.
 "go:github.com/goccy/go-linux/cmd/golinux" = "0.1.1"
 "go:github.com/a8m/envsubst/cmd/envsubst" = "1.4.3"
@@ -25,6 +27,7 @@ uv = "0.13.14"
 gh = "latest"
 jq = "latest"
 ripgrep = "latest"
+"aqua:direnv/direnv" = "latest"
 "aqua:mikefarah/yq" = "latest"
 "aqua:nektos/act" = "latest"
 "aqua:gohugoio/hugo" = "latest"
@@ -44,7 +47,7 @@ run = ["mise --version", "git --version"]
 
 [tasks."verify:core"]
 description = "Verify the cross-platform runtime, CLI and container foundation"
-run = ["mise --version", "git --version", "go version", "golinux version", "envsubst -help", "python --version", "node --version", "uv --version", "gh --version", "jq --version", "rg --version", "hugo version", "yq --version", "act --version", "podman --version"]
+run = ["mise --version", "git --version", "go version", "golinux version", "envsubst -help", "yaml-lint --help", "python --version", "node --version", "uv --version", "gh --version", "jq --version", "rg --version", "direnv version", "hugo version", "yq --version", "act --version", "podman --version"]
 
 [tasks."verify:docs"]
 description = "Lint every repository Markdown file, including project-local Agent Skills"
@@ -210,6 +213,16 @@ hint = "Run mise bootstrap --only tools"
 [doctor.checks.envsubst]
 description = "a8m envsubst CLI is installed and launchable"
 run = "envsubst -help"
+hint = "Run mise bootstrap --only tools"
+
+[doctor.checks.yaml-lint]
+description = "yaml-lint-rs is installed and launchable"
+run = "yaml-lint --help"
+hint = "Run mise bootstrap --only tools"
+
+[doctor.checks.direnv]
+description = "direnv is installed and launchable"
+run = "direnv version"
 hint = "Run mise bootstrap --only tools"
 
 [doctor.checks.yq]

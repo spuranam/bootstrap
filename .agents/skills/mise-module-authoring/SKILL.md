@@ -19,6 +19,8 @@ description: Use when changing repository mise declarations, tool versions or lo
 - For standalone Go CLIs, prefer mise's `go:` backend with an exact module release version; check the module's Go
   requirement against the managed runtime. Keep Go libraries in the consuming project's `go.mod`. The Go backend lock
   records the top-level module version only, so review the upstream module's dependency metadata and checksum behavior.
+- For tools that need shell hooks, manage the CLI declaratively but document the per-device hook in the user's local
+  shell configuration; do not deploy it by editing the user's local shell body.
 - Preserve project `auto_install = false`. Tasks and diagnostics must fail clearly when their prerequisites are absent;
   document an explicit bootstrap or `mise install` command instead of relying on task-time installation.
 - Never add secrets, work/personal identity details, or cloud tokens to TOML or dotfiles.

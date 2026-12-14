@@ -118,6 +118,13 @@ the lock, inspect the diff, and test the locked install as described below. Go l
 and belong in the application's `go.mod`, not this workstation tool list. The mise lock records the CLI's top-level
 module version only; Go's module metadata and checksum database govern its build dependencies.
 
+`yaml-lint-rs` publishes prebuilt binaries for the supported macOS ARM64 and Linux ARM64/x64 platforms. The shared
+configuration uses mise's GitHub backend, and `mise.lock` records release URLs and checksums. To upgrade, review the
+upstream [releases](https://github.com/hiromaily/yaml-lint-rs/releases), advance the lock with
+`mise lock --global --bump 'github:hiromaily/yaml-lint-rs'`, inspect the generated entries, and test locked installs on
+macOS and Linux. This project does not currently run `yaml-lint` as a required repository check because upstream
+documents only partial yamllint rule coverage.
+
 Version indexes can lag a newly published upstream release. When the upstream project has announced a newer version
 than `mise latest` or a lock preview reports, verify the release on the publisher's official page and resolve that
 specific version with `mise lock TOOL@VERSION`. Review the generated checksums and URLs for every supported platform
@@ -282,7 +289,7 @@ mise bootstrap packages upgrade --manager flatpak-user
 ```
 
 These operations use each manager's configured repositories/remotes and current package metadata. They do not change
-`mise.lock` or pin Podman/Podman Desktop versions. Hugo, `yq` and `act` are different: they are Aqua tools, so update
+`mise.lock` or pin Podman/Podman Desktop versions. Direnv, Hugo, `yq` and `act` are Aqua tools, so update
 their resolved versions with the reviewed lock workflow above. On Linux, confirm the user's Flathub remote is configured
 before upgrading Podman Desktop; see [container setup](CONTAINERS.md#linux-preflight). Homebrew cask auto-update
 behavior is defined by each cask; mise's cask upgrade operation updates configured casks when its package metadata

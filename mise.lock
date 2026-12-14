@@ -2,6 +2,29 @@
 
 lockfile_version = 5
 
+[[tools."aqua:direnv/direnv"]]
+version = "2.38.2"
+backend = "aqua:direnv/direnv"
+specifiers = ["latest"]
+
+[tools."aqua:direnv/direnv"."platforms.linux-arm64"]
+checksum = "sha256:ec2a32dbe2f19dd085bd9315a1b4ea88b55ec288aa7eabe8723490baf466cb23"
+checksum_source = "mise-versions"
+url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.linux-arm64"
+url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455481"
+
+[tools."aqua:direnv/direnv"."platforms.linux-x64"]
+checksum = "sha256:148820a187930d36ca6a204504e5cdb30d8396cd1a97e64c3b3f10d793c11247"
+checksum_source = "mise-versions"
+url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.linux-amd64"
+url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455476"
+
+[tools."aqua:direnv/direnv"."platforms.macos-arm64"]
+checksum = "sha256:30443c413e74614a53deb90234e9c97661b1041a0f4aca601ceb482a578ae8b6"
+checksum_source = "mise-versions"
+url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.darwin-arm64"
+url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455431"
+
 [[tools."aqua:gohugoio/hugo"]]
 version = "0.172.0"
 backend = "aqua:gohugoio/hugo"
@@ -93,6 +116,29 @@ checksum = "sha256:91e143fc21df77ec3130b7e68711f71075dd6aae330296f25fc8819a2f574
 url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_arm64.zip"
 url_api = "https://api.github.com/repos/cli/cli/releases/assets/862567001"
 provenance = "github-attestations"
+
+[[tools."github:hiromaily/yaml-lint-rs"]]
+version = "0.4.0"
+backend = "github:hiromaily/yaml-lint-rs"
+specifiers = ["latest"]
+
+[tools."github:hiromaily/yaml-lint-rs"."platforms.linux-arm64"]
+checksum = "sha256:56b933457d59b3b457d0fe54ace03f177fffbbf84fe8724ae2b12926574d09bc"
+checksum_source = "mise-versions"
+url = "https://github.com/hiromaily/yaml-lint-rs/releases/download/v0.4.0/yaml-lint-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/hiromaily/yaml-lint-rs/releases/assets/800174681"
+
+[tools."github:hiromaily/yaml-lint-rs"."platforms.linux-x64"]
+checksum = "sha256:5f7d431fa059cbb3eaf01bc3a146a2b00a158724e43feb2ff38a59dafe3eb2c6"
+checksum_source = "mise-versions"
+url = "https://github.com/hiromaily/yaml-lint-rs/releases/download/v0.4.0/yaml-lint-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/hiromaily/yaml-lint-rs/releases/assets/800174682"
+
+[tools."github:hiromaily/yaml-lint-rs"."platforms.macos-arm64"]
+checksum = "sha256:ff3d8333a8093859f0f90a0dc30759db4c3f5109e18a58101f0a62d80e512c97"
+checksum_source = "mise-versions"
+url = "https://github.com/hiromaily/yaml-lint-rs/releases/download/v0.4.0/yaml-lint-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/hiromaily/yaml-lint-rs/releases/assets/800174680"
 
 [[tools.go]]
 version = "1.27.5"
