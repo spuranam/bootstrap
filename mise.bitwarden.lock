@@ -3,7 +3,7 @@
 lockfile_version = 5
 
 [[tools."npm:@bitwarden/cli"]]
-version = "2026.11.1"
-aube = { path = "locks/mise.bitwarden/npm-bitwarden-cli/2026.11.1", digest = "sha256:080f0f7287163cb17b9b209ae615b04643f87d2311360d1a7e8c93b72d30136a" }
+version = "2026.11.2"
+aube = { path = "locks/mise.bitwarden/npm-bitwarden-cli/2026.11.2", digest = "sha256:c8cd253b55876b6b6933b55f9ddcd3399a92e8852c9d59e3ded2ed16fba61c81" }
 backend = "npm:@bitwarden/cli"
-specifiers = ["2026.11.1"]
+specifiers = ["2026.11.2"]

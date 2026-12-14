@@ -43,7 +43,7 @@ approved OS, hardware or separately scoped agent.
 
 ## ADR-005 — mise Python, uv for packages and environments
 
-**Decision:** Mise installs Python 3.14.11, uv 0.13.13. `UV_PYTHON_PREFERENCE = only-system`;
+**Decision:** Mise installs Python 3.14.11, uv 0.13.15. `UV_PYTHON_PREFERENCE = only-system`;
 `UV_PYTHON_DOWNLOADS = manual`. Projects can override mise Python. **Rationale:** Avoid duplicate Python managers and
 make Python selection explicit. **Tradeoff:** uv will not auto-provision a missing Python. Install it through mise
 first.

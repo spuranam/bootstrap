@@ -49,8 +49,8 @@ url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-macos-aa
 url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898230"
 
 [[tools."npm:@anthropic-ai/claude-code"]]
-version = "2.1.341"
-aube = { path = "locks/mise.ai/npm-anthropic-ai-claude-code/2.1.341~c130a719", digest = "sha256:eb70f46d34ad5827986bdd4158aea087df06bc673eaf2ae2e7f0ec04eec40909" }
+version = "2.1.346"
+aube = { path = "locks/mise.ai/npm-anthropic-ai-claude-code/2.1.346~c130a719", digest = "sha256:2fc521948acfeffcaf2bf1259d27200736b2eb77f586416602ff37dfbfe6d3dc" }
 backend = "npm:@anthropic-ai/claude-code"
 specifiers = ["latest"]
 
@@ -58,10 +58,10 @@ specifiers = ["latest"]
 allow_builds = '["@anthropic-ai/claude-code"]'
 
 [[tools."npm:@openai/codex"]]
-version = "0.177.3"
-aube = { path = "locks/mise.ai/npm-openai-codex/0.177.3", digest = "sha256:c231462f644192fb1bbbcecda3774b1b6379367a6d2ee8ad4b6a3a2ca81f3f41" }
+version = "0.177.4"
+aube = { path = "locks/mise.ai/npm-openai-codex/0.177.4", digest = "sha256:82017028209ce40c624c7b9587b613a1d419b7df544edba2f1dba3f886443c70" }
 backend = "npm:@openai/codex"
-specifiers = ["0.177.3"]
+specifiers = ["0.177.4"]
 
 [[tools.opencode]]
 version = "2.5.1"
