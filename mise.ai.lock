@@ -49,8 +49,8 @@ url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-macos-aa
 url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898230"
 
 [[tools."npm:@anthropic-ai/claude-code"]]
-version = "2.1.346"
-aube = { path = "locks/mise.ai/npm-anthropic-ai-claude-code/2.1.346~c130a719", digest = "sha256:2fc521948acfeffcaf2bf1259d27200736b2eb77f586416602ff37dfbfe6d3dc" }
+version = "2.1.347"
+aube = { path = "locks/mise.ai/npm-anthropic-ai-claude-code/2.1.347~c130a719", digest = "sha256:aa02bc0828cb3ec59e4eb7072889ee8271ad3d8fd547f27250a822bfa0dfb7ba" }
 backend = "npm:@anthropic-ai/claude-code"
 specifiers = ["latest"]
 
