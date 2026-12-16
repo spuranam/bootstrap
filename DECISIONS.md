@@ -121,7 +121,7 @@ servers, autonomous AI agent privileges, native OS sandboxing and enterprise AI 
 **Decision:** Add root `AGENTS.md`, a human-facing `SKILLS.md` catalog, and five focused
 `.agents/skills/<name>/SKILL.md` definitions. Skills are **project-local** and do not bootstrap into `~/.agents/skills`
 automatically. **Rationale:** Use the cross-agent Agent Skills format and make v5 maintainable by AI assistants without
-globally distributing administrator-oriented guidance. **Validation:** Use pinned markdownlint plus a minimal Node.js
+globally distributing administrator-oriented guidance. **Validation:** Use pinned markdownlint-cli2 plus a minimal Node.js
 metadata/catalog validator in CI. The metadata validator discovers every skill directory while preserving the five
 required baseline skills; optionally run a standard skills reference validator independently. No skill execution in CI.
 **Security:** Skill instructions are content from a repository, not trusted OS policy. Agents may suggest changes, but

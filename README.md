@@ -52,7 +52,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 ## Requirements and capabilities
 
-- mise **2026.12.8 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
+- mise **2026.12.9 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
 - One active global mise configuration at `~/.config/mise`, populated from a reviewed Git seed by direct clone or the
   documented one-way rsync workflow.
 - No native Windows/WSL support in v5.
@@ -61,7 +61,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 | Selection | Modules | Intended use |
 | --- | --- | --- |
-| Foundation | None | Common runtimes/CLIs, `golinux`, `envsubst`, `yaml-lint`, direnv, Hugo, yq, act, Podman and Podman Desktop; GNU-first Homebrew command environment on macOS |
+| Foundation | None | Common runtimes/CLIs, Prettier, `golinux`, `envsubst`, `yaml-lint`, direnv, Hugo, yq, act, Podman and Podman Desktop; GNU-first Homebrew command environment on macOS |
 | `dev` | `desktop`, `ai`, `cloud` | Personal GUI development workstation |
 | `platform` | `cloud`, `kubernetes`, `supply-chain` | Cloud/platform engineering without desktop or AI modules |
 | `full` | All general workstation modules | Workstation needing every non-credential capability |
@@ -78,8 +78,9 @@ The available optional modules are:
 | `supply-chain` | cosign, syft, grype and trivy |
 | `bitwarden` | Optional Bitwarden CLI and Bitwarden Desktop on macOS |
 
-The base includes `golinux`, `envsubst`, `yaml-lint` (from yaml-lint-rs), direnv, Hugo, `yq`, `act`, Podman and Podman
-Desktop. Mise builds the Go CLIs from versioned modules; its GitHub backend installs the yaml-lint-rs release binary.
+The base includes `golinux`, `envsubst`, `yaml-lint` (from yaml-lint-rs), direnv, Hugo, `yq`, `act`, Prettier, Podman
+and Podman Desktop. Mise builds the Go CLIs from versioned modules; its GitHub backend installs the yaml-lint-rs
+release binary.
 Aqua installs direnv, Hugo, `yq` and `act`. Their mise-managed versions are recorded in committed lockfiles.
 `yaml-lint-rs` is an early-stage linter with partial yamllint rule coverage; it is available for interactive use and is
 not the repository's authoritative YAML validation. The managed
@@ -571,12 +572,12 @@ checks validate metadata and adapters, but do not prove runtime selection. See t
 [manual skill evaluation guide](docs/SKILL-EVALUATION.md) to check each client.
 
 Repository-maintenance checks are separate from workstation onboarding. See
-[Validation and quality gates](docs/VALIDATION.md) for the pinned Markdown linter and skill checks.
+[Validation and quality gates](docs/VALIDATION.md) for the pinned Markdown linter, Prettier usage and skill checks.
 
 ## Repository layout
 
 ```text
-config.toml                    shared foundation, Go CLIs, yaml-lint, direnv, Hugo/yq/act tools, tasks and diagnostics
+config.toml                    shared foundation, Go CLIs, yaml-lint, direnv, Hugo/yq/act, Prettier, tasks and diagnostics
 miserc.toml                    platform discovery and named capability sets
 config.macos.toml             macOS shell setup, Podman/Desktop, Homebrew packages and GNU-first PATH
 config.linux.toml             Linux shell setup, Podman/Desktop, apt/dnf and Flatpak prerequisites
@@ -586,7 +587,7 @@ config.ai.toml                optional AI tools and settings
 config.cloud.toml             optional Google Cloud tooling
 config.kubernetes.toml        optional Kubernetes/OpenShift/Tekton tooling
 config.supply-chain.toml      optional software supply-chain tooling
-config.maintenance.toml       pinned, locked task-only linters (markdownlint, shellcheck)
+config.maintenance.toml       pinned, locked task-only linters (markdownlint-cli2, shellcheck)
 examples/                     safe local-selection and fnox templates
 dotfiles/                     nonsecret Git, VS Code and OpenCode defaults
 .agents/skills/               project-local repository-maintenance skills

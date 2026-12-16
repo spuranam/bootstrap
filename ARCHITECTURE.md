@@ -60,7 +60,7 @@ saves a choice locally. Never commit the selection as a global policy or couple 
 
 | Component                  | Owned concerns                                                          | Explicit exclusions                                 |
 | -------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------- |
-| `config.toml`              | Core CLIs/runtimes, Go tools, yaml-lint, direnv, Hugo, yq, act, checks  | Secrets, identity, GUI apps, local shell hooks      |
+| `config.toml`              | Core CLIs, Go tools, runtimes, yaml-lint, Hugo/yq/act, Prettier         | Secrets, identity, GUI apps, local shell hooks      |
 | `miserc.toml`              | Platform discovery and named module sets                                | Credentials, package installations                  |
 | `config.macos.toml`        | Homebrew zsh/Oh My Zsh, Podman, Podman Desktop and GNU-first PATH       | Local shell body; shell change outside bootstrap    |
 | `config.linux.toml`        | bash activation, apt/dnf Podman/Flatpak packages, Podman Desktop        | Flathub remote setup; local GUI session             |
@@ -70,7 +70,7 @@ saves a choice locally. Never commit the selection as a global policy or couple 
 | `config.cloud.toml`        | gcloud, OpenTofu and cloud auth/verification tasks                      | Cloning ADC/OAuth credentials                       |
 | `config.kubernetes.toml`   | Kubernetes/OpenShift CLIs, Helm, Tekton CLI, k9s                        | Live cluster credentials                            |
 | `config.supply-chain.toml` | Cosign, SBOM and vulnerability tools                                    | Signing keys, public/private registry passwords     |
-| `config.maintenance.toml`  | Pinned/locked task-only linters (markdownlint, shellcheck)              | Workstation provisioning; membership in any env_set |
+| `config.maintenance.toml`  | Pinned/locked task-only Markdown and shell linters                      | Workstation provisioning; membership in any env_set |
 | `dotfiles/`                | Non-secret defaults through mise edits / create-if-missing              | User-owned files unless explicitly selected         |
 | Approved secret provider   | Passwords and signing keys outside Git                                  | Runtime/tool installation by implicit selection     |
 | GitHub/gcloud native auth  | Per-device OAuth, credential-helper and ADC state                       | Cross-device credential synchronization             |
@@ -92,7 +92,8 @@ saves a choice locally. Never commit the selection as a global policy or couple 
 - The skills maintain **this repository**, and are **not deployed as global developer skills**. AI agent tools must not
   load them as authority for unrelated projects. The optional `ai` module installs Herdr, OpenCode, Codex CLI, Claude
   Code CLI and fnox, but does not auto-enable MCP servers or sync third-party skills.
-- A pinned `markdownlint-cli` task checks every Markdown file, including hidden `.agents/` content. A minimal offline
+- A pinned `markdownlint-cli2` task checks every Markdown file, including hidden `.agents/` content. Prettier is a
+  pinned foundation formatter for deliberate, selected-file formatting. A minimal offline
   validator (`node tools/validate-skills.mjs`) checks conventions and catalog links. `mise run verify:skills` runs both
   in CI. The local metadata validator is not a replacement for an optional external spec validator such as
   `skills-ref`.

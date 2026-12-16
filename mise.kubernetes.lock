@@ -83,21 +83,21 @@ url = "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize/
 url_api = "https://api.github.com/repos/kubernetes-sigs/kustomize/releases/assets/621661327"
 
 [[tools.oc]]
-version = "5.0.5"
+version = "5.0.6"
 backend = "http:oc"
 specifiers = ["latest"]
 
 [tools.oc."platforms.linux-arm64"]
-checksum = "sha256:4af6be7a8e2b5d5a5a062ab1860092aaed3b7cf2bd5ff17ee68c778c7adca13e"
-url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.5/openshift-client-linux-arm64.tar.gz"
+checksum = "sha256:6f243f986f9fa8e17b6f1f7adfa3c0879f8e0d9c1c853c88066613e5ba047a34"
+url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.6/openshift-client-linux-arm64.tar.gz"
 
 [tools.oc."platforms.linux-x64"]
-checksum = "sha256:26846ecd5defb48a98ec1a9d83a36aa73b7386da79b5938aa2052b499eaa351a"
-url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.5/openshift-client-linux.tar.gz"
+checksum = "sha256:8dbbf30d026c1cb2d927d1c01b28df1d1e331570701158856ca75a7782edd1f1"
+url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.6/openshift-client-linux.tar.gz"
 
 [tools.oc."platforms.macos-arm64"]
-checksum = "sha256:f05d8dfb2ab750445964ec1c0c4fd6183332496ca042038fda82c8f7f76d7e25"
-url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.5/openshift-client-mac-arm64.tar.gz"
+checksum = "sha256:dcee257645819024393b65f6a97eeb2dc2cfb8cf4186fb7345b4204391eb18af"
+url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.6/openshift-client-mac-arm64.tar.gz"
 
 [[tools.openshift-install]]
 version = "5.0.4"

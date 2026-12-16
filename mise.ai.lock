@@ -3,25 +3,25 @@
 lockfile_version = 5
 
 [[tools.fnox]]
-version = "1.52.0"
+version = "1.53.0"
 backend = "packslip:github.com/jdx/fnox"
 specifiers = ["latest"]
 
 [tools.fnox."platforms.linux-arm64"]
-checksum = "sha256:e4b48902a3726b0c455a2ea24ad399b5591dbf33fdffef02e6aa1555da32b750"
-url = "https://github.com/jdx/fnox/releases/download/v1.52.0/fnox-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:b7e45867fd132aa0b9d725a3054da24fb6db748ee53fdc5c773d26f1fa007f46"
+url = "https://github.com/jdx/fnox/releases/download/v1.53.0/fnox-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 repository_ids = { repository = "1078762196" }
 
 [tools.fnox."platforms.linux-x64"]
-checksum = "sha256:5263f0ce4cfdebc9f7461baddfd3ff1303f75395ec549f412872aa2d9966ee48"
-url = "https://github.com/jdx/fnox/releases/download/v1.52.0/fnox-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:d5fdcf4c3a99918ae9dbf4fbfae4d3e047826b562fc8aeb06b35169f8bd8efd6"
+url = "https://github.com/jdx/fnox/releases/download/v1.53.0/fnox-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 repository_ids = { repository = "1078762196" }
 
 [tools.fnox."platforms.macos-arm64"]
-checksum = "sha256:f8fbacf2a5e932c2844c56144ca21749a15add92d44505cd1bf53ae6e675870f"
-url = "https://github.com/jdx/fnox/releases/download/v1.52.0/fnox-aarch64-apple-darwin.tar.gz"
+checksum = "sha256:84a6f3017d022f9d02b25da63da60e84d77fc0dae4cd737677f055798fe4b01a"
+url = "https://github.com/jdx/fnox/releases/download/v1.53.0/fnox-aarch64-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 repository_ids = { repository = "1078762196" }
 
@@ -49,19 +49,19 @@ url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-macos-aa
 url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898230"
 
 [[tools."npm:@anthropic-ai/claude-code"]]
-version = "2.1.347"
-aube = { path = "locks/mise.ai/npm-anthropic-ai-claude-code/2.1.347~c130a719", digest = "sha256:aa02bc0828cb3ec59e4eb7072889ee8271ad3d8fd547f27250a822bfa0dfb7ba" }
+version = "2.1.348"
+aube = { path = "locks/mise.ai/npm-anthropic-ai-claude-code/2.1.348~c130a719", digest = "sha256:8361a2cc2836349d1b031abd0a256d9a2f9db7977faa18e7365d99aff211855a" }
 backend = "npm:@anthropic-ai/claude-code"
-specifiers = ["latest"]
+specifiers = ["2.1.348"]
 
 [tools."npm:@anthropic-ai/claude-code".options]
 allow_builds = '["@anthropic-ai/claude-code"]'
 
 [[tools."npm:@openai/codex"]]
-version = "0.177.4"
-aube = { path = "locks/mise.ai/npm-openai-codex/0.177.4", digest = "sha256:82017028209ce40c624c7b9587b613a1d419b7df544edba2f1dba3f886443c70" }
+version = "0.178.0"
+aube = { path = "locks/mise.ai/npm-openai-codex/0.178.0", digest = "sha256:a15b7840ab71990fac2d5bf667d50ac8ab124d26cfc4d7306bd352111aee2a18" }
 backend = "npm:@openai/codex"
-specifiers = ["0.177.4"]
+specifiers = ["0.178.0"]
 
 [[tools.opencode]]
 version = "2.5.1"

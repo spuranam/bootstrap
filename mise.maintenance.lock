@@ -48,8 +48,8 @@ checksum_source = "mise-versions"
 url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz"
 url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569010"
 
-[[tools."npm:markdownlint-cli"]]
-version = "0.50.1"
-aube = { path = "locks/mise.maintenance/npm-markdownlint-cli/0.50.1", digest = "sha256:687c636617586428724b9cde2e85ca7965d1031c34cb582ef42c705b73d79cce" }
-backend = "npm:markdownlint-cli"
-specifiers = ["0.50.1"]
+[[tools."npm:markdownlint-cli2"]]
+version = "0.24.2"
+aube = { path = "locks/mise.maintenance/npm-markdownlint-cli2/0.24.2", digest = "sha256:c20e27dd74bda01d5ebc133f90fe6848197d4a2587d83f9eeea5c0f7a1916a93" }
+backend = "npm:markdownlint-cli2"
+specifiers = ["0.24.2"]

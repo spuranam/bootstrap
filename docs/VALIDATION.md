@@ -13,8 +13,13 @@ their locks after mise and Node.js are available:
 
 ```sh
 MISE_CONFIG_DIR="$PWD" MISE_LOCKED=1 mise -E maintenance install --locked \
-  node@26 npm:markdownlint-cli@0.50.1 aqua:koalaman/shellcheck@0.12.0
+  node@26 npm:markdownlint-cli2@0.24.2 aqua:koalaman/shellcheck@0.12.0 aqua:gitleaks/gitleaks@8.30.1
 ```
+
+Prettier is pinned in the base configuration for interactive formatting of selected files. Format an explicit file or
+directory with `prettier --write <path>` and review the diff; use `prettier --check <path>` to check formatting without
+changing files. Prettier can reflow Markdown, so do not run it across the repository as a bulk operation without
+reviewing the resulting diff.
 
 After Markdown changes, lint every Markdown file, including hidden project skills:
 
