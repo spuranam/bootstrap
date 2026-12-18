@@ -52,7 +52,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 ## Requirements and capabilities
 
-- mise **2026.12.9 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
+- mise **2026.12.10 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
 - One active global mise configuration at `~/.config/mise`, populated from a reviewed Git seed by direct clone or the
   documented one-way rsync workflow.
 - No native Windows/WSL support in v5.
@@ -61,7 +61,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 | Selection | Modules | Intended use |
 | --- | --- | --- |
-| Foundation | None | Common runtimes/CLIs, Prettier, `golinux`, `envsubst`, `yaml-lint`, direnv, Hugo, yq, act, Podman and Podman Desktop; GNU-first Homebrew command environment on macOS |
+| Foundation | None | Common runtimes/CLIs including Azure CLI, Prettier, `golinux`, `envsubst`, `yaml-lint`, direnv, Hugo, yq, act, Podman and Podman Desktop; GNU-first Homebrew command environment on macOS |
 | `dev` | `desktop`, `ai`, `cloud` | Personal GUI development workstation |
 | `platform` | `cloud`, `kubernetes`, `supply-chain` | Cloud/platform engineering without desktop or AI modules |
 | `full` | All general workstation modules | Workstation needing every non-credential capability |
@@ -73,13 +73,13 @@ The available optional modules are:
 | --- | --- |
 | `desktop` | VS Code, Ghostty, iTerm2 and Go Mono Nerd Font on macOS; optional VS Code Git tools |
 | `ai` | Herdr terminal UI, OpenCode, Codex CLI, Claude Code CLI, fnox and conservative nonsecret OpenCode defaults |
-| `cloud` | Google Cloud CLI, OpenTofu, authentication tasks and Python runtime checks |
+| `cloud` | Google Cloud CLI, OpenTofu, explicit cloud authentication tasks and Python runtime checks |
 | `kubernetes` | kubectl, Kustomize, OpenShift `oc` and `openshift-install`, Helm, Tekton `tkn` and k9s |
 | `supply-chain` | cosign, syft, grype and trivy |
 | `bitwarden` | Optional Bitwarden CLI and Bitwarden Desktop on macOS |
 
-The base includes `golinux`, `envsubst`, `yaml-lint` (from yaml-lint-rs), direnv, Hugo, `yq`, `act`, Prettier, Podman
-and Podman Desktop. Mise builds the Go CLIs from versioned modules; its GitHub backend installs the yaml-lint-rs
+The base includes Azure CLI, `golinux`, `envsubst`, `yaml-lint` (from yaml-lint-rs), direnv, Hugo, `yq`, `act`,
+Prettier, Podman and Podman Desktop. Mise builds the Go CLIs from versioned modules; its GitHub backend installs the yaml-lint-rs
 release binary.
 Aqua installs direnv, Hugo, `yq` and `act`. Their mise-managed versions are recorded in committed lockfiles.
 `yaml-lint-rs` is an early-stage linter with partial yamllint rule coverage; it is available for interactive use and is
@@ -102,7 +102,10 @@ user values; use this capability where the `code` CLI is installed. Portable Git
 `init.defaultBranch`, `pull.ff` and `fetch.prune` remain in the core configuration. `fetch.prune` removes stale
 remote-tracking references during fetch; it does not delete local branches. `push.autoSetupRemote` remains unset because
 automatic upstream selection may not fit fork or multi-remote workflows. Git author identity and signing keys remain
-local to each user/device.
+local to each user/device. New local repositories default to SHA-256 object IDs. GitHub supports SHA-256 repositories in
+public preview; create the remote with SHA-256 too before pushing. GitHub CLI does not currently offer this choice, and
+Git cannot fetch or push between repositories using different object formats. Existing clones retain their remote's
+format. See [Git repository hash formats](docs/GIT.md).
 
 The `ai` capability manages the [Herdr terminal UI](https://herdr.dev/tui/docs/install/) through mise and the committed
 lockfile. This is separate from the Herdr desktop app (`herdr-app`), which is not installed by this configuration.
@@ -239,7 +242,7 @@ mise --version
 
 The official installer normally uses `~/.local/bin`; the second entry also supports an already approved standalone
 binary in `~/bin`. Do not continue until `mise --version` succeeds. Installing mise does not authenticate GitHub,
-Google Cloud, Bitwarden or an AI provider.
+Google Cloud, Azure, Bitwarden or an AI provider.
 
 ### Step 3 — Obtain and review this repository
 
@@ -463,6 +466,8 @@ Authentication is interactive and per-device. Do not copy credentials from anoth
   or AI tools using Vertex; these are separate credential stores. Use least-privilege identities and do not store
   service-account JSON here. For OpenCode or Claude Code on Vertex, see
   [the local provider setup](docs/CREDENTIALS.md#use-vertex-ai-with-opencode-or-claude-code).
+- **Azure:** Run `mise run cloud:azure-auth` to sign in interactively. Bootstrap never runs Azure login; credentials stay
+  in the Azure CLI's per-user state. See [credential and secret lifecycle](docs/CREDENTIALS.md#azure-cli-identity).
 - **AI CLIs:** These use mise's npm backend and the workstation's managed Node.js. If your employer permits them,
   start `codex` or `claude` and complete the provider's interactive sign-in.
   Credentials stay in each CLI's per-user state and are not copied by mise. Claude Code's self-updater is disabled;
@@ -506,6 +511,9 @@ mise run desktop:iterm2-check  # desktop selection; macOS terminal check
 mise run ai:check
 mise run cloud:check
 mise run cloud:python-check
+# Optional Azure identity tasks:
+mise run cloud:azure-auth
+mise run cloud:azure-auth-status
 mise run kubernetes:check
 mise run supply-chain:check
 mise run bitwarden:status  # only when the bitwarden capability is selected
@@ -577,14 +585,14 @@ Repository-maintenance checks are separate from workstation onboarding. See
 ## Repository layout
 
 ```text
-config.toml                    shared foundation, Go CLIs, yaml-lint, direnv, Hugo/yq/act, Prettier, tasks and diagnostics
+config.toml                    shared foundation, Azure CLI, Go CLIs, yaml-lint, direnv, Hugo/yq/act, Prettier, tasks and diagnostics
 miserc.toml                    platform discovery and named capability sets
 config.macos.toml             macOS shell setup, Podman/Desktop, Homebrew packages and GNU-first PATH
 config.linux.toml             Linux shell setup, Podman/Desktop, apt/dnf and Flatpak prerequisites
 config.desktop.toml           optional desktop tools and settings
 config.bitwarden.toml         optional Bitwarden CLI/Desktop integration
 config.ai.toml                optional AI tools and settings
-config.cloud.toml             optional Google Cloud tooling
+config.cloud.toml             optional Google Cloud/OpenTofu tooling and Azure authentication tasks
 config.kubernetes.toml        optional Kubernetes/OpenShift/Tekton tooling
 config.supply-chain.toml      optional software supply-chain tooling
 config.maintenance.toml       pinned, locked task-only linters (markdownlint-cli2, shellcheck)
@@ -606,8 +614,10 @@ mise-tasks/                   small platform-aware task wrappers such as act thr
 - [mise lockfiles](https://mise.jdx.dev/dev-tools/mise-lock.html)
 - [mise dotfiles](https://mise.jdx.dev/dotfiles.html)
 - [Credential and secret lifecycle](docs/CREDENTIALS.md)
+- [Git repository hash formats](docs/GIT.md)
 - [Tekton CLI](https://github.com/tektoncd/cli)
 - [fnox OS keychain provider](https://fnox.jdx.dev/providers/keychain)
 - [Bitwarden fnox provider](https://fnox.jdx.dev/providers/bitwarden)
+- [Azure CLI release notes](https://learn.microsoft.com/cli/azure/release-notes-azure-cli)
 - [Google Cloud SDK startup](https://docs.cloud.google.com/sdk/gcloud/reference/topic/startup)
 - [mise gcloud plugin Python selection](https://github.com/jdx/vfox-gcloud#macos-python)

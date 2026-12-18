@@ -111,6 +111,9 @@ or rolling channel such as `gh = "latest"`. Committed lockfiles record a selecte
 Change the request only when deliberately changing that policy; ordinary upgrades of a rolling or release-line request
 usually change only its lock entry.
 
+The global config sets `minimum_release_age = "24h"`. A lock bump skips releases newer than a day and selects the latest
+eligible version; keep that hold in place unless a specific release needs an explicitly reviewed exception.
+
 Go command-line tools use mise's `go:` backend and are pinned to Go module release versions in `config.toml`. They are
 built with the repository's selected Go runtime, installed into mise's managed tool directories and captured in
 `mise.lock`. To update one, review its upstream release and module requirements, change the exact version, regenerate
@@ -161,21 +164,38 @@ Omit the tool name only when intentionally reviewing updates for all floating re
 
 Consumers keep using committed locks; they do not run this resolution workflow on their workstation.
 
+### Azure CLI
+
+The global foundation manages Azure CLI through mise's PyPI backend. `mise.lock` records the resolved CLI version and
+`locks/` contains its frozen Python dependency graph. To update its rolling request:
+
+```sh
+mise lock --global --bump azure-cli --dry-run
+# Review the version and dependency lock, then write them:
+mise lock --global --bump azure-cli
+git diff -- config.toml mise.lock locks/
+MISE_LOCKED=1 mise bootstrap --dry-run --skip task
+```
+
+Keep `az login` out of bootstrap and tests. Users sign in explicitly with `mise run cloud:azure-auth`; see
+[Azure CLI identity](CREDENTIALS.md#azure-cli-identity).
+
 ### Update Codex and Claude Code
 
 The optional `ai` capability installs both CLIs through mise's npm backend, using the foundation's managed Node.js.
 Claude Code's self-updater is disabled so its selected version follows the reviewed lock
 ([ADR-012](../DECISIONS.md#adr-012--ai-is-optional-approvals-dont-equal-sandboxing)). Codex is pinned to an exact
 version while mise's version index catches up with the published npm release. Verify the current npm `latest` tag and
-publisher release notes, update the Codex version in `config.ai.toml`, then resolve that exact version:
+publisher release notes before updating either pin in `config.ai.toml`; regenerate the exact package locks and
+dependency sidecars:
 
 ```sh
 mise -E ai lock --global 'npm:@openai/codex@VERSION' --dry-run
 # After reviewing the generated package dependency sidecar and plan:
 mise -E ai lock --global 'npm:@openai/codex@VERSION'
-mise -E ai lock --global --bump 'npm:@anthropic-ai/claude-code' --dry-run
-# Review the version and platform plan, then write the lock:
-mise -E ai lock --global --bump 'npm:@anthropic-ai/claude-code'
+mise -E ai lock --global 'npm:@anthropic-ai/claude-code@VERSION' --dry-run
+# After reviewing the version and platform plan:
+mise -E ai lock --global 'npm:@anthropic-ai/claude-code@VERSION'
 git status --short
 git diff -- config.ai.toml '*.lock' 'locks/**'
 MISE_LOCKED=1 mise -E ai bootstrap --dry-run --skip task

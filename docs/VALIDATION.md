@@ -94,8 +94,8 @@ record identity values, tokens, private keys or credential paths.
    second Python.
 6. **gcloud:** On macOS, `mise run cloud:python-check` shows workstation Python 3.14.11 for both Python and gcloud. On
    Linux, confirm `CLOUDSDK_PYTHON` is unset and gcloud uses its backend-provided runtime.
-7. **Cloud and Kubernetes CLIs:** With those capabilities selected, `mise run cloud:check` reports gcloud and
-   OpenTofu versions, and `mise run kubernetes:check` reports the configured Kubernetes/OpenShift CLI and installer
+7. **Cloud and Kubernetes CLIs:** With those capabilities selected, `mise run cloud:check` reports gcloud, Azure CLI
+   and OpenTofu versions, and `mise run kubernetes:check` reports the configured Kubernetes/OpenShift CLI and installer
    versions, including Kustomize.
 8. **Locks:** Before the first consumer bootstrap, a seed maintainer has generated and reviewed locks for supported
    platforms, tested a locked installation and committed the lockfiles and dependency sidecars.

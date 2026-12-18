@@ -8,8 +8,20 @@ gcloud = { version = "latest", depends = ["python"] }
 opentofu = "latest"
 
 [tasks."cloud:check"]
-description = "Check Google Cloud CLI and OpenTofu versions (offline)"
-run = ["gcloud --version", "mise exec -- tofu version"]
+description = "Check Google Cloud, Azure CLI and OpenTofu versions (offline)"
+run = ["gcloud --version", "az version", "mise exec -- tofu version"]
+
+[tasks."cloud:azure-auth"]
+description = "Interactively sign in to Azure CLI"
+run = "az login"
+
+[tasks."cloud:azure-auth-status"]
+description = "Show the selected Azure account without exposing credentials"
+run = "az account show --query user.name --output tsv"
+
+[tasks."cloud:azure-auth-revoke"]
+description = "Sign out of the current Azure CLI account on this device"
+run = "az logout"
 
 [tasks."cloud:auth"]
 description = "Interactive login for gcloud user CLI"

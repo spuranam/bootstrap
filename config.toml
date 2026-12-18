@@ -1,12 +1,14 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
 # v5 global mise foundation. Keep this file usable without credentials.
-min_version = "2026.12.9"
+min_version = "2026.12.10"
 
 # Installing software is an explicit reviewed action in this repository.
 # Tasks, mise exec, and command-not-found handling must not install tools.
 [settings]
 auto_install = false
+# Hold newly published rolling releases for a day before resolving them.
+minimum_release_age = "24h"
 # Keep mise-selected tool directories ahead of PATH entries added by shell customizations.
 activate_aggressive = true
 
@@ -23,8 +25,9 @@ go = "1.27.5"
 # Keep in sync with CLOUDSDK_PYTHON in config.macos.toml, which hardcodes this exact version.
 python = "3.14.11"
 node = "26"
-uv = "0.13.15"
+uv = "0.13.17"
 prettier = "3.10.3"
+azure-cli = "latest"
 gh = "latest"
 jq = "latest"
 ripgrep = "latest"
@@ -48,7 +51,7 @@ run = ["mise --version", "git --version"]
 
 [tasks."verify:core"]
 description = "Verify the cross-platform runtime, CLI and container foundation"
-run = ["mise --version", "git --version", "go version", "golinux version", "envsubst -help", "yaml-lint --help", "python --version", "node --version", "uv --version", "prettier --version", "gh --version", "jq --version", "rg --version", "direnv version", "hugo version", "yq --version", "act --version", "podman --version"]
+run = ["mise --version", "git --version", "go version", "golinux version", "envsubst -help", "yaml-lint --help", "python --version", "node --version", "uv --version", "prettier --version", "az version", "gh --version", "jq --version", "rg --version", "direnv version", "hugo version", "yq --version", "act --version", "podman --version"]
 
 [tasks."verify:docs"]
 description = "Lint every repository Markdown file, including project-local Agent Skills"
@@ -195,6 +198,11 @@ esac
 description = "Git is available"
 run = "git --version"
 hint = "Install Apple CLT or apt/dnf git, then rerun mise bootstrap"
+
+[doctor.checks.azure-cli]
+description = "Azure CLI is installed and launchable"
+run = "az version"
+hint = "Run mise bootstrap to install the base tools"
 
 [doctor.checks.python]
 description = "mise selected Python is available"

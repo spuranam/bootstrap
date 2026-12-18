@@ -15,12 +15,30 @@ store may be used instead when its lifecycle and policy are understood.
 | Git over HTTPS and GitHub API | GitHub CLI plus OS credential store | `gh` credential helper | Login/status tasks only |
 | Git over SSH and SSH signing | Approved OS, hardware or vault-backed agent | Local SSH agent socket | Read-only diagnostic tasks only |
 | gcloud CLI user access | gcloud configuration directory | gcloud refreshes access tokens | Login/status/revoke tasks only |
+| Azure CLI user access | Azure CLI user configuration | `az` refreshes access tokens | Login/status/logout tasks only |
 | Local Google client libraries | Application Default Credentials (ADC) | Local well-known ADC file | Login/status/revoke tasks only |
 | Project API tokens | An approved fnox provider | fnox injects selected environment variables into one child process | Provider-neutral examples and explicit launch task |
 | CI/CD identity | CI platform, OIDC or workload federation | Short-lived job identity | No workstation secret reuse |
 
-Never commit private keys, access/refresh tokens, `BW_SESSION`, ADC, service-account JSON, kubeconfig credentials or
-real fnox values. Do not put them in global mise `[env]`, shell startup, logs or AI context.
+Never commit private keys, access/refresh tokens, `BW_SESSION`, ADC, Azure CLI auth state, service-account JSON,
+kubeconfig credentials or real fnox values. Do not put them in global mise `[env]`, shell startup, logs or AI context.
+
+## Azure CLI identity
+
+Azure CLI is installed in the global foundation. The `cloud` capability provides its login tasks; sign-in is an
+explicit per-device action:
+
+```sh
+mise run cloud:azure-auth
+mise run cloud:azure-auth-status
+```
+
+`az login` opens Microsoft's interactive browser/device flow and stores authentication state in the Azure CLI's local
+user configuration. Do not copy that state between machines. To sign out locally, run `mise run cloud:azure-auth-revoke`;
+for account or token revocation, use the organization's Entra ID controls. Bootstrap and `cloud:check` do not sign in.
+
+Official references: [Install Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) and
+[Sign in with Azure CLI](https://learn.microsoft.com/cli/azure/authenticate-azure-cli).
 
 ## GitHub: choose one Git transport
 

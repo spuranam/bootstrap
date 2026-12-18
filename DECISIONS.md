@@ -43,7 +43,7 @@ approved OS, hardware or separately scoped agent.
 
 ## ADR-005 — mise Python, uv for packages and environments
 
-**Decision:** Mise installs Python 3.14.11, uv 0.13.15. `UV_PYTHON_PREFERENCE = only-system`;
+**Decision:** Mise installs Python 3.14.11, uv 0.13.17. `UV_PYTHON_PREFERENCE = only-system`;
 `UV_PYTHON_DOWNLOADS = manual`. Projects can override mise Python. **Rationale:** Avoid duplicate Python managers and
 make Python selection explicit. **Tradeoff:** uv will not auto-provision a missing Python. Install it through mise
 first.
@@ -82,7 +82,8 @@ recoverable one-time migration, and upgrading defaults may not overwrite keys th
 `mise lock --global`, review the generated entries for supported macOS/Linux platforms, test a locked installation, then
 commit the lockfiles and sidecars. Consumers must apply with locked mode and must not bump versions during routine
 synchronization. No invented lock metadata. **Rationale:** TOML requests define the update channel; generated locks hold
-the exact resolution and backend/platform-specific artifact metadata. **Limitation:** apt/dnf repositories, Homebrew
+the exact resolution and backend/platform-specific artifact metadata. Rolling requests use a 24-hour minimum release
+age so new releases receive an initial review window. **Limitation:** apt/dnf repositories, Homebrew
 casks, GUI authorization and backends without complete artifact metadata are not byte-for-byte reproducible. CI
 validates config/dry runs but does not replace representative real-device locked-install testing.
 
@@ -221,3 +222,19 @@ available as a CLI but do not make it an authoritative repository YAML check whi
 incomplete. **Rationale:** The upstream publishes release binaries for the project's supported platforms, so mise can
 install it without adding Rust or compiling source on each workstation. **Tradeoff:** Seed maintainers must deliberately
 review and advance the lock when accepting a newer release.
+
+## ADR-023 — Azure CLI is part of the global foundation
+
+**Decision:** Manage Azure CLI through mise's PyPI backend in the global foundation, with its resolved version in
+`mise.lock` and frozen dependencies in `locks/`. Keep `az login` explicit and per-device; bootstrap and version checks
+never authenticate. **Rationale:** Azure CLI is part of the common workstation toolset on supported macOS and Linux
+platforms. **Tradeoff:** The package backend maintains an isolated Python environment, separate from project
+environments managed with uv.
+
+## ADR-024 — New Git repositories default to SHA-256
+
+**Decision:** Set `init.defaultObjectFormat = sha256` in the managed Git defaults and the user's global Git config.
+Existing repositories are unchanged. **Rationale:** Prefer SHA-256 object IDs for repositories initialized on this
+workstation. **Tradeoff:** GitHub's SHA-256 repository support is in public preview, and local and remote repositories
+must use the same object format. Users creating GitHub remotes must select SHA-256 through a supported creation path;
+GitHub CLI does not yet expose that choice. See [Git repository hash formats](docs/GIT.md).

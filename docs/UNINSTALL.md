@@ -111,8 +111,8 @@ The optional `desktop:vscode-extensions` task installs extensions separately fro
 ## 4. Revoke credentials and review application data
 
 Removing a CLI does not revoke provider access. Revoke or sign out through each provider's supported flow before
-removing its local state. Use [Credential and secret lifecycle](CREDENTIALS.md) for GitHub, gcloud/ADC, Bitwarden and
-fnox cleanup. Do not copy credentials to a backup or delete cloud credential files as a substitute for provider-side
+removing its local state. Use [Credential and secret lifecycle](CREDENTIALS.md) for GitHub, gcloud/ADC, Azure CLI,
+Bitwarden and fnox cleanup. Do not copy credentials to a backup or delete cloud credential files as a substitute for provider-side
 revocation.
 
 Podman containers, images, volumes and the macOS Podman machine live outside mise's tool-install directories. Review
