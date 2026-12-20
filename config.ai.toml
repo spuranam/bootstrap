@@ -5,11 +5,11 @@
 [tools]
 herdr = "latest"
 # Pin the latest OpenCode release older than the 24-hour review window.
-opencode = "2.6.3"
+opencode = "2.6.4"
 fnox = "latest"
 # Pin reviewed npm releases because the mise version index can lag npm's latest dist-tag.
 "npm:@openai/codex" = "0.179.0"
-"npm:@anthropic-ai/claude-code" = { version = "2.1.352", allow_builds = ["@anthropic-ai/claude-code"] }
+"npm:@anthropic-ai/claude-code" = { version = "2.1.353", allow_builds = ["@anthropic-ai/claude-code"] }
 # Claude Code's npm package needs its postinstall step to link the native binary.
 
 [env]

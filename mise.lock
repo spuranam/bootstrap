@@ -26,27 +26,27 @@ url = "https://github.com/direnv/direnv/releases/download/v2.38.2/direnv.darwin-
 url_api = "https://api.github.com/repos/direnv/direnv/releases/assets/627455431"
 
 [[tools."aqua:gohugoio/hugo"]]
-version = "0.172.3"
+version = "0.172.4"
 backend = "aqua:gohugoio/hugo"
 specifiers = ["latest"]
 
 [tools."aqua:gohugoio/hugo"."platforms.linux-arm64"]
-checksum = "sha256:a8b0618de7db91fddc5f865ad85a45e50722452a09b988a6b74c569ac6b5b931"
+checksum = "sha256:71d0878bd8bc87d4e7ea287286cba5d2d12bb54a81f58a630323fe425eb8c0a6"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.3/hugo_0.172.3_linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/880151848"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585372"
 
 [tools."aqua:gohugoio/hugo"."platforms.linux-x64"]
-checksum = "sha256:b05a8b1bb32e36b4e87e83b9f3ea26ccb1376c52385b9e9b919ddcf4832ad57f"
+checksum = "sha256:e7a5c3373338eea0dad89f13a612ea2885cf60b25d72f33ce772f4a6f9a82a14"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.3/hugo_0.172.3_linux-amd64.tar.gz"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/880151846"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585379"
 
 [tools."aqua:gohugoio/hugo"."platforms.macos-arm64"]
-checksum = "sha256:c6134da911965a3c6dbddb12be0cc49c8ed778a8768744336a7d693d7d15e10b"
+checksum = "sha256:d32965a69a149b006b2ae404092cf992e02f37e00e7aa1b01f889dda4e90cd22"
 checksum_source = "mise-versions"
-url = "https://github.com/gohugoio/hugo/releases/download/v0.172.3/hugo_0.172.3_darwin-universal.pkg"
-url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/880152174"
+url = "https://github.com/gohugoio/hugo/releases/download/v0.172.4/hugo_0.172.4_darwin-universal.pkg"
+url_api = "https://api.github.com/repos/gohugoio/hugo/releases/assets/901585625"
 
 [[tools."aqua:mikefarah/yq"]]
 version = "4.55.1"
@@ -98,7 +98,7 @@ provenance = "github-attestations"
 version = "2.94.1"
 backend = "pypi:azure-cli"
 specifiers = ["latest"]
-uv = { path = "locks/azure-cli/2.94.1~a837e014", digest = "sha256:f9eaa792de35308f3bba3523f49d01d42773580e53ea77e2c20024e07e9be640" }
+uv = { path = "locks/azure-cli/2.94.1~a837e014", digest = "sha256:77aafad492e87f458a573069f2b15e4919065e591432e6dc0b5242cbf1ffd08a" }
 
 [tools.azure-cli.options]
 dependency_prereleases = "allow"

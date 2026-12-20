@@ -13,11 +13,13 @@ kustomize = "latest"
 openshift-install = "5.0.4"
 oc = "latest"
 tkn = "latest"
+"go:github.com/patrickdappollonio/kubectl-slice" = "1.4.2"
 
 [tasks."kubernetes:check"]
 description = "Check Kubernetes and OpenShift CLI and installer versions (offline)"
 run = [
   "kubectl version --client",
+  "kubectl-slice --version",
   "helm version --short",
   "kustomize version",
   "oc version --client",

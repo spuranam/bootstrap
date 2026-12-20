@@ -114,12 +114,13 @@ usually change only its lock entry.
 The global config sets `minimum_release_age = "24h"`. A lock bump skips releases newer than a day and selects the latest
 eligible version; keep that hold in place unless a specific release needs an explicitly reviewed exception.
 
-Go command-line tools use mise's `go:` backend and are pinned to Go module release versions in `config.toml`. They are
-built with the repository's selected Go runtime, installed into mise's managed tool directories and captured in
-`mise.lock`. To update one, review its upstream release and module requirements, change the exact version, regenerate
-the lock, inspect the diff, and test the locked install as described below. Go libraries are application dependencies
-and belong in the application's `go.mod`, not this workstation tool list. The mise lock records the CLI's top-level
-module version only; Go's module metadata and checksum database govern its build dependencies.
+Go command-line tools use mise's `go:` backend and are pinned to Go module release versions in the config file for their
+capability. They are built with the repository's selected Go runtime, installed into mise's managed tool directories,
+and captured in the corresponding lockfile (`mise.lock` for the foundation, `mise.kubernetes.lock` for Kubernetes tools).
+To update one, review its upstream release and module requirements, change the exact version, regenerate the lock,
+inspect the diff, and test the locked install as described below. Go libraries are application dependencies and belong
+in the application's `go.mod`, not this workstation tool list. The mise lock records the CLI's top-level module version
+only; Go's module metadata and checksum database govern its build dependencies.
 
 `yaml-lint-rs` publishes prebuilt binaries for the supported macOS ARM64 and Linux ARM64/x64 platforms. The shared
 configuration uses mise's GitHub backend, and `mise.lock` records release URLs and checksums. To upgrade, review the

@@ -52,7 +52,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 ## Requirements and capabilities
 
-- mise **2026.12.11 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
+- mise **2026.12.13 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
 - One active global mise configuration at `~/.config/mise`, populated from a reviewed Git seed by direct clone or the
   documented one-way rsync workflow.
 - No native Windows/WSL support in v5.
@@ -74,13 +74,13 @@ The available optional modules are:
 | `desktop` | VS Code, Ghostty, iTerm2 and Go Mono Nerd Font on macOS; optional VS Code Git tools |
 | `ai` | Herdr terminal UI, OpenCode, Codex CLI, Claude Code CLI, fnox and conservative nonsecret OpenCode defaults |
 | `cloud` | Google Cloud CLI, OpenTofu, explicit cloud authentication tasks and Python runtime checks |
-| `kubernetes` | kubectl, Kustomize, OpenShift `oc` and `openshift-install`, Helm, Tekton `tkn` and k9s |
+| `kubernetes` | kubectl, kubectl-slice, Kustomize, OpenShift `oc` and `openshift-install`, Helm, Tekton `tkn` and k9s |
 | `supply-chain` | cosign, syft, grype and trivy |
 | `bitwarden` | Optional Bitwarden CLI and Bitwarden Desktop on macOS |
 
 The base includes Azure CLI, `golinux`, `envsubst`, `yaml-lint` (from yaml-lint-rs), direnv, Hugo, `yq`, `act`,
-Prettier, Podman and Podman Desktop. Mise builds the Go CLIs from versioned modules; its GitHub backend installs the yaml-lint-rs
-release binary.
+Prettier, Podman and Podman Desktop. Mise builds Go CLIs from versioned modules, including `kubectl-slice` in the
+Kubernetes capability; its GitHub backend installs the yaml-lint-rs release binary.
 Aqua installs direnv, Hugo, `yq` and `act`. Their mise-managed versions are recorded in committed lockfiles.
 `yaml-lint-rs` is an early-stage linter with partial yamllint rule coverage; it is available for interactive use and is
 not the repository's authoritative YAML validation. The managed
@@ -520,7 +520,8 @@ mise run bitwarden:status  # only when the bitwarden capability is selected
 ```
 
 `openshift-install` is pinned to 5.0.4 for the intended cluster release; `oc` retains its rolling `latest` request.
-`kubernetes:check` reports both versions. Use an installer that matches the OpenShift release you intend to deploy.
+`kubernetes:check` reports the Kubernetes tools, including kubectl-slice, and both OpenShift versions. Use an installer
+that matches the OpenShift release you intend to deploy.
 Bootstrap installs the CLI but does not run it or create a cluster. Keep pull secrets and generated install configuration
 outside this repository.
 

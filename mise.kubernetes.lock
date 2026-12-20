@@ -2,6 +2,11 @@
 
 lockfile_version = 5
 
+[[tools."go:github.com/patrickdappollonio/kubectl-slice"]]
+version = "1.4.2"
+backend = "go:github.com/patrickdappollonio/kubectl-slice"
+specifiers = ["1.4.2"]
+
 [[tools.helm]]
 version = "4.3.3"
 backend = "aqua:helm/helm"
