@@ -6,10 +6,11 @@
 # before gcloud so the macOS archive backend never tries an invisible sudo prompt.
 gcloud = { version = "latest", depends = ["python"] }
 opentofu = "latest"
+"aqua:cloudflare/cloudflared" = "latest"
 
 [tasks."cloud:check"]
-description = "Check Google Cloud, Azure CLI and OpenTofu versions (offline)"
-run = ["gcloud --version", "az version", "mise exec -- tofu version"]
+description = "Check Google Cloud, Azure CLI, OpenTofu and Cloudflare Tunnel CLI versions (offline)"
+run = ["gcloud --version", "az version", "mise exec -- tofu version", "cloudflared --version"]
 
 [tasks."cloud:azure-auth"]
 description = "Interactively sign in to Azure CLI"

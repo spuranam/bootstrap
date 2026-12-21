@@ -52,7 +52,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 ## Requirements and capabilities
 
-- mise **2026.12.13 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
+- mise **2026.12.14 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
 - One active global mise configuration at `~/.config/mise`, populated from a reviewed Git seed by direct clone or the
   documented one-way rsync workflow.
 - No native Windows/WSL support in v5.
@@ -73,7 +73,7 @@ The available optional modules are:
 | --- | --- |
 | `desktop` | VS Code, Ghostty, iTerm2 and Go Mono Nerd Font on macOS; optional VS Code Git tools |
 | `ai` | Herdr terminal UI, OpenCode, Codex CLI, Claude Code CLI, fnox and conservative nonsecret OpenCode defaults |
-| `cloud` | Google Cloud CLI, OpenTofu, explicit cloud authentication tasks and Python runtime checks |
+| `cloud` | Google Cloud CLI, OpenTofu, cloudflared, explicit cloud authentication tasks and Python runtime checks |
 | `kubernetes` | kubectl, kubectl-slice, Kustomize, OpenShift `oc` and `openshift-install`, Helm, Tekton `tkn` and k9s |
 | `supply-chain` | cosign, syft, grype and trivy |
 | `bitwarden` | Optional Bitwarden CLI and Bitwarden Desktop on macOS |
@@ -522,6 +522,8 @@ mise run bitwarden:status  # only when the bitwarden capability is selected
 `openshift-install` is pinned to 5.0.4 for the intended cluster release; `oc` retains its rolling `latest` request.
 `kubernetes:check` reports the Kubernetes tools, including kubectl-slice, and both OpenShift versions. Use an installer
 that matches the OpenShift release you intend to deploy.
+The cloud capability includes the Cloudflare Tunnel CLI (`cloudflared`); `cloud:check` only reports its version and
+does not authenticate or create a tunnel.
 Bootstrap installs the CLI but does not run it or create a cluster. Keep pull secrets and generated install configuration
 outside this repository.
 
@@ -593,7 +595,7 @@ config.linux.toml             Linux shell setup, Podman/Desktop, apt/dnf and Fla
 config.desktop.toml           optional desktop tools and settings
 config.bitwarden.toml         optional Bitwarden CLI/Desktop integration
 config.ai.toml                optional AI tools and settings
-config.cloud.toml             optional Google Cloud/OpenTofu tooling and Azure authentication tasks
+config.cloud.toml             optional Google Cloud/OpenTofu/cloudflared tooling and Azure authentication tasks
 config.kubernetes.toml        optional Kubernetes/OpenShift/Tekton tooling
 config.supply-chain.toml      optional software supply-chain tooling
 config.maintenance.toml       pinned, locked task-only linters (markdownlint-cli2, shellcheck)

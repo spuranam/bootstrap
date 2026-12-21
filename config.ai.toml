@@ -5,7 +5,7 @@
 [tools]
 herdr = "latest"
 # Pin the latest OpenCode release older than the 24-hour review window.
-opencode = "2.6.4"
+opencode = "2.6.6"
 fnox = "latest"
 # Pin reviewed npm releases because the mise version index can lag npm's latest dist-tag.
 "npm:@openai/codex" = "0.179.0"
