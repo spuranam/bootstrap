@@ -51,7 +51,7 @@ executable infrastructure: read and review changes before running them on a work
 
 - If the checkout is outside the active mise config directory, prefix mise commands below with `MISE_CONFIG_DIR="$PWD"`;
   omit it when this repository is `~/.config/mise`.
-- `MISE_LOCKED=1 mise -E maintenance install --locked node@26 npm:markdownlint-cli2@0.24.2 aqua:koalaman/shellcheck@0.12.0`
+- `MISE_LOCKED=1 mise -E maintenance install --locked node@26 npm:markdownlint-cli2@0.25.0 aqua:koalaman/shellcheck@0.12.0`
   — explicit one-time install of the pinned, locked task-only linters (checksums committed in `mise.maintenance.lock`);
   project `auto_install = false`, so validation tasks never install missing tools implicitly.
 - `mise run verify:docs` — lint every Markdown file, including project-local Agent Skills.

@@ -1,7 +1,7 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
 # v5 global mise foundation. Keep this file usable without credentials.
-min_version = "2026.12.14"
+min_version = "2026.12.16"
 
 # Installing software is an explicit reviewed action in this repository.
 # Tasks, mise exec, and command-not-found handling must not install tools.
@@ -20,12 +20,12 @@ go = "1.27.5"
 # Install yaml-lint-rs release binaries; rename its executable to the documented CLI command.
 "github:hiromaily/yaml-lint-rs" = { version = "latest", rename_exe = "yaml-lint" }
 # Go CLI tools are built from their versioned modules with the mise Go backend.
-"go:github.com/goccy/go-linux/cmd/golinux" = "0.1.1"
+"go:github.com/goccy/go-linux/cmd/golinux" = "0.2.0"
 "go:github.com/a8m/envsubst/cmd/envsubst" = "1.4.3"
 # Keep in sync with CLOUDSDK_PYTHON in config.macos.toml, which hardcodes this exact version.
 python = "3.14.11"
 node = "26"
-uv = "0.13.17"
+uv = "0.14.0"
 prettier = "3.10.3"
 azure-cli = "latest"
 gh = "latest"
@@ -64,7 +64,7 @@ markdownlint_root="$(
       process.stdin.on("data", (chunk) => { input += chunk; });
       process.stdin.on("end", () => {
         const entry = JSON.parse(input)["npm:markdownlint-cli2"]?.find(
-          (tool) => tool.version === "0.24.2" && tool.installed
+          (tool) => tool.version === "0.25.0" && tool.installed
         );
         if (!entry) {
           process.exitCode = 1;
@@ -74,8 +74,8 @@ markdownlint_root="$(
       });
     '
 )" || {
-  printf '%s\n' 'Missing pinned documentation linter version 0.24.2.' >&2
-  printf '%s\n' 'Install it explicitly: mise install npm:markdownlint-cli2@0.24.2' >&2
+  printf '%s\n' 'Missing pinned documentation linter version 0.25.0.' >&2
+  printf '%s\n' 'Install it explicitly: mise install npm:markdownlint-cli2@0.25.0' >&2
   exit 1
 }
 markdownlint_bin="$markdownlint_root/node_modules/.bin/markdownlint-cli2"
