@@ -9,21 +9,18 @@ kubectl = "latest"
 helm = "latest"
 k9s = "latest"
 kustomize = "latest"
-# Keep the installer pinned to the intended OpenShift cluster release.
-openshift-install = "5.0.4"
 oc = "latest"
 tkn = "latest"
 "go:github.com/patrickdappollonio/kubectl-slice" = "1.4.2"
 
 [tasks."kubernetes:check"]
-description = "Check Kubernetes and OpenShift CLI and installer versions (offline)"
+description = "Check Kubernetes and OpenShift CLI versions (offline)"
 run = [
   "kubectl version --client",
   "kubectl-slice --version",
   "helm version --short",
   "kustomize version",
   "oc version --client",
-  "openshift-install version",
   "tkn version",
 ]
 

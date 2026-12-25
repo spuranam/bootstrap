@@ -104,23 +104,6 @@ url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.7/openshift
 checksum = "sha256:10ac48583631610310dc796059c3e4f74effd6e2716cde4cc52ee0ee25469f72"
 url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.7/openshift-client-mac-arm64.tar.gz"
 
-[[tools.openshift-install]]
-version = "5.0.4"
-backend = "http:openshift-install"
-specifiers = ["5.0.4"]
-
-[tools.openshift-install."platforms.linux-arm64"]
-checksum = "sha256:b1afa323104b632ba72298d9b72b4871edb3ca488fd1fab484ce8e3c69b8d2eb"
-url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.4/openshift-install-linux-arm64-5.0.4.tar.gz"
-
-[tools.openshift-install."platforms.linux-x64"]
-checksum = "sha256:b35af7f817609c46d530c53d82e43e7155ba9191e066b81e3ea7c1e15101c82c"
-url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.4/openshift-install-linux-5.0.4.tar.gz"
-
-[tools.openshift-install."platforms.macos-arm64"]
-checksum = "sha256:252ce67d8dc641996d46a6828f831b37a054b167c492c96775e732233eed839b"
-url = "https://mirror.openshift.com/pub/openshift-v4/clients/ocp/5.0.4/openshift-install-mac-arm64-5.0.4.tar.gz"
-
 [[tools.tkn]]
 version = "0.47.1"
 backend = "github:tektoncd/cli"
