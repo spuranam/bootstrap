@@ -126,3 +126,26 @@ checksum = "sha256:5f2fd97244c8c519da82d197eb6ddad818c93fb247b3f1026f4f3f2d6740f
 checksum_source = "mise-versions"
 url = "https://github.com/tektoncd/cli/releases/download/v0.47.1/tkn_0.47.1_Darwin_all.tar.gz"
 url_api = "https://api.github.com/repos/tektoncd/cli/releases/assets/830839956"
+
+[[tools.tkn-pac]]
+version = "0.55.0"
+backend = "github:tektoncd/pipelines-as-code"
+specifiers = ["latest"]
+
+[tools.tkn-pac."platforms.linux-arm64"]
+checksum = "sha256:ea7569bc7eb0bcfcc4b467c54e706d3c99faf4fcbae19f92cc883068b137b7f5"
+url = "https://github.com/tektoncd/pipelines-as-code/releases/download/v0.55.0/tkn-pac_0.55.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/tektoncd/pipelines-as-code/releases/assets/860438834"
+provenance = "github-attestations"
+
+[tools.tkn-pac."platforms.linux-x64"]
+checksum = "sha256:d30bec004469caba4c33f87cedfd45bdff11d7419c1355958ae34eb17254db62"
+url = "https://github.com/tektoncd/pipelines-as-code/releases/download/v0.55.0/tkn-pac_0.55.0_linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/tektoncd/pipelines-as-code/releases/assets/860438836"
+provenance = "github-attestations"
+
+[tools.tkn-pac."platforms.macos-arm64"]
+checksum = "sha256:fbca815b49f41504edb32dd306ae1f5e5ea3566fdeb9c4b59e54856288148075"
+url = "https://github.com/tektoncd/pipelines-as-code/releases/download/v0.55.0/tkn-pac_0.55.0_darwin_all.zip"
+url_api = "https://api.github.com/repos/tektoncd/pipelines-as-code/releases/assets/860438840"
+provenance = "github-attestations"

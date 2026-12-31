@@ -50,6 +50,6 @@ url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/8255
 
 [[tools."npm:markdownlint-cli2"]]
 version = "0.25.0"
-aube = { path = "locks/mise.maintenance/npm-markdownlint-cli2/0.25.0", digest = "sha256:190148a2d83bce0a37503a44e4b20065e36988d45cebd10369d40474d9addb33" }
+aube = { path = "locks/mise.maintenance/npm-markdownlint-cli2/0.25.0", digest = "sha256:a174de00e9f8ce9279b8e35bf25d6d05c3c628d8cd23d3a6de4b849e491728c8" }
 backend = "npm:markdownlint-cli2"
 specifiers = ["0.25.0"]

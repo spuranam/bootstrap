@@ -1,8 +1,9 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
 [tool_alias]
-# Tekton CLI has no mise registry short name; use its official GitHub releases.
+# Tekton CLI and its Pipelines as Code plugin ship in separate releases.
 tkn = "github:tektoncd/cli"
+tkn-pac = "github:tektoncd/pipelines-as-code"
 
 [tools]
 kubectl = "latest"
@@ -11,6 +12,7 @@ k9s = "latest"
 kustomize = "latest"
 oc = "latest"
 tkn = "latest"
+tkn-pac = "latest"
 "go:github.com/patrickdappollonio/kubectl-slice" = "1.4.2"
 
 [tasks."kubernetes:check"]
@@ -21,7 +23,8 @@ run = [
   "helm version --short",
   "kustomize version",
   "oc version --client",
-  "tkn version",
+  "tkn version --component client",
+  "tkn pac version",
 ]
 
 [doctor.checks.kubectl]

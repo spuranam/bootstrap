@@ -10,11 +10,13 @@ bash = true
 "apt:ca-certificates" = "latest"
 "apt:flatpak" = "latest"
 "apt:podman" = "latest"
+"apt:skopeo" = "latest"
 "dnf:git" = "latest"
 "dnf:curl" = "latest"
 "dnf:ca-certificates" = "latest"
 "dnf:flatpak" = "latest"
 "dnf:podman" = "latest"
+"dnf:skopeo" = "latest"
 "flatpak-user:io.podman_desktop.PodmanDesktop" = { os = "linux" }
 
 [dotfiles]

@@ -52,7 +52,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 ## Requirements and capabilities
 
-- mise **2026.12.16 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
+- mise **2026.12.21 or newer** on macOS Apple Silicon, Ubuntu LTS or Fedora.
 - One active global mise configuration at `~/.config/mise`, populated from a reviewed Git seed by direct clone or the
   documented one-way rsync workflow.
 - No native Windows/WSL support in v5.
@@ -61,7 +61,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 | Selection | Modules | Intended use |
 | --- | --- | --- |
-| Foundation | None | Common runtimes/CLIs including Azure CLI, Prettier, `golinux`, `envsubst`, `yaml-lint`, direnv, Hugo, yq, act, Podman and Podman Desktop; GNU-first Homebrew command environment on macOS |
+| Foundation | None | Common runtimes/CLIs including Azure CLI, Prettier, `golinux`, `envsubst`, `yaml-lint`, direnv, Hugo, yq, act, `crane`, `skopeo`, Podman and Podman Desktop; GNU-first Homebrew command environment on macOS |
 | `dev` | `desktop`, `ai`, `cloud` | Personal GUI development workstation |
 | `platform` | `cloud`, `kubernetes`, `supply-chain` | Cloud/platform engineering without desktop or AI modules |
 | `full` | All general workstation modules | Workstation needing every non-credential capability |
@@ -74,14 +74,15 @@ The available optional modules are:
 | `desktop` | VS Code, Ghostty, iTerm2 and Go Mono Nerd Font on macOS; optional VS Code Git tools |
 | `ai` | Herdr terminal UI, OpenCode, Codex CLI, Claude Code CLI, fnox and conservative nonsecret OpenCode defaults |
 | `cloud` | Google Cloud CLI, OpenTofu, cloudflared, explicit cloud authentication tasks and Python runtime checks |
-| `kubernetes` | kubectl, kubectl-slice, Kustomize, OpenShift `oc`, Helm, Tekton `tkn` and k9s |
+| `kubernetes` | kubectl, kubectl-slice, Kustomize, OpenShift `oc`, Helm, Tekton `tkn`, Pipelines as Code `tkn-pac` and k9s |
 | `supply-chain` | cosign, syft, grype and trivy |
 | `bitwarden` | Optional Bitwarden CLI and Bitwarden Desktop on macOS |
 
 The base includes Azure CLI, `golinux`, `envsubst`, `yaml-lint` (from yaml-lint-rs), direnv, Hugo, `yq`, `act`,
-Prettier, Podman and Podman Desktop. Mise builds Go CLIs from versioned modules, including `kubectl-slice` in the
-Kubernetes capability; its GitHub backend installs the yaml-lint-rs release binary.
-Aqua installs direnv, Hugo, `yq` and `act`. Their mise-managed versions are recorded in committed lockfiles.
+Prettier, `crane`, `skopeo`, Podman and Podman Desktop. Mise builds Go CLIs from versioned modules, including
+`kubectl-slice` in the Kubernetes capability. Its GitHub backend installs the yaml-lint-rs release binary.
+Aqua installs direnv, Hugo, `yq`, `act` and `crane`. Their versions are recorded in committed lockfiles.
+The host package manager installs `skopeo` alongside Podman.
 `yaml-lint-rs` is an early-stage linter with partial yamllint rule coverage; it is available for interactive use and is
 not the repository's authoritative YAML validation. The managed
 `envsubst` is the Go CLI from `a8m/envsubst`; mise places it ahead of other `envsubst` commands on PATH. `golinux` is an
@@ -519,7 +520,8 @@ mise run supply-chain:check
 mise run bitwarden:status  # only when the bitwarden capability is selected
 ```
 
-`kubernetes:check` reports the Kubernetes tools, including kubectl-slice, and the OpenShift CLI.
+`kubernetes:check` reports client versions for Kubernetes, OpenShift and Tekton. It runs `tkn pac version` to verify
+that `tkn` can find the `tkn-pac` plugin on PATH.
 The cloud capability includes the Cloudflare Tunnel CLI (`cloudflared`); `cloud:check` only reports its version and
 does not authenticate or create a tunnel.
 Bootstrap installs the CLI but does not run it or create a cluster. Keep pull secrets and generated install configuration
@@ -617,6 +619,7 @@ mise-tasks/                   small platform-aware task wrappers such as act thr
 - [Credential and secret lifecycle](docs/CREDENTIALS.md)
 - [Git repository hash formats](docs/GIT.md)
 - [Tekton CLI](https://github.com/tektoncd/cli)
+- [Pipelines as Code CLI](https://github.com/tektoncd/pipelines-as-code)
 - [fnox OS keychain provider](https://fnox.jdx.dev/providers/keychain)
 - [Bitwarden fnox provider](https://fnox.jdx.dev/providers/bitwarden)
 - [Azure CLI release notes](https://learn.microsoft.com/cli/azure/release-notes-azure-cli)
