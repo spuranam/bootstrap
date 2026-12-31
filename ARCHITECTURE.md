@@ -5,7 +5,7 @@
 Create a portable, version-controlled developer workstation on macOS and Linux that is **declarative by default**,
 applies safely to multiple devices, and is approachable to maintain. The base includes common development and
 container CLIs; the platform also enables Go, Python/uv, Node.js, VS Code, OpenCode, cloud tooling,
-Kubernetes/OpenShift/Tekton and secure software supply-chain utilities without cloning device credentials.
+Kubernetes and software supply-chain utilities without cloning device credentials.
 
 ## Principles
 
@@ -60,16 +60,16 @@ saves a choice locally. Never commit the selection as a global policy or couple 
 
 | Component                  | Owned concerns                                                         | Explicit exclusions                                 |
 | -------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------- |
-| `config.toml`              | Core CLIs, Azure, Go, runtimes, Go tools, OCI tools, Prettier          | Secrets, identity, GUI apps, local shell hooks      |
+| `config.toml`              | Core CLIs, Azure, Go, runtimes, Go tools, Prettier                     | Secrets, identity, GUI apps, local shell hooks      |
 | `miserc.toml`              | Platform discovery and named module sets                               | Credentials, package installations                  |
-| `config.macos.toml`        | Homebrew zsh/Oh My Zsh, Skopeo, Podman, Podman Desktop, GNU-first PATH | Local shell body; shell change outside bootstrap    |
-| `config.linux.toml`        | bash activation, apt/dnf Skopeo and Podman, Podman Desktop via Flatpak | Flathub remote setup; local GUI session             |
+| `config.macos.toml`        | Homebrew zsh/Oh My Zsh, Podman, Podman Desktop, GNU-first PATH         | Local shell body; shell change outside bootstrap    |
+| `config.linux.toml`        | bash activation, apt/dnf Podman, Podman Desktop via Flatpak            | Flathub remote setup; local GUI session             |
 | `config.desktop.toml`      | VS Code, Ghostty, iTerm2, Go Mono Nerd Font, VS Code Git tools         | Credential-provider installation                    |
 | `config.bitwarden.toml`    | Optional Bitwarden CLI/desktop integration                             | Login, sessions or private-key export               |
 | `config.ai.toml`           | Herdr, OpenCode, Codex, Claude Code, fnox and local policies           | AI provider tokens, MCP auto-authorization          |
 | `config.cloud.toml`        | gcloud, OpenTofu, cloudflared, Azure auth and cloud verification tasks | Cloning cloud credentials                           |
-| `config.kubernetes.toml`   | Kubernetes/OpenShift CLIs, kubectl-slice, Helm, `tkn`, `tkn-pac`, k9s  | Live cluster credentials                            |
-| `config.supply-chain.toml` | Cosign, SBOM and vulnerability tools                                   | Signing keys, public/private registry passwords     |
+| `config.kubernetes.toml`   | Kubernetes CLIs, kubectl-slice, Helm, Kustomize and k9s                | Live cluster credentials                            |
+| `config.supply-chain.toml` | SBOM and vulnerability tools                                           | Signing keys, public/private registry passwords     |
 | `config.maintenance.toml`  | Pinned/locked task-only Markdown and shell linters                     | Workstation provisioning; membership in any env_set |
 | `dotfiles/`                | Non-secret defaults through mise edits / create-if-missing             | User-owned files unless explicitly selected         |
 | Approved secret provider   | Passwords and signing keys outside Git                                 | Runtime/tool installation by implicit selection     |

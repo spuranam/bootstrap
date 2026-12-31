@@ -61,7 +61,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 | Selection | Modules | Intended use |
 | --- | --- | --- |
-| Foundation | None | Common runtimes/CLIs including Azure CLI, Prettier, `golinux`, `envsubst`, `yaml-lint`, direnv, Hugo, yq, act, `crane`, `oras`, `skopeo`, Podman and Podman Desktop; GNU-first Homebrew command environment on macOS |
+| Foundation | None | Common runtimes/CLIs including Azure CLI, Prettier, `golinux`, `envsubst`, `yaml-lint`, direnv, Hugo, act, Podman and Podman Desktop; GNU-first Homebrew command environment on macOS |
 | `dev` | `desktop`, `ai`, `cloud` | Personal GUI development workstation |
 | `platform` | `cloud`, `kubernetes`, `supply-chain` | Cloud/platform engineering without desktop or AI modules |
 | `full` | All general workstation modules | Workstation needing every non-credential capability |
@@ -74,15 +74,14 @@ The available optional modules are:
 | `desktop` | VS Code, Ghostty, iTerm2 and Go Mono Nerd Font on macOS; optional VS Code Git tools |
 | `ai` | Herdr terminal UI, OpenCode, Codex CLI, Claude Code CLI, fnox and conservative nonsecret OpenCode defaults |
 | `cloud` | Google Cloud CLI, OpenTofu, cloudflared, explicit cloud authentication tasks and Python runtime checks |
-| `kubernetes` | kubectl, kubectl-slice, Kustomize, OpenShift `oc`, Helm, Tekton `tkn`, Pipelines as Code `tkn-pac` and k9s |
-| `supply-chain` | cosign, syft, grype and trivy |
+| `kubernetes` | kubectl, kubectl-slice, Kustomize, Helm and k9s |
+| `supply-chain` | syft, grype and trivy |
 | `bitwarden` | Optional Bitwarden CLI and Bitwarden Desktop on macOS |
 
-The base includes Azure CLI, `golinux`, `envsubst`, `yaml-lint` (from yaml-lint-rs), direnv, Hugo, `yq`, `act`,
-Prettier, `crane`, `oras`, `skopeo`, Podman and Podman Desktop. Mise builds Go CLIs from versioned modules, including
+The base includes Azure CLI, `golinux`, `envsubst`, `yaml-lint` (from yaml-lint-rs), direnv, Hugo, `act`, Prettier,
+Podman and Podman Desktop. Mise builds Go CLIs from versioned modules, including
 `kubectl-slice` in the Kubernetes capability. Its GitHub backend installs the yaml-lint-rs release binary.
-Aqua installs direnv, Hugo, `yq`, `act`, `crane` and `oras`. Their versions are recorded in committed lockfiles.
-The host package manager installs `skopeo` alongside Podman.
+Aqua installs direnv, Hugo and `act`. Their versions are recorded in committed lockfiles.
 `yaml-lint-rs` is an early-stage linter with partial yamllint rule coverage; it is available for interactive use and is
 not the repository's authoritative YAML validation. The managed
 `envsubst` is the Go CLI from `a8m/envsubst`; mise places it ahead of other `envsubst` commands on PATH. `golinux` is an
@@ -300,7 +299,7 @@ mise -E desktop,ai,cloud,bitwarden config ls
 # Example managed-device subset
 mise -E cloud,kubernetes,supply-chain config ls
 
-# Base-only workstation (includes Hugo, yq, act, Podman and Podman Desktop)
+# Base-only workstation (includes Hugo, act, Podman and Podman Desktop)
 mise config ls
 ```
 
@@ -344,7 +343,7 @@ Run the command matching Step 4. Examples:
 # dev, platform or full workstation
 MISE_LOCKED=1 mise -E dev bootstrap --dry-run
 
-# Base-only workstation (includes Hugo, yq, act, Podman and Podman Desktop)
+# Base-only workstation (includes Hugo, act, Podman and Podman Desktop)
 MISE_LOCKED=1 mise bootstrap --dry-run
 
 # Example managed-device subset
@@ -520,8 +519,6 @@ mise run supply-chain:check
 mise run bitwarden:status  # only when the bitwarden capability is selected
 ```
 
-`kubernetes:check` reports client versions for Kubernetes, OpenShift and Tekton. It runs `tkn pac version` to verify
-that `tkn` can find the `tkn-pac` plugin on PATH.
 The cloud capability includes the Cloudflare Tunnel CLI (`cloudflared`); `cloud:check` only reports its version and
 does not authenticate or create a tunnel.
 Bootstrap installs the CLI but does not run it or create a cluster. Keep pull secrets and generated install configuration
@@ -588,7 +585,7 @@ Repository-maintenance checks are separate from workstation onboarding. See
 ## Repository layout
 
 ```text
-config.toml                    shared foundation, Azure CLI, Go CLIs, yaml-lint, direnv, Hugo/yq/act, Prettier, tasks and diagnostics
+config.toml                    shared foundation, Azure CLI, Go CLIs, yaml-lint, direnv, Hugo/act, Prettier, tasks and diagnostics
 miserc.toml                    platform discovery and named capability sets
 config.macos.toml             macOS shell setup, Podman/Desktop, Homebrew packages and GNU-first PATH
 config.linux.toml             Linux shell setup, Podman/Desktop, apt/dnf and Flatpak prerequisites
@@ -596,7 +593,7 @@ config.desktop.toml           optional desktop tools and settings
 config.bitwarden.toml         optional Bitwarden CLI/Desktop integration
 config.ai.toml                optional AI tools and settings
 config.cloud.toml             optional Google Cloud/OpenTofu/cloudflared tooling and Azure authentication tasks
-config.kubernetes.toml        optional Kubernetes/OpenShift/Tekton tooling
+config.kubernetes.toml        optional Kubernetes client tooling
 config.supply-chain.toml      optional software supply-chain tooling
 config.maintenance.toml       pinned, locked task-only linters (markdownlint-cli2, shellcheck)
 examples/                     safe local-selection and fnox templates
@@ -618,9 +615,6 @@ mise-tasks/                   small platform-aware task wrappers such as act thr
 - [mise dotfiles](https://mise.jdx.dev/dotfiles.html)
 - [Credential and secret lifecycle](docs/CREDENTIALS.md)
 - [Git repository hash formats](docs/GIT.md)
-- [Tekton CLI](https://github.com/tektoncd/cli)
-- [Pipelines as Code CLI](https://github.com/tektoncd/pipelines-as-code)
-- [ORAS CLI](https://oras.land/docs/)
 - [fnox OS keychain provider](https://fnox.jdx.dev/providers/keychain)
 - [Bitwarden fnox provider](https://fnox.jdx.dev/providers/bitwarden)
 - [Azure CLI release notes](https://learn.microsoft.com/cli/azure/release-notes-azure-cli)

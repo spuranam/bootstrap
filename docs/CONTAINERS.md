@@ -1,9 +1,8 @@
 # Container tools and local GitHub Actions
 
-The base workstation installs `golinux`, `yq`, `act`, `crane`, `oras`, `skopeo`, Podman and Podman Desktop. It does not
-install Docker or Buildah. Use `crane` and `skopeo` to inspect and copy container images without starting Podman; use
-ORAS to push and pull OCI artifacts. Mise locks the Aqua packages for `yq`, `act`, `crane` and ORAS in `mise.lock`.
-Platform package managers supply `skopeo`, Podman and Podman Desktop.
+The base workstation installs `golinux`, `act`, Podman and Podman Desktop. It does not install Docker or Buildah.
+The project does not manage separate OCI registry clients; install one through an approved tool source if your work
+requires direct registry inspection or OCI artifact operations.
 
 `golinux` is managed as a Go CLI from `github.com/goccy/go-linux/cmd/golinux`. It runs Linux/ARM64 OCI images in a
 Go-based emulated guest and can be useful for isolated local workloads. It is experimental alongside Podman: it does
@@ -11,7 +10,7 @@ not build images, requires guest images to provide ARM64, and guest CPU work is 
 the workstation's general container engine. Review the project's GPL-2.0 distribution note before redistributing
 applications built with the go-linux library.
 
-| Platform | Podman CLI and Skopeo | Podman Desktop |
+| Platform | Podman CLI | Podman Desktop |
 | --- | --- | --- |
 | macOS | Homebrew formula | Homebrew cask |
 | Ubuntu | apt package | User Flatpak from Flathub |
@@ -27,7 +26,7 @@ updater for that existing installation. The `adopt = true` declaration applies o
 ## Linux preflight
 
 Run the preflight for the distribution's package manager. Review the dry run before applying it. This installs the
-declared base OS packages, including Podman, Skopeo and Flatpak. Podman Desktop is installed later.
+declared base OS packages, including Podman and Flatpak. Podman Desktop is installed later.
 
 Ubuntu/Debian:
 
@@ -105,4 +104,4 @@ podman info
 
 Official references: [Podman installation](https://podman.io/docs/installation), [Podman Desktop on macOS](https://podman-desktop.io/docs/installation/macos-install),
 [Podman Desktop on Linux](https://podman-desktop.io/docs/installation/linux-install), [mise Flatpak packages](https://mise.jdx.dev/bootstrap/packages/flatpak.html),
-[act installation and backend support](https://nektosact.com/installation/), and [yq](https://github.com/mikefarah/yq).
+and [act installation and backend support](https://nektosact.com/installation/).

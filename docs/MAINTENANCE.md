@@ -310,8 +310,8 @@ mise bootstrap packages upgrade --manager flatpak-user
 ```
 
 These operations use each manager's configured repositories/remotes and current package metadata. They do not change
-`mise.lock` or pin Skopeo, Podman or Podman Desktop versions. Update the Aqua tools (direnv, Hugo, `yq`, `act`, `crane`
-and `oras`) through the reviewed lock workflow above. On Linux, confirm the user's Flathub remote is configured
+`mise.lock` or pin Podman or Podman Desktop versions. Update the Aqua tools (direnv, Hugo and `act`) through the
+reviewed lock workflow above. On Linux, confirm the user's Flathub remote is configured
 before upgrading Podman Desktop; see [container setup](CONTAINERS.md#linux-preflight). Homebrew cask auto-update
 behavior is defined by each cask; mise's cask upgrade operation updates configured casks when its package metadata
 shows a newer version. Mise skips casks it identifies as installed by Homebrew; `adopt = true` does not transfer

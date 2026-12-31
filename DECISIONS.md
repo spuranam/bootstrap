@@ -175,19 +175,16 @@ module `:check` and `*-status` tasks (`ai:check`, `kubernetes:check`, `supply-ch
 listing every installed tool in two places. **Tradeoff:** `mise doctor` alone does not flag every missing tool; run the
 capability's `:check` task (README Step 9) for full coverage.
 
-## ADR-018 — General YAML and container tools are part of the base
+## ADR-018 — Podman and act support local container workflows
 
-**Decision:** Install `yq`, `act`, `crane`, ORAS, `skopeo`, Podman and Podman Desktop as part of the default
-workstation configuration. Use mise/Aqua locks for `yq`, `act`, `crane` and ORAS. Install Skopeo alongside the Podman
-CLI through the host package manager so it can supply native dependencies. On Linux, install
-Podman from apt/dnf and Podman Desktop as a user Flatpak after the user has configured Flathub. On macOS, use
-Homebrew for both Podman and Podman Desktop to avoid mixing Podman's Homebrew installation with its separate DMG
-installer. Do not install Buildah because the project targets macOS as well as Linux and Buildah is not supported on
-macOS. **Rationale:** These are part of the standard toolset on every managed workstation. **Tradeoffs:** Native
-package-manager and Flatpak versions are not pinned by mise lockfiles; Linux setup requires a one-time Flathub remote
-configuration, and Podman Desktop first-run machine setup is interactive. `act` uses Podman's Docker-compatible API
-socket through a helper, but upstream `act` does not guarantee Podman compatibility; validate workflows on both
-supported operating systems before relying on them.
+**Decision:** Keep `act`, Podman and Podman Desktop in the foundation. Do not manage separate YAML or OCI registry
+clients, OpenShift or Tekton CLIs, or the cosign CLI. On Linux, install Podman from apt/dnf and Podman Desktop as a
+user Flatpak after the user has configured Flathub. On macOS, use Homebrew for both Podman and Podman Desktop. Do not
+install Docker or Buildah. **Rationale:** Keep the base focused on local container execution and GitHub Actions while
+leaving specialized registry, OpenShift and Tekton clients to user or organization policy. **Tradeoffs:** Linux setup
+requires a one-time Flathub remote configuration, and Podman Desktop first-run machine setup is interactive. `act`
+uses Podman's Docker-compatible API socket through a helper, but upstream `act` does not guarantee Podman
+compatibility; validate workflows on both supported operating systems before relying on them.
 
 ## ADR-019 — Hugo is part of the base toolchain
 
