@@ -177,9 +177,9 @@ capability's `:check` task (README Step 9) for full coverage.
 
 ## ADR-018 — General YAML and container tools are part of the base
 
-**Decision:** Install `yq`, `act`, `crane`, `skopeo`, Podman and Podman Desktop as part of the default workstation
-configuration. Use mise/Aqua locks for `yq`, `act` and `crane`. Install Skopeo alongside the Podman CLI through the
-host package manager so it can supply native dependencies. On Linux, install
+**Decision:** Install `yq`, `act`, `crane`, ORAS, `skopeo`, Podman and Podman Desktop as part of the default
+workstation configuration. Use mise/Aqua locks for `yq`, `act`, `crane` and ORAS. Install Skopeo alongside the Podman
+CLI through the host package manager so it can supply native dependencies. On Linux, install
 Podman from apt/dnf and Podman Desktop as a user Flatpak after the user has configured Flathub. On macOS, use
 Homebrew for both Podman and Podman Desktop to avoid mixing Podman's Homebrew installation with its separate DMG
 installer. Do not install Buildah because the project targets macOS as well as Linux and Buildah is not supported on

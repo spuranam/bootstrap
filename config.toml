@@ -36,6 +36,7 @@ ripgrep = "latest"
 "aqua:nektos/act" = "latest"
 "aqua:gohugoio/hugo" = "latest"
 crane = "latest"
+oras = "latest"
 
 [env]
 # uv sees mise Python as a system interpreter. No redundant uv Python install.
@@ -52,7 +53,7 @@ run = ["mise --version", "git --version"]
 
 [tasks."verify:core"]
 description = "Verify the cross-platform runtime, CLI and container foundation"
-run = ["mise --version", "git --version", "go version", "golinux version", "envsubst -help", "yaml-lint --help", "python --version", "node --version", "uv --version", "prettier --version", "az version", "gh --version", "jq --version", "rg --version", "direnv version", "hugo version", "yq --version", "act --version", "crane version", "skopeo --version", "podman --version"]
+run = ["mise --version", "git --version", "go version", "golinux version", "envsubst -help", "yaml-lint --help", "python --version", "node --version", "uv --version", "prettier --version", "az version", "gh --version", "jq --version", "rg --version", "direnv version", "hugo version", "yq --version", "act --version", "crane version", "oras version", "skopeo --version", "podman --version"]
 
 [tasks."verify:docs"]
 description = "Lint every repository Markdown file, including project-local Agent Skills"

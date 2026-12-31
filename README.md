@@ -61,7 +61,7 @@ authentication, non-dry-run bootstrap, Git publication and cloud changes require
 
 | Selection | Modules | Intended use |
 | --- | --- | --- |
-| Foundation | None | Common runtimes/CLIs including Azure CLI, Prettier, `golinux`, `envsubst`, `yaml-lint`, direnv, Hugo, yq, act, `crane`, `skopeo`, Podman and Podman Desktop; GNU-first Homebrew command environment on macOS |
+| Foundation | None | Common runtimes/CLIs including Azure CLI, Prettier, `golinux`, `envsubst`, `yaml-lint`, direnv, Hugo, yq, act, `crane`, `oras`, `skopeo`, Podman and Podman Desktop; GNU-first Homebrew command environment on macOS |
 | `dev` | `desktop`, `ai`, `cloud` | Personal GUI development workstation |
 | `platform` | `cloud`, `kubernetes`, `supply-chain` | Cloud/platform engineering without desktop or AI modules |
 | `full` | All general workstation modules | Workstation needing every non-credential capability |
@@ -79,9 +79,9 @@ The available optional modules are:
 | `bitwarden` | Optional Bitwarden CLI and Bitwarden Desktop on macOS |
 
 The base includes Azure CLI, `golinux`, `envsubst`, `yaml-lint` (from yaml-lint-rs), direnv, Hugo, `yq`, `act`,
-Prettier, `crane`, `skopeo`, Podman and Podman Desktop. Mise builds Go CLIs from versioned modules, including
+Prettier, `crane`, `oras`, `skopeo`, Podman and Podman Desktop. Mise builds Go CLIs from versioned modules, including
 `kubectl-slice` in the Kubernetes capability. Its GitHub backend installs the yaml-lint-rs release binary.
-Aqua installs direnv, Hugo, `yq`, `act` and `crane`. Their versions are recorded in committed lockfiles.
+Aqua installs direnv, Hugo, `yq`, `act`, `crane` and `oras`. Their versions are recorded in committed lockfiles.
 The host package manager installs `skopeo` alongside Podman.
 `yaml-lint-rs` is an early-stage linter with partial yamllint rule coverage; it is available for interactive use and is
 not the repository's authoritative YAML validation. The managed
@@ -620,6 +620,7 @@ mise-tasks/                   small platform-aware task wrappers such as act thr
 - [Git repository hash formats](docs/GIT.md)
 - [Tekton CLI](https://github.com/tektoncd/cli)
 - [Pipelines as Code CLI](https://github.com/tektoncd/pipelines-as-code)
+- [ORAS CLI](https://oras.land/docs/)
 - [fnox OS keychain provider](https://fnox.jdx.dev/providers/keychain)
 - [Bitwarden fnox provider](https://fnox.jdx.dev/providers/bitwarden)
 - [Azure CLI release notes](https://learn.microsoft.com/cli/azure/release-notes-azure-cli)

@@ -1,9 +1,9 @@
 # Container tools and local GitHub Actions
 
-The base workstation installs `golinux`, `yq`, `act`, `crane`, `skopeo`, Podman and Podman Desktop. It does not install
-Docker or Buildah. Use `crane` and `skopeo` to inspect and copy container images without starting Podman.
-Mise locks the Aqua packages for `yq`, `act` and `crane` in `mise.lock`. Platform package managers supply `skopeo`,
-Podman and Podman Desktop.
+The base workstation installs `golinux`, `yq`, `act`, `crane`, `oras`, `skopeo`, Podman and Podman Desktop. It does not
+install Docker or Buildah. Use `crane` and `skopeo` to inspect and copy container images without starting Podman; use
+ORAS to push and pull OCI artifacts. Mise locks the Aqua packages for `yq`, `act`, `crane` and ORAS in `mise.lock`.
+Platform package managers supply `skopeo`, Podman and Podman Desktop.
 
 `golinux` is managed as a Go CLI from `github.com/goccy/go-linux/cmd/golinux`. It runs Linux/ARM64 OCI images in a
 Go-based emulated guest and can be useful for isolated local workloads. It is experimental alongside Podman: it does

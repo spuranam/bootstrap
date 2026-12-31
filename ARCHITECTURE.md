@@ -58,24 +58,24 @@ saves a choice locally. Never commit the selection as a global policy or couple 
 
 ## Component responsibilities
 
-| Component                  | Owned concerns                                                          | Explicit exclusions                                 |
-| -------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------- |
-| `config.toml`              | Core CLIs, Azure, Go, runtimes, yaml-lint, Hugo/yq/act, crane, Prettier | Secrets, identity, GUI apps, local shell hooks      |
-| `miserc.toml`              | Platform discovery and named module sets                                | Credentials, package installations                  |
-| `config.macos.toml`        | Homebrew zsh/Oh My Zsh, Skopeo, Podman, Podman Desktop, GNU-first PATH  | Local shell body; shell change outside bootstrap    |
-| `config.linux.toml`        | bash activation, apt/dnf Skopeo and Podman, Podman Desktop via Flatpak  | Flathub remote setup; local GUI session             |
-| `config.desktop.toml`      | VS Code, Ghostty, iTerm2, Go Mono Nerd Font, VS Code Git tools          | Credential-provider installation                    |
-| `config.bitwarden.toml`    | Optional Bitwarden CLI/desktop integration                              | Login, sessions or private-key export               |
-| `config.ai.toml`           | Herdr, OpenCode, Codex, Claude Code, fnox and local policies            | AI provider tokens, MCP auto-authorization          |
-| `config.cloud.toml`        | gcloud, OpenTofu, cloudflared, Azure auth and cloud verification tasks  | Cloning cloud credentials                           |
-| `config.kubernetes.toml`   | Kubernetes/OpenShift CLIs, kubectl-slice, Helm, `tkn`, `tkn-pac`, k9s   | Live cluster credentials                            |
-| `config.supply-chain.toml` | Cosign, SBOM and vulnerability tools                                    | Signing keys, public/private registry passwords     |
-| `config.maintenance.toml`  | Pinned/locked task-only Markdown and shell linters                      | Workstation provisioning; membership in any env_set |
-| `dotfiles/`                | Non-secret defaults through mise edits / create-if-missing              | User-owned files unless explicitly selected         |
-| Approved secret provider   | Passwords and signing keys outside Git                                  | Runtime/tool installation by implicit selection     |
-| GitHub/gcloud native auth  | Per-device OAuth, credential-helper and ADC state                       | Cross-device credential synchronization             |
-| fnox                       | Per-task project secret injection                                       | Global shell secrets, unattended bootstrap          |
-| GitHub Actions             | Markdown/skill lint plus config validation on macOS/Ubuntu/Fedora       | Corporate SSO and real GUI/SSH testing              |
+| Component                  | Owned concerns                                                         | Explicit exclusions                                 |
+| -------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------- |
+| `config.toml`              | Core CLIs, Azure, Go, runtimes, Go tools, OCI tools, Prettier          | Secrets, identity, GUI apps, local shell hooks      |
+| `miserc.toml`              | Platform discovery and named module sets                               | Credentials, package installations                  |
+| `config.macos.toml`        | Homebrew zsh/Oh My Zsh, Skopeo, Podman, Podman Desktop, GNU-first PATH | Local shell body; shell change outside bootstrap    |
+| `config.linux.toml`        | bash activation, apt/dnf Skopeo and Podman, Podman Desktop via Flatpak | Flathub remote setup; local GUI session             |
+| `config.desktop.toml`      | VS Code, Ghostty, iTerm2, Go Mono Nerd Font, VS Code Git tools         | Credential-provider installation                    |
+| `config.bitwarden.toml`    | Optional Bitwarden CLI/desktop integration                             | Login, sessions or private-key export               |
+| `config.ai.toml`           | Herdr, OpenCode, Codex, Claude Code, fnox and local policies           | AI provider tokens, MCP auto-authorization          |
+| `config.cloud.toml`        | gcloud, OpenTofu, cloudflared, Azure auth and cloud verification tasks | Cloning cloud credentials                           |
+| `config.kubernetes.toml`   | Kubernetes/OpenShift CLIs, kubectl-slice, Helm, `tkn`, `tkn-pac`, k9s  | Live cluster credentials                            |
+| `config.supply-chain.toml` | Cosign, SBOM and vulnerability tools                                   | Signing keys, public/private registry passwords     |
+| `config.maintenance.toml`  | Pinned/locked task-only Markdown and shell linters                     | Workstation provisioning; membership in any env_set |
+| `dotfiles/`                | Non-secret defaults through mise edits / create-if-missing             | User-owned files unless explicitly selected         |
+| Approved secret provider   | Passwords and signing keys outside Git                                 | Runtime/tool installation by implicit selection     |
+| GitHub/gcloud native auth  | Per-device OAuth, credential-helper and ADC state                      | Cross-device credential synchronization             |
+| fnox                       | Per-task project secret injection                                      | Global shell secrets, unattended bootstrap          |
+| GitHub Actions             | Markdown/skill lint plus config validation on macOS/Ubuntu/Fedora      | Corporate SSO and real GUI/SSH testing              |
 
 ## AI agent instructions and Agent Skills
 
